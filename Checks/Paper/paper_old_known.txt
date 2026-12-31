@@ -1,0 +1,90 @@
+KIND definition | reason. The complaints of check_paper_old.sh, each read against the source by an AI system that had no part in the proof; one line for a program and a kind. By reading: Lean checks none of it.
+A record of programs (Scores, Dict, SelOps, …) is unknown to the check, so each state that goes in and comes out counts as written; most lines are of this kind, and the reason says what the programs in the record really do.
+AFTER DynLIS.CubeBlock.K3.put | `f` acts on what a node keeps: `K3.store` calls it with an addition and with `put` itself, so with numbers and trees; a tree that is changed by path copying (a step for each new node), so the old version stays whole; the empty value `z` stands in many new nodes and is never written
+ALIAS DynLIS.CubeBlock.K3.put | as AFTER: x is the new value of the node, a number or a tree
+AFTER DynLIS.CubeBlock.K4.pass | the array belongs to this build of one node; the cells that are named after the write were read (`let`) before it
+LOOP DynLIS.CubeBlock.K5.fix._unary | the recursion as Lean compiles it: the function given to it is the recursive call; the selector tree is changed by path copying
+SHARED DynLIS.CubeBlock.K6.newKer | the old kernel is read by a stored function while the new one is made; it is a tree that is changed by path copying (a step for each new node), so the old version stays whole; nothing of it is written
+ALIAS DynLIS.CubeBlock.K8.crossS | the stage is a tree that is changed by path copying (a step for each new node), so the old version stays whole; what was made from it are numbers and older versions of trees
+AFTER DynLIS.CubeBlock.K8.editS | the strip is a tree that is changed by path copying (a step for each new node), so the old version stays whole; its two staircases are arrays that the build made and nobody writes; both versions are asked on purpose
+SHARED DynLIS.CubeBlock.K8.editS | the strip is a tree that is changed by path copying (a step for each new node), so the old version stays whole; its two staircases are arrays that the build made and nobody writes; both versions are asked on purpose
+SHARED DynLIS.CubeBlock.K8.fillS | the cell is read, and then the same cell is written: the argument is evaluated before the write
+SHARED DynLIS.CubeBlock.K8.liftS | the selector is a tree that is changed by path copying (a step for each new node), so the old version stays whole; the eyes read the strip before the change, on purpose
+AFTER DynLIS.CubeBlock.K9.legEventS | strips and selectors are trees that are changed by path copying; when a point goes, the stage before the event is asked on purpose
+AFTER DynLIS.CubeBlock.K9.shortEventS | strips and selectors are trees that are changed by path copying; when a point goes, the stage before the event is asked on purpose
+AFTER DynLIS.CubeOuter.O3.event | a layer: its row trees are changed by path copying; its arrays (base, newA, ps, numA) are made by the build and never written; old and new state are returned on purpose
+AFTER DynLIS.CubeOuter.O3.shift | a layer: its row trees are changed by path copying; its arrays (base, newA, ps, numA) are made by the build and never written; old and new state are returned on purpose
+AFTER DynLIS.CubeOuter.O4.event | the short part: as O3.event; `mend` and `E.repair` make new paths
+AFTER DynLIS.CubeOuter.O5.shift | the table of rooms is a tree that is changed by path copying (a step for each new node), so the old version stays whole; `near` asks it before the rooms move
+AFTER DynLIS.CubeOuter.O6.bothS | both `puts` start from the same table on purpose, once before and once after the event: it is a tree that is changed by path copying (a step for each new node), so the old version stays whole; two versions exist, and both are paid
+ALIAS DynLIS.CubeOuter.O6.bothS | both `puts` start from the same table on purpose, once before and once after the event: it is a tree that is changed by path copying (a step for each new node), so the old version stays whole; two versions exist, and both are paid
+AFTER DynLIS.CubeOuter.O7.eventS | after the write only the number of cells of the old array (read before) and other fields are named
+ALIAS DynLIS.CubeOuter.O7.eventS | what was made from the old state is the jump, a pair of numbers, and the new slot that is put back
+PART DynLIS.CubeOuter.O7.eventS | the slot is read, changed, and the write that follows puts the new one into the same cell; the array is named only for this write; a job in a slot has its own arrays
+AFTER DynLIS.CubeOuter.O7.passS | the tree of the tails is taken from its cell before the write, and is changed by path copying; the new array goes on
+ALIAS DynLIS.CubeOuter.O7.passS | what was made from the old state is the jump, a pair of numbers, and the new slot that is put back
+PART DynLIS.CubeOuter.O7.passS | the slot is read, changed, and the write that follows puts the new one into the same cell; the array is named only for this write; a job in a slot has its own arrays
+AFTER DynLIS.CubeOuter.Slow.eventS | after the write only the number of cells of the old array (read before) and other fields are named
+ALIAS DynLIS.CubeOuter.Slow.eventS | what was made from the old state is the jump, a pair of numbers, and the new slot that is put back
+PART DynLIS.CubeOuter.Slow.eventS | the slot is read, changed, and the write that follows puts the new one into the same cell; the array is named only for this write; a job in a slot has its own arrays
+AFTER DynLIS.CubeOuter.Slow.passS | the tree of the tails is taken from its cell before the write, and is changed by path copying; the new array goes on
+ALIAS DynLIS.CubeOuter.Slow.passS | what was made from the old state is the jump, a pair of numbers, and the new slot that is put back
+PART DynLIS.CubeOuter.Slow.passS | the slot is read, changed, and the write that follows puts the new one into the same cell; the array is named only for this write; a job in a slot has its own arrays
+BESIDE DynLIS.CubeOuter.Space.reached | only in statements: the states that a run reaches
+ALIAS RangeLIS.Charges.msortS | the two halves are lists, which nobody writes
+AFTER RangeLIS.Corridor.Alg.putKids | of the old block a number (`cnt`) is named; blocks are trees with new paths, and a child that did not change is shared
+ALIAS RangeLIS.Corridor.Alg.putKids | what was made from the old block is a list
+AFTER RangeLIS.Corridor.Worst.Lists.touch | the stamp is read before the write; after it only this number is named
+BESIDE RangeLIS.Corridor.Wrap.book | only in statements: the account of a run
+ALIAS RangeLIS.PaperText.Cube.GrowList.growS | what is named is the memory of the structure: parameters and random numbers, which are only read; the old structure is not named
+AFTER RangeLIS.PaperText.Cube.Layer.firstT | selectors and strips are trees that are changed by path copying; the state before the event is asked on purpose
+AFTER RangeLIS.PaperText.Cube.Layer.laterT | selectors and strips are trees that are changed by path copying; the state before the event is asked on purpose
+SHARED RangeLIS.PaperText.Cube.Layer.laterT | the eyes of the selector read other parts of the layer, or the strip before the change: trees with path copying
+BESIDE RangeLIS.PaperText.Cube.Par.event | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+LOOP RangeLIS.PaperText.Cube.Par.event | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+BESIDE RangeLIS.PaperText.Cube.Par.loop | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+LOOP RangeLIS.PaperText.Cube.Par.loop | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+SHARED RangeLIS.PaperText.Cube.Par.loop | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+LOOP RangeLIS.PaperText.Cube.Par.newSet | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+BESIDE RangeLIS.PaperText.Cube.Par.skEvent | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+LOOP RangeLIS.PaperText.Cube.Par.skEvent | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+SHARED RangeLIS.PaperText.Cube.Par.skEvent | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+BESIDE RangeLIS.PaperText.Cube.Par.skEventW | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+LOOP RangeLIS.PaperText.Cube.Par.skEventW | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+SHARED RangeLIS.PaperText.Cube.Par.skEventW | not a program that anybody runs: the abstract algorithm on finite sets, or a run against the adversary; it stands only in statements, and its Function.update changes a specification
+AFTER RangeLIS.PaperText.Cube.Uniform.initU | the arrays of the cells and of the roots are only read here; they count as written because they go into the first orders, which take a cell each (a value, and the root of a tree) and return new jobs
+AFTER RangeLIS.PaperText.Cube.Uniform.orderU | the root of a tree of tails is read from its cell and kept by the job; such trees are changed by path copying; the array of the roots is not written here
+BESIDE RangeLIS.PaperText.Cube.Whole.Sizes.eventStatesW | only in statements: the list of the states inside of an event, for the theorem on the sizes of the numbers
+AFTER RangeLIS.PaperText.Cube.buildRow | what is "written" is `Dc.nil`, the empty search tree, a value without cells; the first insertion makes a new node
+SHARED RangeLIS.PaperText.Cube.changeD | the function beside the tree reads its array of rows, which the build made and nobody writes; only the switches change, by path copying
+AFTER RangeLIS.PaperText.Cube.eventT | the cells of the old arrays that are named (value, slot, job, root, row) are arguments of the call that comes before the write to their cell; after it only the new arrays go on
+ALIAS RangeLIS.PaperText.Cube.eventT | r.2, made from the old slot, is the interval, two numbers
+SHARED RangeLIS.PaperText.Cube.eventT | an argument beside the array is a cell of the array that is read before the write to it
+AFTER RangeLIS.PaperText.Cube.eventW | the cells of the old arrays that are named (value, slot, job, root, row) are arguments of the call that comes before the write to their cell; after it only the new arrays go on
+AFTER RangeLIS.PaperText.Cube.extLay | the arrays R and J of the trees of a layer are made by the build and never written, the switches are changed by path copying; when the interval goes, the old first tree is asked on purpose
+ALIAS RangeLIS.PaperText.Cube.extLay | the arrays R and J of the trees of a layer are made by the build and never written, the switches are changed by path copying; when the interval goes, the old first tree is asked on purpose
+AFTER RangeLIS.PaperText.Cube.initL | the root is read from cell k, the write goes to cell k+1, and the new arrays go on
+ALIAS RangeLIS.PaperText.Cube.initL | cp' is the new array itself, which got the new slot
+AFTER RangeLIS.PaperText.Cube.initW | the arrays of the cells and of the roots are only read here; they count as written because they go into the first orders, which take a cell each (a value, and the root of a tree) and return new jobs
+AFTER RangeLIS.PaperText.Cube.innerW | the root of the tails goes into the log and into the job: a tree that is changed by path copying; the answering copy and the copy of the job have their own arrays, and of the log only the new state is named (its array is taken over by the next job, whose log is empty)
+ALIAS RangeLIS.PaperText.Cube.innerW | as AFTER: the interval, and the new state of slot and job
+ALIAS RangeLIS.PaperText.Cube.locLay | the arrays R are made by toArrayL and never written; the first tree is new
+AFTER RangeLIS.PaperText.Cube.localS | two dates of a copy on purpose. `keyCopy` and `locCopy` do not write: they go through `mapArr`, which reads all windows and makes a new array, a step for each window; the windows that do not change are shared, and their switches are changed by path copying. With `change3`, as in `externalS`, this would be an error (planted: Old.copy)
+AFTER RangeLIS.PaperText.Cube.loopT | the root of the tails of a block and its slot are read before the writes that replace them; `externalS` writes the arrays of windows of the slot, and after it only its keys and its age are named; the new arrays go on
+ALIAS RangeLIS.PaperText.Cube.loopT | what was made from the old cell is the new slot, which is put into the same cell, and the interval
+SHARED RangeLIS.PaperText.Cube.loopT | keys and age of the slot are read from the old cell and then written into the same cell
+AFTER RangeLIS.PaperText.Cube.loopW | the root of the tails of a block and its slot are read before the writes that replace them; `externalS` writes the arrays of windows of the slot, and after it only its keys and its age are named; the new arrays go on
+ALIAS RangeLIS.PaperText.Cube.loopW | what was made from the old cell is the new slot, which is put into the same cell, and the interval
+ALIAS RangeLIS.PaperText.Cube.mkLay | the arrays R are made by toArrayL and never written; the first tree is new
+SHARED RangeLIS.PaperText.Cube.mkTr | the array of the rows is only read, and is returned as it was
+AFTER RangeLIS.PaperText.Cube.modify1 | the cell is read, and then the same cell is written
+AFTER RangeLIS.PaperText.Cube.orderL | the root of a tree of tails is read from its cell and kept by the job; such trees are changed by path copying; the array of the roots is not written here
+SHARED RangeLIS.PaperText.Cube.planL | what is "written" is `Dc.nil`, the empty search tree, a value without cells; the first insertion makes a new node
+SHARED RangeLIS.PaperText.Cube.planP | what is "written" is `Dc.nil`, the empty search tree, a value without cells; the first insertion makes a new node
+LOOP RangeLIS.PaperText.Cube.planner | what is "written" is `Dc.nil`, the empty search tree, a value without cells; the first insertion makes a new node; the function is a field of the record of programs
+SHARED RangeLIS.PaperText.Cube.repairD | the function beside the tree reads its array of rows, which the build made and nobody writes; only the switches change, by path copying
+LOOP RangeLIS.PaperText.Cube.rowBuilder | what is "written" is `Dc.nil`, the empty search tree, a value without cells; the first insertion makes a new node; the function is a field of the record of programs
+AFTER RangeLIS.PaperText.Cube.winP | a list is named, which nobody writes
+AFTER RangeLIS.PaperText.Sweep.move | a list is named, which nobody writes
+BESIDE RangeLIS.PaperText.XGap.play | only in statements: the run against an adversary, with the list of what was answered
+BESIDE RangeLIS.PaperText.XGap.serve | only in statements: the run against an adversary, with the list of what was answered

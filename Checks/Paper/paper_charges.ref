@@ -1,0 +1,860 @@
+PROGRAMS 597
+RangeLIS.PaperText.B.Struct.assign
+RangeLIS.PaperText.B.Struct.build
+RangeLIS.PaperText.B.Struct.query
+RangeLIS.PaperText.B.amortised
+RangeLIS.PaperText.B.lineT
+RangeLIS.PaperText.B.lvlAt
+RangeLIS.PaperText.B.pathsAt
+RangeLIS.PaperText.B.testAt
+RangeLIS.PaperText.B.worstCase
+RangeLIS.PaperText.B.worstPer
+RangeLIS.PaperText.Below.All.epochA
+RangeLIS.PaperText.Below.All.highA
+RangeLIS.PaperText.Below.All.indexT
+RangeLIS.PaperText.Below.All.kitE
+RangeLIS.PaperText.Below.All.kitG
+RangeLIS.PaperText.Below.All.layerA
+RangeLIS.PaperText.Below.All.legsT
+RangeLIS.PaperText.Below.All.legsV
+RangeLIS.PaperText.Below.All.lowA
+RangeLIS.PaperText.Below.All.pairV
+RangeLIS.PaperText.Below.All.reportT
+RangeLIS.PaperText.Below.All.sideV
+RangeLIS.PaperText.Below.All.smallT
+RangeLIS.PaperText.Below.All.textAll
+RangeLIS.PaperText.Below.All.textT
+RangeLIS.PaperText.Below.All.twoEvV
+RangeLIS.PaperText.Below.CellT.askT
+RangeLIS.PaperText.Below.CellT.matrixT
+RangeLIS.PaperText.Below.CellT.weightT
+RangeLIS.PaperText.Below.NameT.cold
+RangeLIS.PaperText.Below.Pick.allT
+RangeLIS.PaperText.Below.Pick.askHigh
+RangeLIS.PaperText.Below.Pick.askLow
+RangeLIS.PaperText.Below.Pick.buildT
+RangeLIS.PaperText.Below.Pick.cutsT
+RangeLIS.PaperText.Below.Pick.entryT
+RangeLIS.PaperText.Below.Pick.eventT
+RangeLIS.PaperText.Below.Pick.firstAt
+RangeLIS.PaperText.Below.Pick.halfT
+RangeLIS.PaperText.Below.Pick.lastAt
+RangeLIS.PaperText.Below.Pick.partsT
+RangeLIS.PaperText.Below.Pick.readT
+RangeLIS.PaperText.Below.Pick.rectsT
+RangeLIS.PaperText.Below.Pick.srcHigh
+RangeLIS.PaperText.Below.Pick.srcLow
+RangeLIS.PaperText.Below.Pick.startT
+RangeLIS.PaperText.Below.Pick.sumT
+RangeLIS.PaperText.Below.PickLegs.B
+RangeLIS.PaperText.Below.PickLegs.F
+RangeLIS.PaperText.Below.PickOps.build
+RangeLIS.PaperText.Below.PickOps.event
+RangeLIS.PaperText.Below.PickOps.read
+RangeLIS.PaperText.Below.TextFile.Mem.key
+RangeLIS.PaperText.Below.TextFile.Mem.put
+RangeLIS.PaperText.Below.TextFile.Mem.putKey
+RangeLIS.PaperText.Below.TextFile.Mem.slot
+RangeLIS.PaperText.Below.TextFile.Mem.std
+RangeLIS.PaperText.Below.TextFile.assignM
+RangeLIS.PaperText.Below.TextFile.assignT
+RangeLIS.PaperText.Below.TextFile.buildT
+RangeLIS.PaperText.Below.TextFile.emptyT
+RangeLIS.PaperText.Below.TextFile.fillT
+RangeLIS.PaperText.Below.TextFile.gatherT
+RangeLIS.PaperText.Below.TextFile.numsT
+RangeLIS.PaperText.Below.TextFile.placeT
+RangeLIS.PaperText.Below.TextFile.probeT
+RangeLIS.PaperText.Below.TextFile.putInT
+RangeLIS.PaperText.Below.TextFile.renewT
+RangeLIS.PaperText.Below.TextFile.seatT
+RangeLIS.PaperText.Below.TextFile.serviceT
+RangeLIS.PaperText.Below.TextFile.spreadT
+RangeLIS.PaperText.Below.TextFile.takeOutT
+RangeLIS.PaperText.Below.TextFile.writeT
+RangeLIS.PaperText.Below.Trade.Parts.high
+RangeLIS.PaperText.Below.Trade.Parts.leaf
+RangeLIS.PaperText.Below.Trade.Parts.low
+RangeLIS.PaperText.Below.Trade.bestV
+RangeLIS.PaperText.Below.Trade.epochQ
+RangeLIS.PaperText.Below.Trade.eventV
+RangeLIS.PaperText.Below.Trade.highText
+RangeLIS.PaperText.Below.Trade.highV
+RangeLIS.PaperText.Below.Trade.indexQ
+RangeLIS.PaperText.Below.Trade.kitU
+RangeLIS.PaperText.Below.Trade.layerV
+RangeLIS.PaperText.Below.Trade.leafAskQ
+RangeLIS.PaperText.Below.Trade.leafDays
+RangeLIS.PaperText.Below.Trade.leafEventQ
+RangeLIS.PaperText.Below.Trade.leafQ
+RangeLIS.PaperText.Below.Trade.leafStartQ
+RangeLIS.PaperText.Below.Trade.leafText
+RangeLIS.PaperText.Below.Trade.legsQ
+RangeLIS.PaperText.Below.Trade.lowText
+RangeLIS.PaperText.Below.Trade.lowU
+RangeLIS.PaperText.Below.Trade.nestAsk
+RangeLIS.PaperText.Below.Trade.nestEdit
+RangeLIS.PaperText.Below.Trade.nestNew
+RangeLIS.PaperText.Below.Trade.nodeAsk
+RangeLIS.PaperText.Below.Trade.nodeEdit
+RangeLIS.PaperText.Below.Trade.nodeNew
+RangeLIS.PaperText.Below.Trade.nodesEdit
+RangeLIS.PaperText.Below.Trade.oneDays
+RangeLIS.PaperText.Below.Trade.oneEventT
+RangeLIS.PaperText.Below.Trade.rootS
+RangeLIS.PaperText.Below.Trade.rowEdit
+RangeLIS.PaperText.Below.Trade.rowLegs
+RangeLIS.PaperText.Below.Trade.rowNew
+RangeLIS.PaperText.Below.Trade.rowsAsk
+RangeLIS.PaperText.Below.Trade.rowsEdit
+RangeLIS.PaperText.Below.Trade.rowsNew
+RangeLIS.PaperText.Below.Trade.startQ
+RangeLIS.PaperText.Below.Trade.textQ
+RangeLIS.PaperText.Below.Trade.tradeText
+RangeLIS.PaperText.Below.Twin.cold
+RangeLIS.PaperText.Below.Twin.fix
+RangeLIS.PaperText.Below.Twin.rd
+RangeLIS.PaperText.Below.always
+RangeLIS.PaperText.Below.askLayerT
+RangeLIS.PaperText.Below.askOneT
+RangeLIS.PaperText.Below.askRows
+RangeLIS.PaperText.Below.askT
+RangeLIS.PaperText.Below.askTermT
+RangeLIS.PaperText.Below.askTwo
+RangeLIS.PaperText.Below.buildT
+RangeLIS.PaperText.Below.cellStartT
+RangeLIS.PaperText.Below.cellT
+RangeLIS.PaperText.Below.changeT
+RangeLIS.PaperText.Below.columnT
+RangeLIS.PaperText.Below.contactT
+RangeLIS.PaperText.Below.cutT
+RangeLIS.PaperText.Below.divideT
+RangeLIS.PaperText.Below.divideV
+RangeLIS.PaperText.Below.dropsT
+RangeLIS.PaperText.Below.editLayerT
+RangeLIS.PaperText.Below.eightT
+RangeLIS.PaperText.Below.epochW
+RangeLIS.PaperText.Below.eventL
+RangeLIS.PaperText.Below.eventT
+RangeLIS.PaperText.Below.eventsS
+RangeLIS.PaperText.Below.everyT
+RangeLIS.PaperText.Below.findT
+RangeLIS.PaperText.Below.finishT
+RangeLIS.PaperText.Below.freshT
+RangeLIS.PaperText.Below.gatherT
+RangeLIS.PaperText.Below.hasT
+RangeLIS.PaperText.Below.highW
+RangeLIS.PaperText.Below.inJT
+RangeLIS.PaperText.Below.innerOf
+RangeLIS.PaperText.Below.innerT
+RangeLIS.PaperText.Below.innerWith
+RangeLIS.PaperText.Below.insAllT
+RangeLIS.PaperText.Below.insT
+RangeLIS.PaperText.Below.intervalT
+RangeLIS.PaperText.Below.kitL
+RangeLIS.PaperText.Below.kitV
+RangeLIS.PaperText.Below.kitVT
+RangeLIS.PaperText.Below.kitW
+RangeLIS.PaperText.Below.leafAskT
+RangeLIS.PaperText.Below.leafEventT
+RangeLIS.PaperText.Below.leafStartT
+RangeLIS.PaperText.Below.leafT
+RangeLIS.PaperText.Below.leastT
+RangeLIS.PaperText.Below.legsOf
+RangeLIS.PaperText.Below.linesT
+RangeLIS.PaperText.Below.liveStartT
+RangeLIS.PaperText.Below.lookB
+RangeLIS.PaperText.Below.lookR
+RangeLIS.PaperText.Below.lowT
+RangeLIS.PaperText.Below.lowW
+RangeLIS.PaperText.Below.lowestT
+RangeLIS.PaperText.Below.mainT
+RangeLIS.PaperText.Below.mainsT
+RangeLIS.PaperText.Below.makeLayerT
+RangeLIS.PaperText.Below.makeT
+RangeLIS.PaperText.Below.makeTermT
+RangeLIS.PaperText.Below.multsT
+RangeLIS.PaperText.Below.nameT
+RangeLIS.PaperText.Below.nearestT
+RangeLIS.PaperText.Below.newContactT
+RangeLIS.PaperText.Below.numT
+RangeLIS.PaperText.Below.offersT
+RangeLIS.PaperText.Below.onT
+RangeLIS.PaperText.Below.onV
+RangeLIS.PaperText.Below.pairsT
+RangeLIS.PaperText.Below.passT
+RangeLIS.PaperText.Below.passesT
+RangeLIS.PaperText.Below.pickT
+RangeLIS.PaperText.Below.pieceT
+RangeLIS.PaperText.Below.piecesT
+RangeLIS.PaperText.Below.pointT
+RangeLIS.PaperText.Below.putAllP
+RangeLIS.PaperText.Below.putB
+RangeLIS.PaperText.Below.putP
+RangeLIS.PaperText.Below.putR
+RangeLIS.PaperText.Below.queryT
+RangeLIS.PaperText.Below.readT
+RangeLIS.PaperText.Below.rebuildT
+RangeLIS.PaperText.Below.renewT
+RangeLIS.PaperText.Below.repairAllT
+RangeLIS.PaperText.Below.repairT
+RangeLIS.PaperText.Below.replayT
+RangeLIS.PaperText.Below.roundT
+RangeLIS.PaperText.Below.runL
+RangeLIS.PaperText.Below.runT
+RangeLIS.PaperText.Below.runTwo
+RangeLIS.PaperText.Below.saveT
+RangeLIS.PaperText.Below.seenT
+RangeLIS.PaperText.Below.sendT
+RangeLIS.PaperText.Below.shareT
+RangeLIS.PaperText.Below.shiftAllT
+RangeLIS.PaperText.Below.shiftOneT
+RangeLIS.PaperText.Below.shiftT
+RangeLIS.PaperText.Below.sideT
+RangeLIS.PaperText.Below.singleT
+RangeLIS.PaperText.Below.slackT
+RangeLIS.PaperText.Below.slackWT
+RangeLIS.PaperText.Below.sliceT
+RangeLIS.PaperText.Below.spreadT
+RangeLIS.PaperText.Below.startT
+RangeLIS.PaperText.Below.staticT
+RangeLIS.PaperText.Below.swapT
+RangeLIS.PaperText.Below.takeT
+RangeLIS.PaperText.Below.termOfT
+RangeLIS.PaperText.Below.textS
+RangeLIS.PaperText.Below.ticketT
+RangeLIS.PaperText.Below.ticketsT
+RangeLIS.PaperText.Below.tieT
+RangeLIS.PaperText.Below.treeT
+RangeLIS.PaperText.Below.treesT
+RangeLIS.PaperText.Below.turnAllT
+RangeLIS.PaperText.Below.twinVecs
+RangeLIS.PaperText.Below.twoEv
+RangeLIS.PaperText.Below.twoT
+RangeLIS.PaperText.Below.uniteT
+RangeLIS.PaperText.Below.walkT
+RangeLIS.PaperText.Below.waveT
+RangeLIS.PaperText.Below.weightLayerT
+RangeLIS.PaperText.Below.weightTermT
+RangeLIS.PaperText.Below.writeT
+RangeLIS.PaperText.Below.zipT
+RangeLIS.PaperText.Cube.Builder.build
+RangeLIS.PaperText.Cube.Dict.del
+RangeLIS.PaperText.Cube.Dict.ins
+RangeLIS.PaperText.Cube.Dict.mem
+RangeLIS.PaperText.Cube.Dict.next
+RangeLIS.PaperText.Cube.Dict.rank
+RangeLIS.PaperText.Cube.Dict.size
+RangeLIS.PaperText.Cube.Filled.Gap.assign
+RangeLIS.PaperText.Cube.Filled.Gap.assignW
+RangeLIS.PaperText.Cube.Filled.Gap.opW
+RangeLIS.PaperText.Cube.Filled.Gap.ops
+RangeLIS.PaperText.Cube.Filled.Gap.opsW
+RangeLIS.PaperText.Cube.Filled.Gap.pre
+RangeLIS.PaperText.Cube.Filled.Gap.preW
+RangeLIS.PaperText.Cube.Filled.Gap.run
+RangeLIS.PaperText.Cube.Filled.Gap.runW
+RangeLIS.PaperText.Cube.Filled.GapList.preW
+RangeLIS.PaperText.Cube.Filled.Sweep.Whole.preR
+RangeLIS.PaperText.Cube.Filled.cubeAssign
+RangeLIS.PaperText.Cube.Filled.cubeAssignW
+RangeLIS.PaperText.Cube.Filled.cubeBuilder
+RangeLIS.PaperText.Cube.Filled.cubeDict
+RangeLIS.PaperText.Cube.Filled.cubePre
+RangeLIS.PaperText.Cube.Filled.cubePreW
+RangeLIS.PaperText.Cube.Filled.cubeRowBuilder
+RangeLIS.PaperText.Cube.Filled.cubeRun
+RangeLIS.PaperText.Cube.Filled.cubeRunW
+RangeLIS.PaperText.Cube.Filled.cubeScores
+RangeLIS.PaperText.Cube.Gap.frontS
+RangeLIS.PaperText.Cube.Gap.innerS
+RangeLIS.PaperText.Cube.Gap.opS
+RangeLIS.PaperText.Cube.Gap.pushS
+RangeLIS.PaperText.Cube.Gap.runL
+RangeLIS.PaperText.Cube.Gap.runO
+RangeLIS.PaperText.Cube.Gap.seqS
+RangeLIS.PaperText.Cube.GapList.editS
+RangeLIS.PaperText.Cube.GapList.layS
+RangeLIS.PaperText.Cube.GapList.runS
+RangeLIS.PaperText.Cube.GapSpace.assignE
+RangeLIS.PaperText.Cube.GapSpace.preE
+RangeLIS.PaperText.Cube.GapSpace.preL
+RangeLIS.PaperText.Cube.GapSpace.runE
+RangeLIS.PaperText.Cube.GapSpace.stepB
+RangeLIS.PaperText.Cube.GrowList.buildS
+RangeLIS.PaperText.Cube.GrowList.growS
+RangeLIS.PaperText.Cube.GrowList.readBits
+RangeLIS.PaperText.Cube.GrowList.runG
+RangeLIS.PaperText.Cube.GrowList.turnS
+RangeLIS.PaperText.Cube.Layer.askT
+RangeLIS.PaperText.Cube.Layer.buildT
+RangeLIS.PaperText.Cube.Layer.columnsT
+RangeLIS.PaperText.Cube.Layer.eachT
+RangeLIS.PaperText.Cube.Layer.editT
+RangeLIS.PaperText.Cube.Layer.enterT
+RangeLIS.PaperText.Cube.Layer.firstT
+RangeLIS.PaperText.Cube.Layer.laterT
+RangeLIS.PaperText.Cube.Layer.makeT
+RangeLIS.PaperText.Cube.Layer.oneT
+RangeLIS.PaperText.Cube.Layer.piecesT
+RangeLIS.PaperText.Cube.Layer.searchT
+RangeLIS.PaperText.Cube.Layer.sideOpsT
+RangeLIS.PaperText.Cube.Layer.stagesT
+RangeLIS.PaperText.Cube.Layer.stripsT
+RangeLIS.PaperText.Cube.Layer.toggleT
+RangeLIS.PaperText.Cube.Planner.builder
+RangeLIS.PaperText.Cube.Planner.plan
+RangeLIS.PaperText.Cube.Ring.push
+RangeLIS.PaperText.Cube.RowBuilder.build
+RangeLIS.PaperText.Cube.ScoreBuild.mk1
+RangeLIS.PaperText.Cube.ScoreBuild.mk2
+RangeLIS.PaperText.Cube.Scores.ra
+RangeLIS.PaperText.Cube.Scores.rb
+RangeLIS.PaperText.Cube.Scores.rt
+RangeLIS.PaperText.Cube.Scores.tg1
+RangeLIS.PaperText.Cube.Scores.tg2
+RangeLIS.PaperText.Cube.Static.staticT
+RangeLIS.PaperText.Cube.Uniform.DcU
+RangeLIS.PaperText.Cube.Uniform.ScU
+RangeLIS.PaperText.Cube.Uniform.assignA
+RangeLIS.PaperText.Cube.Uniform.assignTG
+RangeLIS.PaperText.Cube.Uniform.assignU
+RangeLIS.PaperText.Cube.Uniform.assignWG
+RangeLIS.PaperText.Cube.Uniform.bdU
+RangeLIS.PaperText.Cube.Uniform.buildU
+RangeLIS.PaperText.Cube.Uniform.doubS
+RangeLIS.PaperText.Cube.Uniform.drawU
+RangeLIS.PaperText.Cube.Uniform.famU
+RangeLIS.PaperText.Cube.Uniform.initU
+RangeLIS.PaperText.Cube.Uniform.jbU
+RangeLIS.PaperText.Cube.Uniform.kitK
+RangeLIS.PaperText.Cube.Uniform.needT
+RangeLIS.PaperText.Cube.Uniform.numsT
+RangeLIS.PaperText.Cube.Uniform.orderU
+RangeLIS.PaperText.Cube.Uniform.preA
+RangeLIS.PaperText.Cube.Uniform.preTG
+RangeLIS.PaperText.Cube.Uniform.preU
+RangeLIS.PaperText.Cube.Uniform.preWG
+RangeLIS.PaperText.Cube.Uniform.proved
+RangeLIS.PaperText.Cube.Uniform.runA
+RangeLIS.PaperText.Cube.Uniform.runU
+RangeLIS.PaperText.Cube.Uniform.scoresU
+RangeLIS.PaperText.Cube.Uniform.slotT
+RangeLIS.PaperText.Cube.Uniform.spaceFamU
+RangeLIS.PaperText.Cube.Uniform.spaceK
+RangeLIS.PaperText.Cube.Uniform.spaceN
+RangeLIS.PaperText.Cube.Uniform.spaceNL
+RangeLIS.PaperText.Cube.Uniform.startAt
+RangeLIS.PaperText.Cube.Uniform.startK
+RangeLIS.PaperText.Cube.Uniform.startOf
+RangeLIS.PaperText.Cube.Uniform.startU
+RangeLIS.PaperText.Cube.Uniform.stepAt
+RangeLIS.PaperText.Cube.Uniform.stepK
+RangeLIS.PaperText.Cube.Uniform.stepU
+RangeLIS.PaperText.Cube.Uniform.twiceS
+RangeLIS.PaperText.Cube.Whole.budT
+RangeLIS.PaperText.Cube.addRow
+RangeLIS.PaperText.Cube.addT
+RangeLIS.PaperText.Cube.applyW
+RangeLIS.PaperText.Cube.askD
+RangeLIS.PaperText.Cube.askLay
+RangeLIS.PaperText.Cube.askShort
+RangeLIS.PaperText.Cube.askT
+RangeLIS.PaperText.Cube.askWin
+RangeLIS.PaperText.Cube.assignT
+RangeLIS.PaperText.Cube.assignW
+RangeLIS.PaperText.Cube.bandT
+RangeLIS.PaperText.Cube.bandsT
+RangeLIS.PaperText.Cube.bandsW
+RangeLIS.PaperText.Cube.build1
+RangeLIS.PaperText.Cube.build2
+RangeLIS.PaperText.Cube.buildLT
+RangeLIS.PaperText.Cube.buildRow
+RangeLIS.PaperText.Cube.buildT
+RangeLIS.PaperText.Cube.buildW
+RangeLIS.PaperText.Cube.change3
+RangeLIS.PaperText.Cube.changeD
+RangeLIS.PaperText.Cube.combL
+RangeLIS.PaperText.Cube.cubeAssignW
+RangeLIS.PaperText.Cube.cubeBuilder
+RangeLIS.PaperText.Cube.cubeDict
+RangeLIS.PaperText.Cube.cubePre
+RangeLIS.PaperText.Cube.cubePreW
+RangeLIS.PaperText.Cube.cubeRowBuilder
+RangeLIS.PaperText.Cube.cubeRun
+RangeLIS.PaperText.Cube.cubeRunW
+RangeLIS.PaperText.Cube.cubeScores
+RangeLIS.PaperText.Cube.cutIdx
+RangeLIS.PaperText.Cube.cutS
+RangeLIS.PaperText.Cube.drawS
+RangeLIS.PaperText.Cube.endsI
+RangeLIS.PaperText.Cube.endsL
+RangeLIS.PaperText.Cube.evB
+RangeLIS.PaperText.Cube.evF
+RangeLIS.PaperText.Cube.evS
+RangeLIS.PaperText.Cube.event1
+RangeLIS.PaperText.Cube.event2
+RangeLIS.PaperText.Cube.eventLT
+RangeLIS.PaperText.Cube.eventT
+RangeLIS.PaperText.Cube.eventW
+RangeLIS.PaperText.Cube.extBody
+RangeLIS.PaperText.Cube.extCopy
+RangeLIS.PaperText.Cube.extI
+RangeLIS.PaperText.Cube.extLay
+RangeLIS.PaperText.Cube.extRow
+RangeLIS.PaperText.Cube.extShort
+RangeLIS.PaperText.Cube.externalS
+RangeLIS.PaperText.Cube.fillS
+RangeLIS.PaperText.Cube.findA
+RangeLIS.PaperText.Cube.findE
+RangeLIS.PaperText.Cube.findI
+RangeLIS.PaperText.Cube.findJ
+RangeLIS.PaperText.Cube.firstPiv
+RangeLIS.PaperText.Cube.firstT
+RangeLIS.PaperText.Cube.initL
+RangeLIS.PaperText.Cube.initT
+RangeLIS.PaperText.Cube.initW
+RangeLIS.PaperText.Cube.innerW
+RangeLIS.PaperText.Cube.insK
+RangeLIS.PaperText.Cube.insL
+RangeLIS.PaperText.Cube.itemW
+RangeLIS.PaperText.Cube.joinL
+RangeLIS.PaperText.Cube.keyBody
+RangeLIS.PaperText.Cube.keyCell
+RangeLIS.PaperText.Cube.keyCopy
+RangeLIS.PaperText.Cube.legProg
+RangeLIS.PaperText.Cube.legsT
+RangeLIS.PaperText.Cube.listW
+RangeLIS.PaperText.Cube.locBody
+RangeLIS.PaperText.Cube.locCell
+RangeLIS.PaperText.Cube.locCopy
+RangeLIS.PaperText.Cube.locLay
+RangeLIS.PaperText.Cube.locShort
+RangeLIS.PaperText.Cube.localS
+RangeLIS.PaperText.Cube.lookL
+RangeLIS.PaperText.Cube.loopT
+RangeLIS.PaperText.Cube.loopW
+RangeLIS.PaperText.Cube.mapArr
+RangeLIS.PaperText.Cube.mapFrom
+RangeLIS.PaperText.Cube.mergeS
+RangeLIS.PaperText.Cube.mkCopy
+RangeLIS.PaperText.Cube.mkDuo
+RangeLIS.PaperText.Cube.mkLay
+RangeLIS.PaperText.Cube.mkRow
+RangeLIS.PaperText.Cube.mkShort
+RangeLIS.PaperText.Cube.mkTr
+RangeLIS.PaperText.Cube.mkWin
+RangeLIS.PaperText.Cube.modify1
+RangeLIS.PaperText.Cube.moveT
+RangeLIS.PaperText.Cube.near
+RangeLIS.PaperText.Cube.nextT
+RangeLIS.PaperText.Cube.numS
+RangeLIS.PaperText.Cube.numsL
+RangeLIS.PaperText.Cube.one
+RangeLIS.PaperText.Cube.orderL
+RangeLIS.PaperText.Cube.outerW
+RangeLIS.PaperText.Cube.pairsL
+RangeLIS.PaperText.Cube.pickL
+RangeLIS.PaperText.Cube.piecesL
+RangeLIS.PaperText.Cube.planL
+RangeLIS.PaperText.Cube.planP
+RangeLIS.PaperText.Cube.planner
+RangeLIS.PaperText.Cube.powS
+RangeLIS.PaperText.Cube.probeS
+RangeLIS.PaperText.Cube.ptsL
+RangeLIS.PaperText.Cube.rankL
+RangeLIS.PaperText.Cube.read1
+RangeLIS.PaperText.Cube.readA
+RangeLIS.PaperText.Cube.readB
+RangeLIS.PaperText.Cube.readFirstT
+RangeLIS.PaperText.Cube.readSecondT
+RangeLIS.PaperText.Cube.readT
+RangeLIS.PaperText.Cube.repairD
+RangeLIS.PaperText.Cube.repairT
+RangeLIS.PaperText.Cube.roundT
+RangeLIS.PaperText.Cube.roundW
+RangeLIS.PaperText.Cube.roundsW
+RangeLIS.PaperText.Cube.rowBuilder
+RangeLIS.PaperText.Cube.rowLay
+RangeLIS.PaperText.Cube.rowP
+RangeLIS.PaperText.Cube.rowShort
+RangeLIS.PaperText.Cube.runW
+RangeLIS.PaperText.Cube.scalesL
+RangeLIS.PaperText.Cube.scoreBuildT
+RangeLIS.PaperText.Cube.scoresT
+RangeLIS.PaperText.Cube.seek
+RangeLIS.PaperText.Cube.shortProg
+RangeLIS.PaperText.Cube.spanL
+RangeLIS.PaperText.Cube.startsS
+RangeLIS.PaperText.Cube.tagS
+RangeLIS.PaperText.Cube.testT
+RangeLIS.PaperText.Cube.textRun
+RangeLIS.PaperText.Cube.theBuild
+RangeLIS.PaperText.Cube.theScores
+RangeLIS.PaperText.Cube.treeDict
+RangeLIS.PaperText.Cube.walkT
+RangeLIS.PaperText.Cube.weight
+RangeLIS.PaperText.Cube.winP
+RangeLIS.PaperText.Cube.windowsL
+RangeLIS.PaperText.Legs.highR
+RangeLIS.PaperText.Legs.legsProg
+RangeLIS.PaperText.Legs.lowR
+RangeLIS.PaperText.Sweep.FS
+RangeLIS.PaperText.Sweep.Tr.flat
+RangeLIS.PaperText.Sweep.Tr.put
+RangeLIS.PaperText.Sweep.Uniform.layAt
+RangeLIS.PaperText.Sweep.Uniform.startR
+RangeLIS.PaperText.Sweep.Uniform.stepR
+RangeLIS.PaperText.Sweep.Whole.editR
+RangeLIS.PaperText.Sweep.Whole.layR
+RangeLIS.PaperText.Sweep.Whole.preS
+RangeLIS.PaperText.Sweep.Whole.runR
+RangeLIS.PaperText.Sweep.adv
+RangeLIS.PaperText.Sweep.arrW
+RangeLIS.PaperText.Sweep.atL
+RangeLIS.PaperText.Sweep.build
+RangeLIS.PaperText.Sweep.cellsS
+RangeLIS.PaperText.Sweep.cntS
+RangeLIS.PaperText.Sweep.editT
+RangeLIS.PaperText.Sweep.editW
+RangeLIS.PaperText.Sweep.firstL
+RangeLIS.PaperText.Sweep.flip
+RangeLIS.PaperText.Sweep.foldB
+RangeLIS.PaperText.Sweep.fresh
+RangeLIS.PaperText.Sweep.ins
+RangeLIS.PaperText.Sweep.into
+RangeLIS.PaperText.Sweep.loop
+RangeLIS.PaperText.Sweep.mk
+RangeLIS.PaperText.Sweep.move
+RangeLIS.PaperText.Sweep.onceS
+RangeLIS.PaperText.Sweep.pageS
+RangeLIS.PaperText.Sweep.parS
+RangeLIS.PaperText.Sweep.pos
+RangeLIS.PaperText.Sweep.powS
+RangeLIS.PaperText.Sweep.put
+RangeLIS.PaperText.Sweep.puts
+RangeLIS.PaperText.Sweep.putsT
+RangeLIS.PaperText.Sweep.rangeW
+RangeLIS.PaperText.Sweep.rankL
+RangeLIS.PaperText.Sweep.revT
+RangeLIS.PaperText.Sweep.seekS
+RangeLIS.PaperText.Sweep.sizeT
+RangeLIS.PaperText.Sweep.startW
+RangeLIS.PaperText.Sweep.sub
+RangeLIS.PaperText.Sweep.sweepV
+RangeLIS.PaperText.Sweep.szS
+RangeLIS.PaperText.Sweep.upS
+RangeLIS.PaperText.Sweep.wrS
+RangeLIS.PaperText.Switch.ahead
+RangeLIS.PaperText.Switch.arg
+RangeLIS.PaperText.Switch.ask
+RangeLIS.PaperText.Switch.build
+RangeLIS.PaperText.Switch.link
+RangeLIS.PaperText.Switch.repair
+RangeLIS.PaperText.Switch.visit
+RangeLIS.PaperText.Uni.capT
+RangeLIS.PaperText.Uni.clogT
+RangeLIS.PaperText.Uni.findT
+RangeLIS.PaperText.Uni.lgT
+RangeLIS.PaperText.Uni.logT
+RangeLIS.PaperText.Uni.okT
+RangeLIS.PaperText.Uni.powT
+RangeLIS.PaperText.Uni.ratT
+RangeLIS.PaperText.Uni.rootT
+RangeLIS.PaperText.XGap.Dyn.ask
+RangeLIS.PaperText.XGap.Dyn.edit
+RangeLIS.PaperText.XGap.Dyn.start
+RangeLIS.PaperText.XGap.bitsT
+RangeLIS.PaperText.XGap.botV
+RangeLIS.PaperText.XGap.buildV
+RangeLIS.PaperText.XGap.cellsG
+RangeLIS.PaperText.XGap.corV
+RangeLIS.PaperText.XGap.editG
+RangeLIS.PaperText.XGap.gapV
+RangeLIS.PaperText.XGap.growPer
+RangeLIS.PaperText.XGap.growTrade
+RangeLIS.PaperText.XGap.growV
+RangeLIS.PaperText.XGap.growWorst
+RangeLIS.PaperText.XGap.idle
+RangeLIS.PaperText.XGap.innerV
+RangeLIS.PaperText.XGap.listG
+RangeLIS.PaperText.XGap.listLine
+RangeLIS.PaperText.XGap.listPer
+RangeLIS.PaperText.XGap.listTrade
+RangeLIS.PaperText.XGap.listWorst
+RangeLIS.PaperText.XGap.movesV
+RangeLIS.PaperText.XGap.noBits
+RangeLIS.PaperText.XGap.ofService
+RangeLIS.PaperText.XGap.quietV
+RangeLIS.PaperText.XGap.readL
+RangeLIS.PaperText.XGap.setL
+RangeLIS.PaperText.XGap.setLay
+RangeLIS.PaperText.XGap.startG
+RangeLIS.PaperText.XGap.twiceS
+RangeLIS.PaperText.XGap.worP
+RangeLIS.PaperText.XGap.worV
+RangeLIS.PaperText.freeRuns
+RangeLIS.PaperText.spaceT
+RangeLIS.PaperText.upEv
+HELPERS
+RangeLIS.PaperText.Background.VV
+RangeLIS.PaperText.Background.XX
+RangeLIS.PaperText.Background.qq
+RangeLIS.PaperText.Below.All.bandOf
+RangeLIS.PaperText.Below.All.half
+RangeLIS.PaperText.Below.All.jumpOf
+RangeLIS.PaperText.Below.All.lastS
+RangeLIS.PaperText.Below.Pick.bandRect
+RangeLIS.PaperText.Below.Pick.better
+RangeLIS.PaperText.Below.Pick.frameHigh
+RangeLIS.PaperText.Below.Pick.frameLow
+RangeLIS.PaperText.Below.Pick.jumpRect
+RangeLIS.PaperText.Below.TextFile.Cnt.num
+RangeLIS.PaperText.Below.Trade.boxQ
+RangeLIS.PaperText.Below.Trade.envQ
+RangeLIS.PaperText.Below.Trade.joinV
+RangeLIS.PaperText.Below.Trade.perV
+RangeLIS.PaperText.Below.Trade.periodQ
+RangeLIS.PaperText.Below.Trade.sizeE
+RangeLIS.PaperText.Below.Trade.sizeG
+RangeLIS.PaperText.Below.Trade.sizeH
+RangeLIS.PaperText.Below.Trade.sizeR
+RangeLIS.PaperText.Below.Trade.spotQ
+RangeLIS.PaperText.Below.later
+RangeLIS.PaperText.Below.leftV
+RangeLIS.PaperText.Below.nextCutT
+RangeLIS.PaperText.Below.noteT
+RangeLIS.PaperText.Below.turnPt
+RangeLIS.PaperText.Below.turnV
+RangeLIS.PaperText.Below.twoP
+RangeLIS.PaperText.Below.twoV
+RangeLIS.PaperText.Cube.Coins.bit
+RangeLIS.PaperText.Cube.Gap.bot
+RangeLIS.PaperText.Cube.Gap.fill
+RangeLIS.PaperText.Cube.Gap.move
+RangeLIS.PaperText.Cube.Gap.par
+RangeLIS.PaperText.Cube.GapList.up
+RangeLIS.PaperText.Cube.GrowList.stream
+RangeLIS.PaperText.Cube.JobW.ready
+RangeLIS.PaperText.Cube.Par.M
+RangeLIS.PaperText.Cube.Par.Y
+RangeLIS.PaperText.Cube.Par.blockOf
+RangeLIS.PaperText.Cube.Par.n'
+RangeLIS.PaperText.Cube.Ring.pop?
+RangeLIS.PaperText.Cube.Uniform.tapeK
+RangeLIS.PaperText.Cube.Uniform.wordsK
+RangeLIS.PaperText.Cube.Whole.budF
+RangeLIS.PaperText.Cube.Whole.priceF
+RangeLIS.PaperText.Cube.before
+RangeLIS.PaperText.Cube.better
+RangeLIS.PaperText.Cube.bits
+RangeLIS.PaperText.Cube.clipB
+RangeLIS.PaperText.Cube.comb
+RangeLIS.PaperText.Cube.cubeJobPrice
+RangeLIS.PaperText.Cube.cz
+RangeLIS.PaperText.Cube.evPt
+RangeLIS.PaperText.Cube.instInhabitedItem
+RangeLIS.PaperText.Cube.instInhabitedJobW
+RangeLIS.PaperText.Cube.instInhabitedRow
+RangeLIS.PaperText.Cube.instInhabitedSlot
+RangeLIS.PaperText.Cube.instInhabitedWin
+RangeLIS.PaperText.Cube.instInhabitedδ
+RangeLIS.PaperText.Cube.joinB
+RangeLIS.PaperText.Cube.key
+RangeLIS.PaperText.Cube.keyAt
+RangeLIS.PaperText.Cube.keyMax
+RangeLIS.PaperText.Cube.lastOf
+RangeLIS.PaperText.Cube.orderW
+RangeLIS.PaperText.Cube.rndOf
+RangeLIS.PaperText.Cube.rowH
+RangeLIS.PaperText.Cube.rowOf
+RangeLIS.PaperText.Cube.rowPriceW
+RangeLIS.PaperText.Cube.spanA
+RangeLIS.PaperText.Cube.spanB
+RangeLIS.PaperText.Cube.wz
+RangeLIS.PaperText.Sweep.Par.K
+RangeLIS.PaperText.Sweep.Tr.left
+RangeLIS.PaperText.Sweep.Tr.right
+RangeLIS.PaperText.Sweep.ab
+RangeLIS.PaperText.Switch.cmp
+RangeLIS.PaperText.Switch.pick
+RangeLIS.PaperText.XGap.Edit.moves
+RangeLIS.PaperText.XGap.cell
+RangeLIS.PaperText.XGap.code
+RangeLIS.PaperText.XGap.decode
+RangeLIS.PaperText.XGap.low
+RangeLIS.PaperText.XGap.readM
+GIVEN
+b2 (price of an event, in the type of the scores): fun D r => RangeLIS.PaperText.Cube.Filled.unitCost c * (c.S + (r + 1) * (1 + D / c.S)); fun D r => RangeLIS.PaperText.Cube.unitCost c * (c.S + (r + 1) * (1 + D / c.S)); fun D r => max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.partsT_k * DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e) * (c.S + (r + 1) * (1 + D / c.S)); fun D r => max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.scoreCost c.M c.Y) * (c.S + (r + 1) * (1 + D / c.S)); fun D r => τ * (c.S + (r + 1) * (1 + D / c.S))
+κ (the key of an entry): Prod.snd; id
+W (the range of a window): RangeLIS.PaperText.Cube.Win.W; fun x => RangeLIS.PaperText.XGap.quietV (RangeLIS.PaperText.XGap.worP per); fun ℓ => RangeLIS.PaperText.XGap.botV (RangeLIS.PaperText.XGap.ofService (RangeLIS.PaperText.Below.Trade.tradeText K e a a (4 * Sz ℓ))) b; fun ℓ => RangeLIS.PaperText.XGap.quietV (RangeLIS.PaperText.XGap.worV (E ℓ))
+t (one test of a window): fun w => decide (w.W.1 < k ∧ k ≤ w.W.2); fun w => decide (w.W.1 < x1 ∧ x1 ≤ w.W.2); fun w => decide (w.W.1 ≤ z ∧ z ≤ w.W.2); fun w => decide (¬(w.W.1 < x1 ∧ x1 ≤ w.W.2) ∧ w.W.1 < x2 + 1 ∧ x2 + 1 ≤ w.W.2)
+le (one comparison): fun a b => decide (a.1 ≤ b.1); fun a b => decide (a.2 ≤ b.2)
+J (reading an array): getElem! J; getElem! T.J
+f (one random bit; in `lowestT` the counted search tree of one row): RangeLIS.BelowHalf.Dual.gapAt m g s; RangeLIS.PaperText.Sweep.cellsS p i; RangeLIS.PaperText.Sweep.put p d z i; RangeLIS.PaperText.Sweep.put p x.d r.2.1 i; fun i => ↑(w (i + b * q)); fun y => RangeLIS.PaperText.Sweep.ins p v i (decide (j.1 = RangeLIS.PaperText.Sweep.ab x.d p.K x.m ∧ x.g < f)) y j.2; fun y => RangeLIS.PaperText.Sweep.ins p z i (decide (j.1 = RangeLIS.PaperText.Sweep.ab x.d p.K x.m ∧ x.g < f)) y j.2; fun y => RangeLIS.PaperText.Sweep.sub p o i y j.2; fun y => x✝.1 (decide (j.1 = RangeLIS.PaperText.Sweep.ab x.d p.K x.m ∧ x.g < f)) y j.2; fun y => x✝.1 y j.2; fun y off => do let n ← RangeLIS.PaperText.Sweep.cntS i y RangeLIS.PaperText.Sweep.sub p none i y (if x.d = true then 0 else n - 1) off; fun y x => do let y ← RangeLIS.PaperText.Sweep.fresh p d i y pure (y, ()); fun y x => do let y ← x✝.1 y pure (y, ()); fun y x_1 => do let y ← RangeLIS.PaperText.Sweep.fresh p (!x.d) i y pure (y, ()); fun y x_1 => do let y ← RangeLIS.PaperText.Sweep.fresh p x.d i y pure (y, ()); x✝.1; ω.bit q
+adv (the adversary, not counted): 
+POWERS (each exponent was read)
+RangeLIS.PaperText.Cube.Filled.cubeBuilder: DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e
+RangeLIS.PaperText.Cube.Filled.cubeRowBuilder: DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e
+RangeLIS.PaperText.Cube.Par.M: c.S ^ 2
+RangeLIS.PaperText.Cube.Uniform.numsT: S ^ 2
+RangeLIS.PaperText.Cube.Uniform.spaceK: k.T ^ 2
+RangeLIS.PaperText.Cube.Uniform.spaceN: T ^ 2
+RangeLIS.PaperText.Cube.Uniform.startK: k.T ^ 2
+RangeLIS.PaperText.Cube.Uniform.startOf: k.T ^ 2
+RangeLIS.PaperText.Cube.Uniform.stepK: k.T ^ 2
+RangeLIS.PaperText.Cube.Uniform.tapeK: 2 ^ k.w
+RangeLIS.PaperText.Cube.Uniform.tapeK: k.T ^ 2
+RangeLIS.PaperText.Cube.Whole.budF: S ^ 2
+RangeLIS.PaperText.Cube.Whole.budF: l ^ 2
+RangeLIS.PaperText.Cube.Whole.budF: y ^ 2
+RangeLIS.PaperText.Cube.Whole.budT: c.S ^ 2
+RangeLIS.PaperText.Cube.orderL: 2 ^ RangeLIS.PaperText.Cube.rowH c
+LATER (work that is paid in parts: who starts it, who goes on with it)
+defer: DynLIS.CubeOuter.Slow.orderS
+defer: DynLIS.CubeOuter.Slow.roundS
+defer: DynLIS.CubeOuter.Space.startS
+defer: DynLIS.CubeOuter.Space.stepS
+defer: RangeLIS.BelowHalf.Guard.meterS
+defer: RangeLIS.BelowHalf.Guard.stopS
+defer: RangeLIS.Corridor.Worst.assign
+defer: RangeLIS.Corridor.Worst.build
+defer: RangeLIS.PaperText.Cube.instInhabitedJobW
+defer: RangeLIS.PaperText.Cube.orderW
+defer: RangeLIS.PaperText.Cube.roundW
+work: DynLIS.CubeOuter.Slow.roundS
+work: DynLIS.CubeOuter.Space.nextS
+work: RangeLIS.BelowHalf.Guard.goS
+work: RangeLIS.BelowHalf.Guard.stopS
+work: RangeLIS.Corridor.Worst.assign
+work: RangeLIS.PaperText.Cube.roundW
+COMPLAINTS 101
+RangeLIS.PaperText.B.Struct.assign: takes a function that is not counted
+RangeLIS.PaperText.B.Struct.build: takes a function that is not counted
+RangeLIS.PaperText.B.Struct.query: takes a function that is not counted
+RangeLIS.PaperText.B.amortised: returns a function that is not counted
+RangeLIS.PaperText.B.worstCase: returns a function that is not counted
+RangeLIS.PaperText.B.worstPer: returns a function that is not counted
+RangeLIS.PaperText.Below.All.highA: the state stores a type that is an argument in RangeLIS.BelowHalf.Route.OfPiece.Ver.mk in RangeLIS.PaperText.Below.TPiece.mk in RangeLIS.PaperText.Below.TRoute.mk in RangeLIS.PaperText.Below.TPair.mk
+RangeLIS.PaperText.Below.All.lowA: the state stores a type that is an argument in RangeLIS.BelowHalf.Route.OfPiece.Ver.mk in RangeLIS.PaperText.Below.TPiece.mk in RangeLIS.PaperText.Below.TRoute.mk in RangeLIS.PaperText.Below.TLow.mk
+RangeLIS.PaperText.Below.All.textAll: takes a function that is not counted
+RangeLIS.PaperText.Below.Trade.highV: the state stores a type that is an argument in RangeLIS.BelowHalf.Route.OfPiece.Ver.mk in RangeLIS.PaperText.Below.TPiece.mk in RangeLIS.PaperText.Below.TRoute.mk in RangeLIS.PaperText.Below.TPair.mk
+RangeLIS.PaperText.Below.Trade.leafQ: the state stores a type that is an argument in RangeLIS.PaperText.Below.Trade.NodeQ.short in RangeLIS.BelowHalf.Store.Arr.leaf in RangeLIS.BelowHalf.Store.Table.mk in RangeLIS.PaperText.Below.Trade.NestQ.mk in RangeLIS.PaperText.Below.Trade.LeafQ.mk
+RangeLIS.PaperText.Below.Trade.lowU: the state stores a type that is an argument in RangeLIS.BelowHalf.Route.OfPiece.Ver.mk in RangeLIS.PaperText.Below.TPiece.mk in RangeLIS.PaperText.Below.TRoute.mk in RangeLIS.PaperText.Below.TLow.mk
+RangeLIS.PaperText.Below.Trade.textQ: takes a function that is not counted
+RangeLIS.PaperText.Below.leafT: the state stores a type that is an argument in RangeLIS.PaperText.Below.LeafStT.mk
+RangeLIS.PaperText.Cube.GrowList.buildS: takes a function that is not counted
+RangeLIS.PaperText.Cube.GrowList.growS: takes a function that is not counted
+RangeLIS.PaperText.Cube.GrowList.runG: takes a function that is not counted
+RangeLIS.PaperText.Cube.GrowList.stream: Fin.instOfNat is not charged
+RangeLIS.PaperText.Cube.GrowList.turnS: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.assignA: cast is not charged
+RangeLIS.PaperText.Cube.Uniform.assignA: cast is used for a function
+RangeLIS.PaperText.Cube.Uniform.assignU: cast is not charged
+RangeLIS.PaperText.Cube.Uniform.assignU: cast is used for a function
+RangeLIS.PaperText.Cube.Uniform.drawU: List.range is not charged
+RangeLIS.PaperText.Cube.Uniform.drawU: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.famU: drops the steps of a computation
+RangeLIS.PaperText.Cube.Uniform.famU: returns a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.famU: the state stores a type that does not reduce
+RangeLIS.PaperText.Cube.Uniform.numsT: NPow.toPow is not charged
+RangeLIS.PaperText.Cube.Uniform.numsT: Nat.instMonoid is not charged
+RangeLIS.PaperText.Cube.Uniform.numsT: instHPow is not charged
+RangeLIS.PaperText.Cube.Uniform.preA: cast is not charged
+RangeLIS.PaperText.Cube.Uniform.preA: cast is used for RangeLIS.Steps
+RangeLIS.PaperText.Cube.Uniform.preA: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.preTG: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.preU: cast is not charged
+RangeLIS.PaperText.Cube.Uniform.preU: cast is used for RangeLIS.Steps
+RangeLIS.PaperText.Cube.Uniform.preU: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.preWG: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.proved: drops the steps of a computation
+RangeLIS.PaperText.Cube.Uniform.proved: steps made by hand
+RangeLIS.PaperText.Cube.Uniform.runA: List.instAppend is not charged
+RangeLIS.PaperText.Cube.Uniform.runA: instHAppendOfAppend is not charged
+RangeLIS.PaperText.Cube.Uniform.runA: recurses without a tick
+RangeLIS.PaperText.Cube.Uniform.runU: List.instAppend is not charged
+RangeLIS.PaperText.Cube.Uniform.runU: instHAppendOfAppend is not charged
+RangeLIS.PaperText.Cube.Uniform.runU: recurses without a tick
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: Bind.bind is used for a function
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: Prod.fst is used for a function
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: Prod.mk is used for a function
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: Prod.snd is used for a function
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: Pure.pure is used for a function
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: RangeLIS.PaperText.Cube.GrowList.Fam.mk is used for a function
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: cast is not charged
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: cast is used for a function
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: drops the steps of a computation
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: returns a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.spaceFamU: the state stores a type that does not reduce
+RangeLIS.PaperText.Cube.Uniform.spaceK: NPow.toPow is not charged
+RangeLIS.PaperText.Cube.Uniform.spaceK: Nat.instMonoid is not charged
+RangeLIS.PaperText.Cube.Uniform.spaceK: instHPow is not charged
+RangeLIS.PaperText.Cube.Uniform.spaceN: NPow.toPow is not charged
+RangeLIS.PaperText.Cube.Uniform.spaceN: Nat.instMonoid is not charged
+RangeLIS.PaperText.Cube.Uniform.spaceN: instHPow is not charged
+RangeLIS.PaperText.Cube.Uniform.startAt: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.startK: Bind.bind is used for a function
+RangeLIS.PaperText.Cube.Uniform.startK: NPow.toPow is not charged
+RangeLIS.PaperText.Cube.Uniform.startK: Nat.instMonoid is not charged
+RangeLIS.PaperText.Cube.Uniform.startK: Prod.mk is used for a function
+RangeLIS.PaperText.Cube.Uniform.startK: Pure.pure is used for a function
+RangeLIS.PaperText.Cube.Uniform.startK: instHPow is not charged
+RangeLIS.PaperText.Cube.Uniform.startK: returns a function
+RangeLIS.PaperText.Cube.Uniform.startK: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.startU: cast is not charged
+RangeLIS.PaperText.Cube.Uniform.startU: cast is used for RangeLIS.Steps
+RangeLIS.PaperText.Cube.Uniform.startU: takes a function that is not counted
+RangeLIS.PaperText.Cube.Uniform.stepK: NPow.toPow is not charged
+RangeLIS.PaperText.Cube.Uniform.stepK: Nat.instMonoid is not charged
+RangeLIS.PaperText.Cube.Uniform.stepK: instHPow is not charged
+RangeLIS.PaperText.Cube.Uniform.stepU: cast is not charged
+RangeLIS.PaperText.Cube.Uniform.stepU: cast is used for a function
+RangeLIS.PaperText.Cube.Uniform.wordsK: finFunctionFinEquiv is not charged
+RangeLIS.PaperText.Cube.Whole.budF: NPow.toPow is not charged
+RangeLIS.PaperText.Cube.Whole.budF: Nat.instMonoid is not charged
+RangeLIS.PaperText.Cube.Whole.budF: instHPow is not charged
+RangeLIS.PaperText.Cube.Whole.budT: NPow.toPow is not charged
+RangeLIS.PaperText.Cube.Whole.budT: Nat.instMonoid is not charged
+RangeLIS.PaperText.Cube.Whole.budT: instHPow is not charged
+RangeLIS.PaperText.Sweep.Uniform.layAt: takes a function that is not counted
+RangeLIS.PaperText.Sweep.Uniform.startR: cast is not charged
+RangeLIS.PaperText.Sweep.Uniform.startR: cast is used for RangeLIS.Steps
+RangeLIS.PaperText.Sweep.Uniform.startR: takes a function that is not counted
+RangeLIS.PaperText.Sweep.Uniform.stepR: cast is not charged
+RangeLIS.PaperText.Sweep.Uniform.stepR: cast is used for a function
+RangeLIS.PaperText.Sweep.cellsS: a case that does not start with tick
+RangeLIS.PaperText.XGap.buildV: takes a function that is not counted
+RangeLIS.PaperText.XGap.growTrade: takes a function that is not counted
+RangeLIS.PaperText.XGap.growV: takes a function that is not counted
+RangeLIS.PaperText.XGap.growWorst: takes a function that is not counted
+RangeLIS.PaperText.XGap.innerV: takes a function that is not counted
+RangeLIS.PaperText.freeRuns: drops the steps of a computation
+5 bad definitions rejected, each for its reason
+6 good definitions accepted
+13 bad definitions rejected, each for its reason
+12 bad definitions rejected, each for its reason
+4 good definitions accepted
+2 bad definitions rejected, each for its reason
+12 good definitions accepted
+3 bad definitions rejected, each for its reason
+COMPUTED
+1 programs, 5 definitions; computed: []
+1 programs, 8 definitions; computed: [RangeLIS.PaperText.Cube.lgY (from Mut.bad)]
+1 programs, 11 definitions; computed: [RangeLIS.PaperText.Cube.lgY (from Mut.bad')]
+1 programs, 9 definitions; computed: [RangeLIS.PaperText.Cube.lgY (from Mut.later)]
+1 programs, 4 definitions; computed: [RangeLIS.PaperText.Cube.cubeBudget (from Mut.reads)]
+24 programs, 2090 definitions; computed: []
+4 programs, 787 definitions; computed: [RangeLIS.PaperText.Cube.cubeBudget (from RangeLIS.PaperText.Cube.cubeAssignW), RangeLIS.PaperText.Cube.Filled.cubeBudget (from RangeLIS.PaperText.Cube.Filled.cubeAssignW)]
+11 programs, 894 definitions; computed: [RangeLIS.PaperText.Cube.Filled.cubeBudget (from RangeLIS.PaperText.Cube.Filled.cubeAssignW), RangeLIS.PaperText.Cube.cubePar (from RangeLIS.PaperText.Cube.Gap.par), RangeLIS.Gap.slotN (from RangeLIS.PaperText.Cube.Filled.GapList.preW), RangeLIS.PaperText.Sweep.sizeW (from RangeLIS.PaperText.Cube.Filled.Sweep.Whole.preR)]
+16 programs, 1191 definitions; computed: []
+2 programs, 830 definitions; computed: [RangeLIS.PaperText.Cube.GrowList.rows (from RangeLIS.PaperText.Cube.Uniform.wordsK)]
+4 programs, 541 definitions; computed: [RangeLIS.PaperText.B.cells (from RangeLIS.PaperText.B.worstPer), RangeLIS.PaperText.B.shift (from RangeLIS.PaperText.B.worstPer), RangeLIS.Corridor.Worst.memory (from RangeLIS.PaperText.B.worstPer), RangeLIS.Corridor.Worst.run (from RangeLIS.Corridor.Worst.stepsOf), RangeLIS.Corridor.Worst.served (from RangeLIS.Corridor.Worst.memory), RangeLIS.Corridor.Worst.stepsOf (from RangeLIS.Corridor.Worst.memory)]
+7 programs, 909 definitions; computed: []
+597 programs, 2658 definitions; computed: [RangeLIS.PaperText.B.cells (from RangeLIS.PaperText.B.amortised), RangeLIS.PaperText.B.shift (from RangeLIS.PaperText.B.worstCase), RangeLIS.PaperText.Cube.GrowList.rows (from RangeLIS.PaperText.Cube.Uniform.wordsK), RangeLIS.Corridor.Wrap.book (from RangeLIS.Corridor.Wrap.booked), RangeLIS.Corridor.Wrap.booked (from RangeLIS.Corridor.Wrap.memory), RangeLIS.Corridor.Worst.memory (from RangeLIS.PaperText.B.worstCase), RangeLIS.Corridor.Worst.run (from RangeLIS.Corridor.Worst.stepsOf), RangeLIS.Corridor.Worst.served (from RangeLIS.Corridor.Worst.memory), RangeLIS.Corridor.Worst.stepsOf (from RangeLIS.Corridor.Worst.memory), RangeLIS.PaperText.Cube.cubeBudget (from RangeLIS.PaperText.Cube.cubeAssignW), RangeLIS.PaperText.Cube.Filled.cubeBudget (from RangeLIS.PaperText.Cube.Filled.cubeAssignW), RangeLIS.PaperText.Cube.cubePar (from RangeLIS.PaperText.Cube.Gap.par), RangeLIS.Gap.slotN (from RangeLIS.PaperText.Cube.Filled.GapList.preW), RangeLIS.PaperText.Sweep.sizeW (from RangeLIS.PaperText.Cube.Filled.Sweep.Whole.preR)]
+NOTATIONS
+scoped notation:max "birthO " O:max n:max χ:max D:max Ps:max on:max Z:max 
+scoped notation:max "birthT " n:max χ:max D:max Ps:max on:max Z:max 
+scoped notation:max "kitO " O:max n:max S:max χ:max 
+scoped notation:max "kitT " n:max S:max χ:max 
+scoped notation:max "startReal " n:max χ:max D:max Z:max 

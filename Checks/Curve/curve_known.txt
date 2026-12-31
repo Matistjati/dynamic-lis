@@ -1,0 +1,53 @@
+# DEFINITION | text of the complaint | class: C constant or paid elsewhere, S only for statements, F finding (hidden work, to repair) | reason
+Little.highRetireT | Array.toList | C | goes to fixedT, which passes over the list and pays
+Little.smallBuildT | Array.toList | C | goes to mapL
+One.onceT | Array.toList | C | goes to numT
+Ind.Tall.zerosT | Array.toList | C | goes to traverseL
+Ind.Tall.closeT | Array.toList | C | goes to mapL
+Little.Trie.fill | does not start with tick | C | the case ends in put, which ticks
+Pass.Nest.pathsT | does not start with tick | C | the case .zero is one mapL
+Pass.Nest.solveT | does not start with tick | C | the case .zero is one mapL
+markT | does not start with tick | C | writeA pays one step in each round
+legsT | does not start with tick | C | mapL pays in each round
+stackT | recurses without a tick | C | [] is a mapL, the other case calls tackT, which ticks
+Quest.unitTabT | recurses without a tick | C | [] is Table.start, the other case calls Table.get
+Quest.dealT | does not start with tick | C | [] is Table.start
+Quest.layersT | does not start with tick | C | layerT ticks first
+Ind.tower | a plain function that recurses | C | makes the record of the programs for the height h and the level i: program text, a table of (h, i); no step of a run depends on it
+Little.triAt | | S | replays a life for a statement
+Few.quadAt | | S | the same
+Rates.runT | | S | the same
+Ind.Comp.storeL | | S | the meaning of storeT as a list
+One.layersOf | | S | the meaning of a call as a list
+Ind.Sense.depth | takes Finset | S | a field of the record of meanings
+Little.SmallHigh.last | | S | not reached by the four roots of the filled program; only for statements
+Little.lifeB | | S | not reached by the four roots of the filled program; only for statements
+Little.lifeC | | S | not reached by the four roots of the filled program; only for statements
+Little.lifeF | | S | not reached by the four roots of the filled program; only for statements
+Little.lastOf | | S | not reached by the four roots of the filled program; only for statements
+Top.noSpec | | S | not reached by the four roots of the filled program; only for statements
+Ind.Par.right | | S | a number of the set-up (once for each n), given to the program and not computed by it; not reached by the four roots of the filled program
+Above.aboveCaps | | S | a number of the set-up (once for each n), given to the program and not computed by it; not reached by the four roots of the filled program
+Above.aboveJs | | S | a number of the set-up (once for each n), given to the program and not computed by it; not reached by the four roots of the filled program
+Above.aboveMaker | | S | a number of the set-up (once for each n), given to the program and not computed by it; not reached by the four roots of the filled program
+Above.aboveQ | | S | a number of the set-up (once for each n), given to the program and not computed by it; not reached by the four roots of the filled program
+Above.aboveR | | S | a number of the set-up (once for each n), given to the program and not computed by it; not reached by the four roots of the filled program
+Above.aboveText | | S | a number of the set-up (once for each n), given to the program and not computed by it; not reached by the four roots of the filled program
+Above.rightText | | S | a number of the set-up (once for each n), given to the program and not computed by it; not reached by the four roots of the filled program
+Ind.Tall.Cell.hit | | S | not reached by the four roots of the filled program; only for statements
+Quest.dress | | S | not reached by the four roots of the filled program; only for statements
+Ind.Comp.theNears | | S | not reached by the four roots of the filled program; only for statements
+Ind.Tall.kit | List.getD | C | only the numbers p₀, p₁, d of `stay`; `lo` at the first pair pays for the same walk, and `TermKit.sideT` returns at once on an empty list
+Ind.Tall.kit | List.instGetElem?NatLtLength | C | the same
+DynLIS.CubeOuter.lg | Nat.log | C | two logarithms in `Little.siteOf`, once for each birth of a small triangle, beside a `mapL` over all random words, which pays more
+Little.High.lays | Array.toList | C | the layers as a list: each taker passes over the whole list and pays (curve_takers.txt); one layer is read from the array (`High.layT`)
+Low.oneReads | Classical.indefiniteDescription | S | a price with its proof; no program
+Low.twoReads | Classical.indefiniteDescription | S | a price with its proof; no program
+DynLIS.CubeOuter.Price.unit | | S | the value of a price, for the bounds
+DynLIS.CubeBlock.K3.exists_poly | | S | a lemma on prices
+Quest.cellOf | | S | the value of a counted program, for statements
+Quest.lowOf | | S | the value of a counted program, for statements
+Quest.seen | | S | what a search has seen, for statements
+RangeLIS.Gap.slotH | Nat.log | C | the size `slotN n` of the inner structure of a list: it chooses the program for the size, once for each size; where it is needed as a number, `slotNums` computes it in steps
+RangeLIS.Gap.slotN | | C | the same
+RangeLIS.PivotAlg.lg | Nat.log | C | the same, in `slotS`

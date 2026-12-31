@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ChallengeLower",
+  "solution_module": "SolutionLower",
+  "theorem_names": [
+    "RangeLIS.Headline.WholeLowerDet_reduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

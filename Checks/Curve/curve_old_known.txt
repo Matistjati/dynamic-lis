@@ -1,0 +1,62 @@
+AFTER DynLIS.CubeBlock.K4.pass | order: the value is a `let` made before the write; a local array of the build
+ALIAS RangeLIS.Charges.msortS | lists; nothing is written
+PART RangeLIS.Curve.Few.fastsEventT | persistent on purpose: a tree with path copying and a price for each node; `T.put` replaces the cell that was read
+AFTER RangeLIS.Curve.Few.quadEventT | persistent on purpose: a tree with path copying and a price for each node; the triangle after the event is asked for its cells
+AFTER RangeLIS.Curve.High.offer | order and types: the search state `s` is a value of trees; the trial `T` is kept with its first state, both are persistent
+SHARED RangeLIS.Curve.High.offer | order and types: the search state `s` is a value of trees; the trial `T` is kept with its first state, both are persistent
+AFTER RangeLIS.Curve.Ind.Comp.addCellsT | only the old size `C.size`, one word that is known before the push
+AFTER RangeLIS.Curve.Ind.Comp.bearT | only the old size
+SHARED RangeLIS.Curve.Ind.Comp.bearT | only the old size
+PART RangeLIS.Curve.Ind.Comp.cellsT | the write that follows replaces the cell that was read
+PART RangeLIS.Curve.Ind.Comp.changeT | the same
+ALIAS RangeLIS.Curve.Ind.Comp.eventT | `r` holds generations and regions (numbers, points). In `changeT (T.name.move (s'.ask q) …) g s'` the program runs before `s.gens` is written, and `ask` does not name `gens`. WHAT IT KEEPS of `s'.cells` was read by hand
+SHARED RangeLIS.Curve.Ind.Comp.eventT | `r` holds generations and regions (numbers, points). In `changeT (T.name.move (s'.ask q) …) g s'` the program runs before `s.gens` is written, and `ask` does not name `gens`. WHAT IT KEEPS of `s'.cells` was read by hand
+SHARED RangeLIS.Curve.Ind.Comp.exposeT | the same with `T.name.set`
+ALIAS RangeLIS.Curve.Ind.Comp.genCloseT | `C` is the new array of the cells; of `s.gens` it knows the numbers `b.o`, `b.m` and the new terms
+PART RangeLIS.Curve.Ind.Comp.genCloseT | the same
+ALIAS RangeLIS.Curve.Ind.Comp.genEventT | the same
+PART RangeLIS.Curve.Ind.Comp.genEventT | the same
+ALIAS RangeLIS.Curve.Ind.Logs.eventT | a tree of numbers, persistent
+ALIAS RangeLIS.Curve.Ind.Tall.Flank.adoptT | `L` holds tables of numbers (`Stripe`, `Shift`, `RectIndex`); the kids were asked before the write
+SHARED RangeLIS.Curve.Ind.Tall.Flank.adoptT | `exposesT` and what it lends read of the flank only `base`, `src`, `ways`, `log` (READS of `Flank.lend`), not the kids
+PART RangeLIS.Curve.Ind.Tall.Flank.exposesT | `K.put r.id` replaces the group that was changed; the next step gets the new table
+SHARED RangeLIS.Curve.Ind.Tall.Flank.hitT | the same for `hitsT`
+PART RangeLIS.Curve.Ind.Tall.Flank.hitsT | the same
+SHARED RangeLIS.Curve.Ind.Tall.flankT | the same at the birth: the kids of the flank are still empty
+PART RangeLIS.Curve.Little.rewrapsT | persistent on purpose: a tree with path copying and a price for each node; `T.put` replaces the cell
+ALIAS RangeLIS.Curve.Low.Cross.eventT | `F` is the new forward row; of `x` the function `lent` names only `opens` (READS)
+AFTER RangeLIS.Curve.Low.Cross.openT | the two rows are different tables; the lists `v.F`, `v.B` were read before, nothing changed them; `tellT` reads of `y` only `lent`: `opens`, a persistent table (READS)
+ALIAS RangeLIS.Curve.Low.Cross.openT | the two rows are different tables; the lists `v.F`, `v.B` were read before, nothing changed them; `tellT` reads of `y` only `lent`: `opens`, a persistent table (READS)
+SHARED RangeLIS.Curve.Low.Cross.openT | the two rows are different tables; the lists `v.F`, `v.B` were read before, nothing changed them; `tellT` reads of `y` only `lent`: `opens`, a persistent table (READS)
+PART RangeLIS.Curve.Low.bumpsT | persistent on purpose: a tree with path copying and a price for each node; `T.put` replaces the cell
+AFTER RangeLIS.Curve.Low.dropsT | persistent on purpose: a tree with path copying and a price for each node; O3 compares the outputs before and after a drop, both versions of `Table Low.Ver` are read
+SHARED RangeLIS.Curve.Net.putT | `B.getD c.1 []` is the cell that is written, read before the write; the array is local
+AFTER RangeLIS.Curve.One.privateT | the search state `w` is kept beside its line: a value of trees, no array is written in it
+PART RangeLIS.Curve.Quest.alongT | the write that follows replaces the cell that was read
+PART RangeLIS.Curve.Quest.itemsT | the same
+SHARED RangeLIS.Curve.refitT | `s.L` is a table with path copying; the old version stays in the log of the searches (R5)
+SHARED RangeLIS.Curve.reweighT | the same
+AFTER DynLIS.CubeBlock.K9.legEventS | persistent: kernel of the paper; its states are trees with path copying, its arrays are written only while K4.pass and K8.fillS build them
+AFTER DynLIS.CubeBlock.K9.shortEventS | persistent: kernel of the paper; its states are trees with path copying, its arrays are written only while K4.pass and K8.fillS build them
+AFTER RangeLIS.PaperText.Cube.Layer.firstT | persistent: kernel of the paper; its states are trees with path copying, its arrays are written only while K4.pass and K8.fillS build them
+AFTER RangeLIS.PaperText.Cube.Layer.laterT | persistent: kernel of the paper; its states are trees with path copying, its arrays are written only while K4.pass and K8.fillS build them
+ALIAS DynLIS.CubeBlock.K8.crossS | persistent: kernel of the paper; its states are trees with path copying, its arrays are written only while K4.pass and K8.fillS build them
+SHARED DynLIS.CubeBlock.K6.newKer | persistent: kernel of the paper; its states are trees with path copying, its arrays are written only while K4.pass and K8.fillS build them
+SHARED DynLIS.CubeBlock.K8.liftS | persistent: kernel of the paper; its states are trees with path copying, its arrays are written only while K4.pass and K8.fillS build them
+SHARED RangeLIS.PaperText.Cube.Layer.laterT | persistent: kernel of the paper; its states are trees with path copying, its arrays are written only while K4.pass and K8.fillS build them
+SHARED DynLIS.CubeBlock.K8.fillS | order: the old cell is read before the write that replaces it; a local array of the build
+AFTER RangeLIS.Curve.Ind.Logs.eventT | only the old sizes `S.dates.size`, `S.gens.size`, one word each, known before the write
+AFTER RangeLIS.BelowHalf.Route.OfPiece.edit | persistent: the ticket keeps the old version of a piece; its tables are trees with path copying (`Store.Table`, `Store.Vec`)
+AFTER RangeLIS.PaperText.Below.Pick.buildT | the state of the legs is an array that `legsT` makes new, and pays for, at each event; it is never written
+AFTER RangeLIS.PaperText.Below.Pick.eventT | the same: the snapshot `old` is the array of the last build, nothing writes it
+AFTER RangeLIS.PaperText.Below.dropsT | persistent: `waveT` makes a new list of cells and a new profile (`Store.Vec`, path copying); each saved state is a version
+AFTER RangeLIS.PaperText.Below.saveT | the same; the array of the saved states is made here and not written later
+AFTER RangeLIS.PaperText.Below.shiftT | persistent: the tree of the terms is a `Store.Table`; both versions are read on purpose, each node is paid
+SHARED RangeLIS.PaperText.Below.shiftT | the same
+ALIAS RangeLIS.PaperText.Below.spreadT | lists of lines; a profile is a `Store.Vec` with path copying
+AFTER DynLIS.CubeBlock.K3.put | persistent: `K3.store` calls it with an addition and with `put` itself, so `f` makes a new number or a new tree; the empty value `z` stands in many new nodes and is never written
+ALIAS DynLIS.CubeBlock.K3.put | the same: `x` is the new value of the node, a number or a tree
+LOOP DynLIS.CubeBlock.K5.fix._unary | the recursion as Lean compiles it: the function given to it is the recursive call; the selector tree is changed by path copying
+ALIAS RangeLIS.Curve.joinT | answers: lists of pieces or bids, that is numbers; `glue` (`appendL`, `betterT`, `solveGlue`) makes a new one, nothing is written
+ALIAS RangeLIS.PaperText.Below.makeT | lists of lines: `put` (`putB`, `putR`) makes a new line with a new list of cells; `g`, the piece that was built from the old lines, is asked for its name and its first versions
+PART RangeLIS.BelowHalf.Frame.editAll | the write that follows replaces the cell that was read; `O.edit` gets this cell only, and the array is named only for this write

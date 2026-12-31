@@ -1,0 +1,77 @@
+# DEFINITION | text of the complaint | class: C constant or paid elsewhere, S only for statements, F finding (hidden work, to be repaired) | reason; each reason is by reading
+# "Pow": instHPow and NPow.toPow
+Short.noVer | drops the steps | C | four stores with one cell each: a constant
+Short.Calcul.backW | does not start with tick | C | the case c+1 begins with backS: zipT, one step for each member
+Short.Calcul.constT | recurses without a tick | C | case 0 is openT (mapL), the other one ends in stepB (zipT)
+Short.Calcul.fwdT | recurses without a tick | C | case 0 is enterT (mapL), the other one ends in passT (zipT)
+Short.Calcul.openT | Option.join | C | one case distinction
+Short.Calcul.passT | OrElse | C | one case distinction
+Short.Calcul.stepB | Option.join | C | one case distinction
+Short.Calcul.stepB | OrElse | C | one case distinction
+Short.cellsWith | Array.toList | C | goes to mapL
+Short.CellSt.view | List.map | C | `CrossState.view.term` passes over the same list of layers with stepsT first
+Short.bare | List.toArray | S | pivots without legs, for CellsOk
+Short.cellT | List.sum | C | the list was just made by stepsT, one step for each element
+Short.cellT | Nat.instMulZeroClass | C | the zero of this sum
+Short.crossOf | Array.toList | C | goes to stepsT
+Short.stepsT | does not start with tick | C | the program of the element runs first; the list ends with a tick; every element program in use ticks (checked: Seat.step, Chair.step, LayerSt.step, CellSt.step, Grp.step, cutT, cellT, layerT, cellOfT)
+Short.sizeOf | NPow.toPow | C | exponent 2
+Short.sizeOf | Nat.instMonoid | C | exponent 2
+Short.sizeOf | instHPow | C | exponent 2
+Short.LegState.act | Array.toList | C | goes to stepsT
+Short.LowState.act | Array.toList | C | goes to stepsT
+Short.Fixed.many | Array.toList | C | goes to stepsT
+Short.Leaf.birthT | Array.toList | C | goes to mapL
+Short.Leaf.siteOf | Array.toList | C | the random words, once at the birth beside the mapL over the same words
+Short.Leaf.siteOf | Pow | C | exponent 3
+Short.Leaf.siteOf | Nat.instMonoid | C | exponent 3
+Short.coldsT | does not start with tick | C | `go` begins with a tick
+Short.cutsOf | does not start with tick | C | lenL first
+Short.seatsT | does not start with tick | C | seatGivenT first: dropL or a tick
+Short.Fixed.grpsT | does not start with tick | C | grpT first: seatGivenT
+Short.Clock.buildT | does not start with tick | C | lenL first
+Short.Clock.buildT | Pow | C | exponent 2
+Short.Clock.buildT | Nat.instMonoid | C | exponent 2
+Short.TermView.still | List.map | C | `GView.still.term` asks the view first; the views of a leaf and of a crossing pass over their layers and pay (layersT, stepsT), the other ones have no layers
+Short.Programs.tower | plain function that recurses | C | the program text for a height; no step of a run depends on it
+Short.Fixed.fixS | plain function that recurses | C | the same
+Short.periodOf | Pow | C | exponent 2
+Short.periodOf | Nat.instMonoid | C | exponent 2
+Short.coldKey | Pow | C | a power of two: one shift
+Short.coldKey | Nat.instMonoid | C | a power of two: one shift
+Short.Grp.boxM | Pow | C | exponent 3
+Short.Grp.boxM | Nat.instMonoid | C | exponent 3
+Short.Om | Pow | C | exponent 2
+Short.Om | Int.instMonoid | C | exponent 2
+Sample.bins | Pow | C | exponent 6
+Sample.bins | Nat.instMonoid | C | exponent 6
+RangeLIS.PaperText.Below.bits | Nat.clog | C | `bits n` is computed anew at many places (also `ruleOf`, `quota`, at each command of a group): O(log n) operations each, inside the powers of L n that every such program pays for
+Text.L | Nat.clog | C | `L n` is one word, computed once; `L k` is at most `L k` steps for each call, inside `L n ^ a'`
+RangeLIS.PaperText.E.allRows | List. | C | the rows of the one-column selector go to its build, which pays for each
+Short.Clock.instDecidableEqKind | Decidable. | C | two constants are compared
+RangeLIS.BelowHalf.instDecidableEqKind | Decidable. | C | the same
+Short.Clock.nameOf | Bool.toNat | C | one case distinction
+Short.Grp.Bit.quest | Option.decidableEqNone | C | one case distinction
+Short.TermView.items | List.map | C | itemsT passes over the result with mapL first
+Short.itemsT | List.length | C | after mapL over the same list
+Short.itemsT | List.toArray | C | after appendL over the same list
+Short.itemsT | Array.instAppend | C | as many as L' has: new cells at the end of an array (amortised), paid by appendL
+Short.itemsT | HAppend | C | the same
+Short.numbersT | List.range' | C | goes to appendL, which pays for each element
+Short.lowSweepT | List.toArray | C | keepT has just made this list, one step for each element
+Short.DeskVer.none' | drops the steps | C | stores with one cell: a constant
+Short.firstOld | drops the steps | C | the same
+Short.secondOld | drops the steps | C | the same
+Short.Grp.workAt | | S | noncomputable; the bookkeeping of the proof
+Short.Grp.instInhabitedTermView | | S | only for tvOf
+Short.Grp.tvOf | | S | the value of a view, for statements
+Short.Leaf.cellPs | | S | the value of pivotsT, for statements
+Short.Leaf.infoOf | | S | the value of infoT, for statements
+Short.Leaf.bodyOf | | S | the value of St.term, for statements
+Short.Clock.pick | | S | the value of termT, for statements
+Short.Clock.Part.shows | | S | what a unit shows, for statements
+Short.highText | | S | chooses between two programs by numbers of the set-up (once for each n, S)
+Short.Query.recOf | | S | the record that a scan makes, for statements (QueryScan.lean, QuerySteps.lean); the program runs laysT itself and counts it
+Short.bitCountT | NPow.toPow is not charged | C | `w^5`, the exponent is written out: four products
+Short.bitCountT | Nat.instMonoid is not charged | C | `w^5`, the exponent is written out: four products
+Short.bitCountT | instHPow is not charged | C | `w^5`, the exponent is written out: four products

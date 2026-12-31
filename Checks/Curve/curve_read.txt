@@ -1,0 +1,390 @@
+# Lines of the finished proof (RangeLIS/Curve) that are no complaints by themselves but can hide work: read one by one.  merge.py calls every other line NEW: read it, then add it here with its reason.
+# REASON | DEFINITION | LIST | the exact texts, with " ;; " between them.   Letters: B a record of programs, V a view for one question, K kept in a state, C a combinator, T a recursion, L a list, G given, N a number, S statements only, F finding
+#  B1 = record of programs, made from the programs that it gets; no state in it; as many layers as the nesting has, a constant
+#  C1 = adds one layer around a screen, a solver or a desk where it is used; nobody puts the result back into the state it came from
+#  G1 = the function is given by the caller and does a constant number of operations: a comparison
+#  G2 = the function is given by the caller and does a constant number of operations: chooses a program, a rule, a desk or a constructor by a number
+#  G3 = the function is given by the caller and does a constant number of operations: reads of one box or one number of the call
+#  G4 = the function is given by the caller and does a constant number of operations: the view of a group with a number, or the look-up of one cell of an array; no pass
+#  G5 = the function is given by the caller and does a constant number of operations: a key, a box, a test or one operation for one member of a list; or a view of a state (V)
+#  G6 = the function is given by the caller and does a constant number of operations: the number of a row, a cut or an edge, read from an array
+#  K1 = a pair of readers for a capture, made from the layer as it is now; a layer holds no capture
+#  K2 = stored in a capture (`Took`, `Items`): one layer around what `grab` has just lent; a capture is not made from a capture
+#  K3 = the numbers of a new tree of boxes, read from arrays; contains no older tree
+#  K4 = stored in a version of a flat term: one layer around the reader of the present date, not around the version before (`Flat.moveT` passes `r v`)
+#  K5 = stored for the life of a birth: made from the trees just built and from fresh readers of the group; contains no other birth
+#  L1 = a list of counted tests or a record that holds one; it grows by one member for each event, and each user pays one step for a member (`sumT`, `allT`)
+#  L2 = a list of counted tests; `sumT` pays one step for a member
+#  N1 = a power of two, at most twice the size of the input: one step for each binary digit of it
+#  N2 = keys of the grid of a strip, O(n^2), made from the coordinates at each use
+#  N3 = b^e, one factor in each step; the exponents are constants of the theorem, b is at most polynomial
+#  N4 = a product or a fixed power of parameters of the set-up; not fed back
+#  N5 = the number of a random word of b = O(log n) bits
+#  N6 = the loop stops as soon as the product is not below the given size: at most one factor above it
+#  N7 = twice a coordinate, a count or a level, or a product of two of them; not fed back into the loop
+#  N8 = wd is doubled only while 2 B wd is at most the number of points
+#  N9 = numbers of the set-up, made once for each n, polynomial
+#  N10 = a power of two whose exponent is a level or L: one shift, polynomial
+#  N11 = lam <= 2 beta + 1 (HRounds.lean, field lam): a trial with a larger lam passes and is not doubled again
+#  N12 = slope times distance outside of the range: O(n^2) times O(n)
+#  N13 = a power of two whose exponent is a level: one shift, polynomial
+#  N14 = the factor is 1 or -1, the other one a change of a score
+#  N15 = the place of a slot: width times cells of a slot, at most the length of the file
+#  N16 = products of at most five polynomial sizes, once in an epoch or for a term; no loop feeds them back
+#  N17 = multiples k S^2 up to the length of the row; k is counted down
+#  S1 = only statements use it (the meaning, the price or the proof of a program); no program computes this number
+#  S2 = only statements use it (the meaning, the price or the proof of a program)
+#  T1 = goes through a list or a table of records that hold readers; each call takes the tail and returns the same records, or new ones made from what is given for the whole pass; none is wrapped in every call
+#  T2 = the functions are numbers of a table that is written out (a tree of boxes, a block); each call goes one level down or to the tail
+#  V1 = a view of the state for one command or one question; made anew each time, no stored function contains it
+#  V2 = `stay` looks up the solver first; the solvers in the state (`Lay.fix`, `Cell.fin`) are made by fixedT from arrays and never from the result of foundT
+S1 | DynLIS.CubeBlock.K3.Cheap.mul' | NUMBER | PRODUCT f n , g n κ ;; PRODUCT g n κ , f n
+S1 | DynLIS.CubeBlock.K3.Cheap.unit_affine | NUMBER | PRODUCT a , n
+S1 | DynLIS.CubeBlock.K3.exists_comp | NUMBER | PRODUCT P₁.c , P₂.c + 1
+S1 | DynLIS.CubeBlock.K3.exists_mul | NUMBER | PRODUCT P₁.c , P₂.c
+S1 | DynLIS.CubeBlock.K3.exists_poly | NUMBER | POWER DynLIS.CubeOuter.lg (a + c) + b + 1 , P₁.e ;; PRODUCT P₁.c , (DynLIS.CubeOuter.lg (a + c) + b + 1) ^ P₁.e
+N1 | DynLIS.CubeBlock.K3.wide | NUMBER | DOUBLE 2 , q.2
+B1 | DynLIS.CubeBlock.K5.selOps | WRAPS | in DynLIS.CubeBlock.SelOps.mk.build: M ;; in DynLIS.CubeBlock.SelOps.mk.probe: M ;; in DynLIS.CubeBlock.SelOps.mk.source: M ;; in DynLIS.CubeBlock.SelOps.mk.strip: M
+V1 | DynLIS.CubeBlock.K8.eyes | WRAPS | in DynLIS.CubeBlock.Eyes.mk.A: A.strip, strip ;; in DynLIS.CubeBlock.Eyes.mk.f: A, E, log
+N2 | DynLIS.CubeBlock.K8.layerS | NUMBER | PRODUCT a , T
+N2 | DynLIS.CubeBlock.K9.Frame.Y | NUMBER | PRODUCT 2 * (2 * F.M + 1) , 2 * F.U + 1
+N2 | DynLIS.CubeBlock.K9.size | NUMBER | PRODUCT 26 * n , n
+B1 | DynLIS.CubeBlock.legOps | WRAPS | in DynLIS.CubeOuter.LegOps.mk.build: O ;; in DynLIS.CubeOuter.LegOps.mk.event: O ;; in DynLIS.CubeOuter.LegOps.mk.readB: O ;; in DynLIS.CubeOuter.LegOps.mk.readF: O
+B1 | DynLIS.CubeBlock.shortOps | WRAPS | in DynLIS.CubeOuter.ShortOps.mk.build: O ;; in DynLIS.CubeOuter.ShortOps.mk.event: O ;; in DynLIS.CubeOuter.ShortOps.mk.read: O
+N2 | DynLIS.CubeBlock.slot | NUMBER | PRODUCT v + U , 2 * M + 1
+B1 | DynLIS.CubeBlock.stripOps | WRAPS | in DynLIS.CubeBlock.StripOps.mk.build: O ;; in DynLIS.CubeBlock.StripOps.mk.read: O ;; in DynLIS.CubeBlock.StripOps.mk.toggle: O
+N2 | DynLIS.CubeOuter.O2.oneLayer | NUMBER | PRODUCT c , m ;; PRODUCT n , ℓ
+S1 | DynLIS.CubeOuter.Price.unit | NUMBER | POWER DynLIS.CubeOuter.lg n , P.e ;; PRODUCT P.c * DynLIS.CubeOuter.lg n ^ P.e , κ + 1 ;; PRODUCT P.c , DynLIS.CubeOuter.lg n ^ P.e
+S1 | RangeLIS.BelowHalf.Dual.liveGood | NUMBER | PRODUCT DynLIS.CubeOuter.lg n , 2 *         (DynLIS.CubeOuter.lg n *             (P₁.unit n κ + (κ + (P₁.unit n κ + κ) + 2 * (DynLIS.CubeOuter.lg n * (P₁.unit n κ + κ + 1) + 1)) + 1) +           1) +       κ +     P₁.unit n κ +   1 ;; PRODUCT DynLIS.CubeOuter.lg n , 2 *     (2 * P₁.unit n κ + 4 * κ + (8 * (P₁.unit n κ + κ + 1) + 1) + (P₁.unit n κ + κ) +           2 * (DynLIS.CubeOuter.lg n * (P₁.unit n κ + κ + 1) + 1) +         P₁.unit n κ +       κ) +   1 ;; PRODUCT DynLIS.CubeOuter.lg n , 2 * P₁.unit n κ + 4 * κ + (8 * (P₁.unit n κ + κ + 1) + 1) + (P₁.unit n κ + κ) +         2 * (DynLIS.CubeOuter.lg n * (P₁.unit n κ + κ + 1) + 1) +       P₁.unit n κ +     κ +   1 ;; PRODUCT DynLIS.CubeOuter.lg n , 3 * P₁.unit n κ +       2 *         (DynLIS.CubeOuter.lg n *             (P₁.unit n κ + (κ + (P₁.unit n κ + κ) + 2 * (DynLIS.CubeOuter.lg n * (P₁.unit n κ + κ + 1) + 1)) + 1) +           1) +     κ +   1 ;; PRODUCT DynLIS.CubeOuter.lg n , P₁.unit n κ + (κ + (P₁.unit n κ + κ) + 2 * (DynLIS.CubeOuter.lg n * (P₁.unit n κ + κ + 1) + 1)) +       (2 * P₁.unit n κ + 4 * κ + (8 * (P₁.unit n κ + κ + 1) + 1) + (P₁.unit n κ + κ) +         2 * (DynLIS.CubeOuter.lg n * (P₁.unit n κ + κ + 1) + 1)) +     κ +   1 ;; PRODUCT DynLIS.CubeOuter.lg n , P₁.unit n κ + (κ + (P₁.unit n κ + κ) + 2 * (DynLIS.CubeOuter.lg n * (P₁.unit n κ + κ + 1) + 1)) + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , P₁.unit n κ + (κ + (P₁.unit n κ + κ) + 2 * (DynLIS.CubeOuter.lg n * (P₁.unit n κ + κ + 1) + 1)) + κ + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , P₁.unit n κ + κ + 1
+B1 | RangeLIS.BelowHalf.Frame.epochOps | WRAPS | in RangeLIS.BelowHalf.Frame.EpochOps.mk.ask: O ;; in RangeLIS.BelowHalf.Frame.EpochOps.mk.opn: O ;; in RangeLIS.BelowHalf.Frame.EpochOps.mk.push: O
+B1 | RangeLIS.BelowHalf.Frame.joinT | GROWS | in RangeLIS.BelowHalf.Frame.TermOps.mk.ask: made from A, B, C ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.build: made from A, B, C ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.edit: made from A, B, C
+B1 | RangeLIS.BelowHalf.Frame.joinT | WRAPS | in RangeLIS.BelowHalf.Frame.TermOps.mk.ask: A, B, C ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.build: A, B, C ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.edit: A, B, C
+N3 | RangeLIS.BelowHalf.Frame.powS | NUMBER | PRODUCT b , p
+N4 | RangeLIS.BelowHalf.Odds.drawS | NUMBER | PRODUCT 2 * a + c + 12 , b
+N5 | RangeLIS.BelowHalf.Odds.wordS | NUMBER | DOUBLE 2 , r.1
+N6 | RangeLIS.BelowHalf.Piece.climb | NUMBER | DOUBLE 2 , s
+N7 | RangeLIS.BelowHalf.Piece.mostOf | NUMBER | DOUBLE 2 , u ;; DOUBLE 2 , w
+V1 | RangeLIS.BelowHalf.Route.OfPiece.ink | WRAPS | in RangeLIS.BelowHalf.Piece.Ink.mk.wt: R, U
+B1 | RangeLIS.BelowHalf.Route.OfPiece.kit | WRAPS | in RangeLIS.BelowHalf.Route.Kit.mk.apply: O, U ;; in RangeLIS.BelowHalf.Route.Kit.mk.build: O, U ;; in RangeLIS.BelowHalf.Route.Kit.mk.edit: O ;; in RangeLIS.BelowHalf.Route.Kit.mk.raw: O ;; in RangeLIS.BelowHalf.Route.Kit.mk.shift: O, U
+V1 | RangeLIS.BelowHalf.Sel.Layer.src2 | WRAPS | in RangeLIS.BelowHalf.Sel.Src.mk.F: L ;; in RangeLIS.BelowHalf.Sel.Src.mk.low: L
+V1 | RangeLIS.BelowHalf.Sel.Seed.coldGap | WRAPS | in RangeLIS.BelowHalf.Store.Cold.mk.at': S ;; in RangeLIS.BelowHalf.Store.Cold.mk.least: S
+S1 | RangeLIS.BelowHalf.Sel.legSel | NUMBER | PRODUCT DynLIS.CubeOuter.lg n , κ + 1
+V1 | RangeLIS.BelowHalf.Sel.legSrc | WRAPS | in RangeLIS.BelowHalf.Sel.Layer.mk.adm: h ;; in RangeLIS.BelowHalf.Sel.Layer.mk.up: h
+S1 | RangeLIS.BelowHalf.Sel.selGood | NUMBER | PRODUCT 2 * (DynLIS.CubeOuter.lg n + 1) , DynLIS.CubeOuter.lg n * (DynLIS.CubeOuter.lg n + 2) + 2 * κ + 4 ;; PRODUCT DynLIS.CubeOuter.lg n * (κ + 1) + 1 + κ + 2 * P₂.unit n (2 * κ) +       (DynLIS.CubeOuter.lg n * (2 * (DynLIS.CubeOuter.lg n * (DynLIS.CubeOuter.lg n + 2) + 2 * κ + 1) + 1) + 2) +     4 +   1 , 2 * DynLIS.CubeOuter.lg n ;; PRODUCT DynLIS.CubeOuter.lg n , 2 * (DynLIS.CubeOuter.lg n * (DynLIS.CubeOuter.lg n + 2) + 2 * κ + 1) + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , 2 * (DynLIS.CubeOuter.lg n + 1) * (DynLIS.CubeOuter.lg n * (DynLIS.CubeOuter.lg n + 2) + 2 * κ + 4) + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , DynLIS.CubeOuter.lg n + 2 ;; PRODUCT DynLIS.CubeOuter.lg n , κ + 1
+S1 | RangeLIS.BelowHalf.Store.findGood | NUMBER | PRODUCT DynLIS.CubeOuter.lg n , κ + 1
+S1 | RangeLIS.BelowHalf.Store.vecGood | NUMBER | PRODUCT 4 * DynLIS.CubeOuter.lg n + 9 , 2 * κ + 1 ;; PRODUCT 4 * DynLIS.CubeOuter.lg n + 9 , κ + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , (4 * DynLIS.CubeOuter.lg n + 9) * (κ + 1) + 1
+N7 | RangeLIS.BelowHalf.pointsS | NUMBER | DOUBLE 2 , ↑k ;; DOUBLE 2 , ↑p
+N8 | RangeLIS.BelowHalf.runs | NUMBER | DOUBLE 2 , B ;; DOUBLE 2 , wd ;; PRODUCT 2 * B , wd ;; PRODUCT B , e ;; PRODUCT B , e'
+G1 | RangeLIS.Charges.mergeS | GIVEN | takes a function that is not counted: le : α → α → Bool
+G1 | RangeLIS.Charges.msortS | GIVEN | takes a function that is not counted: le : α → α → Bool
+N9 | RangeLIS.Curve.Above.aboveCaps | NUMBER | POWER DynLIS.CubeOuter.lg n , k ;; PRODUCT C , RangeLIS.Curve.Above.aboveQ n S * DynLIS.CubeOuter.lg n ^ k ;; PRODUCT C , S * DynLIS.CubeOuter.lg n ^ k ;; PRODUCT C , n * DynLIS.CubeOuter.lg n ^ k ;; PRODUCT RangeLIS.Curve.Above.aboveQ n S , DynLIS.CubeOuter.lg n ^ k ;; PRODUCT S , DynLIS.CubeOuter.lg n ^ k ;; PRODUCT S , RangeLIS.Curve.Above.aboveR n S ;; PRODUCT n , DynLIS.CubeOuter.lg n ^ k
+G2 | RangeLIS.Curve.Above.aboveMaker | GIVEN | takes a function that is not counted: Φ : ℕ → RangeLIS.Curve.Ind.Step
+N9 | RangeLIS.Curve.Above.aboveR | NUMBER | POWER ↑S , 2
+G2 | RangeLIS.Curve.Above.aboveText | GIVEN | takes a function that is not counted: Φ : ℕ → RangeLIS.Curve.Ind.Step
+N9 | RangeLIS.Curve.Above.aboveText | NUMBER | POWER S , 2
+G2 | RangeLIS.Curve.Above.rightText | GIVEN | takes a function that is not counted: Φ : ℕ → RangeLIS.Curve.Ind.Step
+V1 | RangeLIS.Curve.Adopted.screen | WRAPS | in RangeLIS.Curve.Screen.mk.points: E ;; in RangeLIS.Curve.Screen.mk.test: E
+V1 | RangeLIS.Curve.Adopted.testsT | PAIRS | in List.cons: made from E
+V1 | RangeLIS.Curve.Few.legsOf | WRAPS | in RangeLIS.Curve.Rates.Legs.mk.A: K, st ;; in RangeLIS.Curve.Rates.Legs.mk.C: K, st ;; in RangeLIS.Curve.Rates.Legs.mk.h: l
+S2 | RangeLIS.Curve.Few.quadAt | GIVEN | takes a function that is not counted: act : ℕ → RangeLIS.Curve.Little.Act
+T1 | RangeLIS.Curve.Few.startsT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.Little.Lay.mk
+T1 | RangeLIS.Curve.Few.turnsT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.Little.Lay.mk
+G3 | RangeLIS.Curve.High.Node.js | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: dh : ℤ → ℤ ;; takes a function that is not counted: dl : ℤ → ℤ ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.bump | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox
+G3 | RangeLIS.Curve.High.child | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.finish | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.handover | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox
+G3 | RangeLIS.Curve.High.jobs | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.jump | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox
+G3 | RangeLIS.Curve.High.level | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: dh : ℤ → ℤ ;; takes a function that is not counted: dl : ℤ → ℤ ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.levels | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: dh : ℤ → ℤ ;; takes a function that is not counted: dl : ℤ → ℤ ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.lift | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox
+G3 | RangeLIS.Curve.High.offer | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox
+G3 | RangeLIS.Curve.High.renew | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: jt : ℤ → ℤ
+N10 | RangeLIS.Curve.High.renew | NUMBER | POWER 2 , L
+G3 | RangeLIS.Curve.High.rounds | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox
+N11 | RangeLIS.Curve.High.rounds | NUMBER | DOUBLE 2 , x.T.lam
+G3 | RangeLIS.Curve.High.slide | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox
+G3 | RangeLIS.Curve.High.solve | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: dh : ℤ → ℤ ;; takes a function that is not counted: dl : ℤ → ℤ ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.split | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.splits | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox ;; takes a function that is not counted: jt : ℤ → ℤ
+G3 | RangeLIS.Curve.High.suppress | GIVEN | takes a function that is not counted: bx : ι → RangeLIS.Curve.High.LayerBox
+G3 | RangeLIS.Curve.High.topL | GIVEN | takes a function that is not counted: v : α → ℤ
+V1 | RangeLIS.Curve.Ind.Comp.GroupSt.kit | WRAPS | in RangeLIS.Curve.Ind.TermKit.mk.across: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.grab: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.high: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.kept: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.last: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.leg: A, A', T ;; in RangeLIS.Curve.Ind.TermKit.mk.mark: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.mat: A, A', T ;; in RangeLIS.Curve.Ind.TermKit.mk.pts: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.stand: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.stay: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.turned: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.values: A, A', T, s
+V1 | RangeLIS.Curve.Ind.Comp.GroupSt.terms | WRAPS | in RangeLIS.Curve.Ind.TermKit.mk.across: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.grab: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.high: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.kept: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.last: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.leg: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.mark: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.mat: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.pts: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.stand: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.stay: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.tag: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.turned: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.values: A, A', T, s ;; in RangeLIS.Curve.Ind.TermKit.mk.view: A, A', T, T.name, s
+T1 | RangeLIS.Curve.Ind.Comp.bornT | CARRIES | a COUNTED function in RangeLIS.Curve.Low.Plain.mk in RangeLIS.Curve.Ind.Took.mk in RangeLIS.Curve.Ind.Comp.GroupSt.mk
+N6 | RangeLIS.Curve.Ind.Comp.clogT | NUMBER | DOUBLE 2 , p
+T1 | RangeLIS.Curve.Ind.Comp.closesT | CARRIES | a COUNTED function in RangeLIS.Curve.Low.Plain.mk in RangeLIS.Curve.Ind.Took.mk in RangeLIS.Curve.Ind.Comp.GroupSt.mk
+B1 | RangeLIS.Curve.Ind.Comp.compose | WRAPS | in RangeLIS.Curve.Ind.Step.mk.log: T.log ;; in RangeLIS.Curve.Ind.Step.mk.make: T ;; in RangeLIS.Curve.Ind.Step.mk.terms: T
+B1 | RangeLIS.Curve.Ind.Comp.composeMake | GROWS | in RangeLIS.Curve.Ind.Maker.mk.act: made from A, A' ;; in RangeLIS.Curve.Ind.Maker.mk.birth: made from A, A' ;; in RangeLIS.Curve.Ind.Maker.mk.capture: made from A, A' ;; in RangeLIS.Curve.Ind.Maker.mk.desk: made from A, A' ;; in RangeLIS.Curve.Ind.Maker.mk.door: made from A, A' ;; in RangeLIS.Curve.Ind.Maker.mk.test: made from A, A'
+B1 | RangeLIS.Curve.Ind.Comp.composeMake | WRAPS | in RangeLIS.Curve.Ind.Maker.mk.act: A, A', T ;; in RangeLIS.Curve.Ind.Maker.mk.birth: A, A', T ;; in RangeLIS.Curve.Ind.Maker.mk.capture: A, A', T, T.log ;; in RangeLIS.Curve.Ind.Maker.mk.desk: A, A', T, T.log ;; in RangeLIS.Curve.Ind.Maker.mk.door: A, A', T, T.door, T.log ;; in RangeLIS.Curve.Ind.Maker.mk.test: A, A', T, T.log ;; in RangeLIS.Curve.One.Kit.mk.before: q ;; in RangeLIS.Curve.One.Kit.mk.test: A, A', T, T.log, s, s.logs
+G4 | RangeLIS.Curve.Ind.DoorTool.door | GIVEN | takes a function that is not counted: few : RangeLIS.Curve.Term → Bool
+B1 | RangeLIS.Curve.Ind.FlatKit.sum | GROWS | in RangeLIS.Curve.Ind.FlatKit.mk.across: made from X.across, Y.across ;; in RangeLIS.Curve.Ind.FlatKit.mk.grab: made from X, Y ;; in RangeLIS.Curve.Ind.FlatKit.mk.kept: made from X.kept, Y.kept ;; in RangeLIS.Curve.Ind.FlatKit.mk.last: made from X.last, Y.last ;; in RangeLIS.Curve.Ind.FlatKit.mk.mat: made from X.mat, Y.mat ;; in RangeLIS.Curve.Ind.FlatKit.mk.pts: made from X.pts, Y.pts ;; in RangeLIS.Curve.Ind.FlatKit.mk.values: made from X.values, Y.values
+B1 | RangeLIS.Curve.Ind.FlatKit.sum | WRAPS | in RangeLIS.Curve.Ind.FlatKit.mk.across: X.across, Y.across ;; in RangeLIS.Curve.Ind.FlatKit.mk.grab: X, Y ;; in RangeLIS.Curve.Ind.FlatKit.mk.kept: X.kept, Y.kept ;; in RangeLIS.Curve.Ind.FlatKit.mk.last: X.last, Y.last ;; in RangeLIS.Curve.Ind.FlatKit.mk.mat: X.mat, Y.mat ;; in RangeLIS.Curve.Ind.FlatKit.mk.pts: X.pts, Y.pts ;; in RangeLIS.Curve.Ind.FlatKit.mk.values: X.values, Y.values
+B1 | RangeLIS.Curve.Ind.HighKit.sum | GROWS | in RangeLIS.Curve.Ind.HighKit.mk.grab: made from X, Y ;; in RangeLIS.Curve.Ind.HighKit.mk.leg: made from X.leg, Y.leg ;; in RangeLIS.Curve.Ind.HighKit.mk.mark: made from X.mark, Y.mark ;; in RangeLIS.Curve.Ind.HighKit.mk.pts: made from X.pts, Y.pts ;; in RangeLIS.Curve.Ind.HighKit.mk.stand: made from X.stand, Y.stand ;; in RangeLIS.Curve.Ind.HighKit.mk.stay: made from X.stay, Y.stay ;; in RangeLIS.Curve.Ind.HighKit.mk.turned: made from X.turned, Y.turned
+B1 | RangeLIS.Curve.Ind.HighKit.sum | WRAPS | in RangeLIS.Curve.Ind.HighKit.mk.grab: X, Y ;; in RangeLIS.Curve.Ind.HighKit.mk.leg: X.leg, Y.leg ;; in RangeLIS.Curve.Ind.HighKit.mk.mark: X.mark, Y.mark ;; in RangeLIS.Curve.Ind.HighKit.mk.pts: X.pts, Y.pts ;; in RangeLIS.Curve.Ind.HighKit.mk.stand: X.stand, Y.stand ;; in RangeLIS.Curve.Ind.HighKit.mk.stay: X.stay, Y.stay ;; in RangeLIS.Curve.Ind.HighKit.mk.turned: X.turned, Y.turned
+N10 | RangeLIS.Curve.Ind.Logs.Count.addT | NUMBER | POWER 2 , k
+N10 | RangeLIS.Curve.Ind.Logs.Count.uptoT | NUMBER | POWER 2 , k
+N4 | RangeLIS.Curve.Ind.Logs.binsOf | NUMBER | POWER fx.b , 6
+N4 | RangeLIS.Curve.Ind.Logs.plansT | NUMBER | POWER S , 2
+N4 | RangeLIS.Curve.Ind.Logs.startT | NUMBER | POWER fx.b , 6
+N4 | RangeLIS.Curve.Ind.Logs.widthOf | NUMBER | PRODUCT fx.N.S , RangeLIS.Curve.Ind.Logs.binsOf fx ;; PRODUCT fx.N.V , p
+G4 | RangeLIS.Curve.Ind.NameTool.view | GIVEN | takes a function that is not counted: find : ℕ → Option self.St
+N9 | RangeLIS.Curve.Ind.Par.num | NUMBER | POWER p.F , 3 ;; PRODUCT p.F , p.J i ;; PRODUCT p.F ^ 3 , p.J i
+N9 | RangeLIS.Curve.Ind.Par.right | NUMBER | POWER p.F , 3 ;; PRODUCT p.F , p.J 0 ;; PRODUCT p.F ^ 3 , p.J 0
+B1 | RangeLIS.Curve.Ind.Step.kitOf | WRAPS | in RangeLIS.Curve.One.Kit.mk.before: q ;; in RangeLIS.Curve.One.Kit.mk.test: A, A', s, Φ
+G5 | RangeLIS.Curve.Ind.Tall.Flank.adoptT | GIVEN | takes a function that is not counted: f : ℤ → RangeLIS.Curve.Piece → RangeLIS.Curve.Shift
+V1 | RangeLIS.Curve.Ind.Tall.Flank.desk | GROWS | in RangeLIS.Curve.Pass.Desk.mk.before: made from A ;; in RangeLIS.Curve.Pass.Desk.mk.frozen: made from A ;; in RangeLIS.Curve.Pass.Desk.mk.points: made from A ;; in RangeLIS.Curve.Screen.mk.points: made from A ;; in RangeLIS.Curve.Screen.mk.test: made from A
+V1 | RangeLIS.Curve.Ind.Tall.Flank.desk | WRAPS | in RangeLIS.Curve.Pass.Desk.mk.before: A, F ;; in RangeLIS.Curve.Pass.Desk.mk.frozen: A, F, F.kids ;; in RangeLIS.Curve.Pass.Desk.mk.points: A, F, F.kids ;; in RangeLIS.Curve.Screen.mk.points: A, F, F.kids ;; in RangeLIS.Curve.Screen.mk.test: A, F, F.kids
+G5 | RangeLIS.Curve.Ind.Tall.Flank.finalT | GIVEN | takes a function that is not counted: f : ℤ → RangeLIS.Curve.Piece → RangeLIS.Curve.Shift
+V1 | RangeLIS.Curve.Ind.Tall.Flank.lend | WRAPS | in RangeLIS.Curve.Ind.Lent.mk.low: A, F ;; in RangeLIS.Curve.Ind.Lent.mk.out: A, F ;; in RangeLIS.Curve.Ind.Lent.mk.read: A, F
+V1 | RangeLIS.Curve.Ind.Tall.Flank.net₆ | WRAPS | in RangeLIS.Curve.Net.Tools.mk.at_: F.net ;; in RangeLIS.Curve.Net.Tools.mk.low: A, F ;; in RangeLIS.Curve.Net.Tools.mk.path: A, F, F.net ;; in RangeLIS.Curve.Net.Tools.mk.raw: A, F.kids
+V1 | RangeLIS.Curve.Ind.Tall.Flank.tools | WRAPS | in RangeLIS.Curve.Pass.Tools.mk.desk: A, F ;; in RangeLIS.Curve.Pass.Tools.mk.low: A, F
+K1 | RangeLIS.Curve.Ind.Tall.Layer.grabT | PAIRS | in Prod.mk: made from L.lay, a ;; in Prod.mk: made from L.lay, c
+V1 | RangeLIS.Curve.Ind.Tall.Layer.leg | WRAPS | in RangeLIS.Curve.Adopted.mk.near: A, L, L.one, L.two ;; in RangeLIS.Curve.Adopted.mk.now: A, L, L.one, L.two
+V1 | RangeLIS.Curve.Ind.Tall.Layer.stand | WRAPS | in RangeLIS.Curve.StandLayer.mk.end_: L.lay ;; in RangeLIS.Curve.StandLayer.mk.rA: A, L ;; in RangeLIS.Curve.StandLayer.mk.rC: A, L
+N4 | RangeLIS.Curve.Ind.Tall.birthT | NUMBER | POWER q.fx.b , 6
+V2 | RangeLIS.Curve.Ind.Tall.foundT | GROWS | in RangeLIS.Curve.Fixed.mk.ask: made from o ;; in RangeLIS.Curve.Fixed.mk.hi: made from o ;; in RangeLIS.Curve.Fixed.mk.lo: made from o
+V2 | RangeLIS.Curve.Ind.Tall.foundT | WRAPS | in RangeLIS.Curve.Fixed.mk.ask: o ;; in RangeLIS.Curve.Fixed.mk.hi: o ;; in RangeLIS.Curve.Fixed.mk.lo: o
+B1 | RangeLIS.Curve.Ind.Tall.highTool | WRAPS | in RangeLIS.Curve.Ind.HighTool.mk.birth: A ;; in RangeLIS.Curve.Ind.HighTool.mk.close: A ;; in RangeLIS.Curve.Ind.HighTool.mk.event: A
+V1 | RangeLIS.Curve.Ind.Tall.kit | PAIRS | in Prod.mk: made from G
+B1 | RangeLIS.Curve.Ind.Tall.kit | WRAPS | in RangeLIS.Curve.Ind.HighKit.mk.grab: A ;; in RangeLIS.Curve.Ind.HighKit.mk.pts: A ;; in RangeLIS.Curve.Ind.HighKit.mk.stand: A ;; in RangeLIS.Curve.Ind.HighKit.mk.stay: A
+N4 | RangeLIS.Curve.Ind.Tall.period | NUMBER | POWER fx.N.S , 2
+T2 | RangeLIS.Curve.Ind.Tall.rolesT | CARRIES | a PLAIN function in RangeLIS.Curve.Pass.Nest.row
+T2 | RangeLIS.Curve.Ind.Tall.routeT | CARRIES | a PLAIN function in RangeLIS.Curve.Pass.Nest.row
+N6 | RangeLIS.Curve.Ind.Tall.towerT | NUMBER | PRODUCT F , q
+G5 | RangeLIS.Curve.Ind.Tall.upT | GIVEN | takes a function that is not counted: r : ℕ → RangeLIS.Curve.Net.Role
+T1 | RangeLIS.Curve.Ind.TermKit.endsT | CARRIES | a COUNTED function in RangeLIS.Curve.Adopted.mk in RangeLIS.Curve.StandLayer.mk
+K2 | RangeLIS.Curve.Ind.blockT | WRAPS | in RangeLIS.Curve.Low.Block.mk.term: c
+V1 | RangeLIS.Curve.Ind.doorT | WRAPS | in RangeLIS.Curve.Rates.Door.mk.direct: T ;; in RangeLIS.Curve.Rates.Door.mk.find: L, T ;; in RangeLIS.Curve.Rates.Door.mk.first: T ;; in RangeLIS.Curve.Rates.Door.mk.layers: T ;; in RangeLIS.Curve.Rates.Door.mk.low: T ;; in RangeLIS.Curve.Rates.Door.mk.marks: T ;; in RangeLIS.Curve.Rates.Door.mk.near: near ;; in RangeLIS.Curve.Rates.Door.mk.second: T
+B1 | RangeLIS.Curve.Ind.doors_compose | WRAPS | in RangeLIS.Curve.Ind.Doors.mk.near: T
+K2 | RangeLIS.Curve.Ind.flatOf | WRAPS | in RangeLIS.Curve.Low.Plain.mk.a: e
+N6 | RangeLIS.Curve.Ind.growT | NUMBER | DOUBLE 2 , p
+T1 | RangeLIS.Curve.Ind.itemsT | CARRIES | a COUNTED function in RangeLIS.Curve.Adopted.mk in RangeLIS.Curve.StandLayer.mk
+V1 | RangeLIS.Curve.Ind.kitServices | WRAPS | in RangeLIS.Curve.Services.mk.back: L, T ;; in RangeLIS.Curve.Services.mk.fwd: L, T
+K2 | RangeLIS.Curve.Ind.layerOf | WRAPS | in RangeLIS.Curve.Low.Layered.mk.h: T
+T1 | RangeLIS.Curve.Ind.layersT | CARRIES | a COUNTED function in RangeLIS.Curve.Adopted.mk in RangeLIS.Curve.StandLayer.mk
+G5 | RangeLIS.Curve.Ind.layersT | GIVEN | takes a function that is not counted: tag : ℕ → ℕ
+T1 | RangeLIS.Curve.Ind.seatsT | CARRIES | a COUNTED function in RangeLIS.Curve.Adopted.mk in RangeLIS.Curve.StandLayer.mk
+V1 | RangeLIS.Curve.Ind.serveT | WRAPS | in RangeLIS.Curve.HighS.mk.edge: T
+N12 | RangeLIS.Curve.Ind.steepT | NUMBER | PRODUCT -Λ , x - j
+V1 | RangeLIS.Curve.Little.High.leg | PAIRS | in List.cons: made from c
+V1 | RangeLIS.Curve.Little.High.leg | WRAPS | in RangeLIS.Curve.Adopted.mk.date: c.log ;; in RangeLIS.Curve.Adopted.mk.find: c, c.log ;; in RangeLIS.Curve.Adopted.mk.index: c ;; in RangeLIS.Curve.Adopted.mk.near: c, c.log ;; in RangeLIS.Curve.Adopted.mk.now: K, c, c.log, l
+V1 | RangeLIS.Curve.Little.High.stand | WRAPS | in RangeLIS.Curve.StandLayer.mk.end_: l ;; in RangeLIS.Curve.StandLayer.mk.rA: K, c, l ;; in RangeLIS.Curve.StandLayer.mk.rC: K, c, l ;; in RangeLIS.Curve.StandLayer.mk.tree: c
+V1 | RangeLIS.Curve.Little.Ordi.screen | WRAPS | in RangeLIS.Curve.Screen.mk.points: o ;; in RangeLIS.Curve.Screen.mk.test: o
+T1 | RangeLIS.Curve.Little.cellsBuildT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.Little.Lay.mk in RangeLIS.Curve.Little.High.mk in RangeLIS.Curve.Little.Cell.high in RangeLIS.BelowHalf.Store.Arr.leaf in RangeLIS.BelowHalf.Store.Table.mk
+T1 | RangeLIS.Curve.Little.cellsEventT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.Little.Lay.mk in RangeLIS.Curve.Little.High.mk in RangeLIS.Curve.Little.Cell.high in RangeLIS.BelowHalf.Store.Arr.leaf in RangeLIS.BelowHalf.Store.Table.mk
+T1 | RangeLIS.Curve.Little.closeT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.BelowHalf.Store.Arr.leaf in RangeLIS.BelowHalf.Store.Table.mk
+B1 | RangeLIS.Curve.Little.flatKit | WRAPS | in RangeLIS.Curve.Ind.FlatKit.mk.kept: K ;; in RangeLIS.Curve.Ind.FlatKit.mk.mat: K ;; in RangeLIS.Curve.Ind.FlatKit.mk.values: K
+V1 | RangeLIS.Curve.Little.highKit | PAIRS | in Prod.mk: made from K, l
+B1 | RangeLIS.Curve.Little.highKit | WRAPS | in RangeLIS.Curve.Ind.HighKit.mk.leg: K ;; in RangeLIS.Curve.Ind.HighKit.mk.stand: K
+T1 | RangeLIS.Curve.Little.laysEventT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.Little.Lay.mk
+T1 | RangeLIS.Curve.Little.rewrapsT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.Little.Lay.mk in RangeLIS.Curve.Little.High.mk in RangeLIS.Curve.Little.SmallHigh.mk in RangeLIS.BelowHalf.Store.Arr.leaf in RangeLIS.BelowHalf.Store.Table.mk
+T1 | RangeLIS.Curve.Little.shutT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.Little.Lay.mk in RangeLIS.Curve.Little.High.mk in RangeLIS.Curve.Little.SmallHigh.mk in RangeLIS.BelowHalf.Store.Arr.leaf in RangeLIS.BelowHalf.Store.Table.mk
+N4 | RangeLIS.Curve.Little.siteOf | NUMBER | POWER fx.b , 3 ;; POWER fx.b , 6
+B1 | RangeLIS.Curve.Little.smallTool | WRAPS | in RangeLIS.Curve.Ind.SmallTool.mk.build: K ;; in RangeLIS.Curve.Ind.SmallTool.mk.event: K ;; in RangeLIS.Curve.Ind.SmallTool.mk.near: K
+S2 | RangeLIS.Curve.Little.triAt | GIVEN | takes a function that is not counted: act : ℕ → RangeLIS.Curve.Little.Act
+T1 | RangeLIS.Curve.Little.wrapsT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.Little.Lay.mk in RangeLIS.Curve.Little.High.mk in RangeLIS.Curve.Little.SmallHigh.mk in RangeLIS.BelowHalf.Store.Arr.leaf in RangeLIS.BelowHalf.Store.Table.mk
+C1 | RangeLIS.Curve.Low.Block.move | GROWS | in RangeLIS.Curve.Low.Block.mk.across: made from B ;; in RangeLIS.Curve.Low.Block.mk.ends: made from B ;; in RangeLIS.Curve.Low.Block.mk.term: made from B
+C1 | RangeLIS.Curve.Low.Block.move | WRAPS | in RangeLIS.Curve.Low.Block.mk.across: B ;; in RangeLIS.Curve.Low.Block.mk.ends: B ;; in RangeLIS.Curve.Low.Block.mk.term: B
+V1 | RangeLIS.Curve.Low.Cross.lent | WRAPS | in RangeLIS.Curve.Ind.Lent.mk.low: A, x ;; in RangeLIS.Curve.Ind.Lent.mk.out: A, x ;; in RangeLIS.Curve.Ind.Lent.mk.read: A, x
+C1 | RangeLIS.Curve.Low.Layered.ops | WRAPS | in RangeLIS.Curve.Low.TermOps.mk.bump: T ;; in RangeLIS.Curve.Low.TermOps.mk.offer: T
+C1 | RangeLIS.Curve.Low.Layered.twoSolver | WRAPS | in RangeLIS.Curve.Solver.mk.ask: T ;; in RangeLIS.Curve.Solver.mk.shift: T
+C1 | RangeLIS.Curve.Low.Plain.ops | WRAPS | in RangeLIS.Curve.Low.TermOps.mk.bump: T, T.a ;; in RangeLIS.Curve.Low.TermOps.mk.offer: T, T.a
+C1 | RangeLIS.Curve.Low.TermOps.move | GROWS | in RangeLIS.Curve.Low.TermOps.mk.bump: made from O ;; in RangeLIS.Curve.Low.TermOps.mk.offer: made from O
+C1 | RangeLIS.Curve.Low.TermOps.move | WRAPS | in RangeLIS.Curve.Low.TermOps.mk.bump: O ;; in RangeLIS.Curve.Low.TermOps.mk.offer: O
+C1 | RangeLIS.Curve.Low.addScreen | GROWS | in RangeLIS.Curve.Screen.mk.points: made from Q, Q' ;; in RangeLIS.Curve.Screen.mk.test: made from Q, Q'
+C1 | RangeLIS.Curve.Low.addScreen | WRAPS | in RangeLIS.Curve.Screen.mk.points: Q, Q' ;; in RangeLIS.Curve.Screen.mk.test: Q, Q'
+T2 | RangeLIS.Curve.Low.groupsT | CARRIES | a PLAIN function in RangeLIS.Curve.Low.Block.mk
+C1 | RangeLIS.Curve.Low.lateScreen | GROWS | in RangeLIS.Curve.Screen.mk.points: made from p ;; in RangeLIS.Curve.Screen.mk.test: made from p
+C1 | RangeLIS.Curve.Low.lateScreen | WRAPS | in RangeLIS.Curve.Screen.mk.points: p ;; in RangeLIS.Curve.Screen.mk.test: p
+G2 | RangeLIS.Curve.Low.lowCrew | GIVEN | takes a function that is not counted: desk : ℕ → RangeLIS.Curve.Pass.Desk ν
+C1 | RangeLIS.Curve.Low.lowCrew | WRAPS | in RangeLIS.Curve.Pass.Crew.mk.init: Q
+G2 | RangeLIS.Curve.Low.lowScreenT | GIVEN | takes a function that is not counted: back : Bool → List (RangeLIS.Curve.Pass.Desk ν)
+B1 | RangeLIS.Curve.Low.lowTool | WRAPS | in RangeLIS.Curve.Ind.FlatKit.mk.across: A ;; in RangeLIS.Curve.Ind.FlatKit.mk.grab: A ;; in RangeLIS.Curve.Ind.FlatKit.mk.kept: A ;; in RangeLIS.Curve.Ind.FlatKit.mk.last: A ;; in RangeLIS.Curve.Ind.FlatKit.mk.values: A ;; in RangeLIS.Curve.Ind.LowTool.mk.birth: A ;; in RangeLIS.Curve.Ind.LowTool.mk.event: A
+C1 | RangeLIS.Curve.Low.lowWalker | WRAPS | in RangeLIS.Curve.Walker.mk.test: Q, raw
+C1 | RangeLIS.Curve.Low.oneSolver | WRAPS | in RangeLIS.Curve.Solver.mk.ask: a ;; in RangeLIS.Curve.Solver.mk.shift: a
+N4 | RangeLIS.Curve.Low.period | NUMBER | POWER N.S , 2 ;; PRODUCT N.D , p
+C1 | RangeLIS.Curve.Net.netScreenT | WRAPS | in RangeLIS.Curve.Screen.mk.points: W ;; in RangeLIS.Curve.Screen.mk.test: W
+V1 | RangeLIS.Curve.One.Call.reads | WRAPS | in RangeLIS.Curve.High.Reads.mk.R: C ;; in RangeLIS.Curve.High.Reads.mk.W: C ;; in RangeLIS.Curve.High.Reads.mk.old: C.A ;; in RangeLIS.Curve.High.Reads.mk.other: C ;; in RangeLIS.Curve.High.Reads.mk.runs: C, C.A ;; in RangeLIS.Curve.High.Reads.mk.site: C ;; in RangeLIS.Curve.High.Reads.mk.sites: C, C.A ;; in RangeLIS.Curve.High.Reads.mk.start: C, C.A, inst✝
+N4 | RangeLIS.Curve.One.Call.search | NUMBER | PRODUCT t , N.L + 2
+V1 | RangeLIS.Curve.One.Kit.desk | WRAPS | in RangeLIS.Curve.Pass.Desk.mk.frozen: K, K.low, K.now, inst✝ ;; in RangeLIS.Curve.Pass.Desk.mk.points: K, K.now, inst✝
+N4 | RangeLIS.Curve.One.Kit.nums | NUMBER | PRODUCT B + 3 , K.b
+V1 | RangeLIS.Curve.One.Kit.walker | WRAPS | in RangeLIS.Curve.Walker.mk.path: K, inst✝ ;; in RangeLIS.Curve.Walker.mk.test: K
+G5 | RangeLIS.Curve.One.byT | GIVEN | takes a function that is not counted: key : α → ℕ
+N4 | RangeLIS.Curve.One.endT | NUMBER | PRODUCT c.2 , N.L + 2
+G5 | RangeLIS.Curve.One.lastsT | GIVEN | takes a function that is not counted: key : α → γ
+S2 | RangeLIS.Curve.One.layersOf | GIVEN | takes a function that is not counted: e : RangeLIS.Curve.One.CellS σ τ → ℤ
+G5 | RangeLIS.Curve.One.mixT | GIVEN | takes a function that is not counted: p : α → Bool
+T1 | RangeLIS.Curve.One.mostT | CARRIES | a COUNTED function in RangeLIS.Curve.One.Side.mk in RangeLIS.Curve.One.LayerS.mk in RangeLIS.Curve.One.CellS.mk
+N4 | RangeLIS.Curve.One.onceT | NUMBER | PRODUCT c.2 , N.L + 2
+G5 | RangeLIS.Curve.One.packT | GIVEN | takes a function that is not counted: key : α → γ
+G5 | RangeLIS.Curve.One.spreadT | GIVEN | takes a function that is not counted: key : α → γ
+G5 | RangeLIS.Curve.One.walkT | GIVEN | takes a function that is not counted: box : α → RangeLIS.Curve.Box
+C1 | RangeLIS.Curve.Pass.Desk.move | GROWS | in RangeLIS.Curve.Pass.Desk.mk.before: made from Q ;; in RangeLIS.Curve.Pass.Desk.mk.frozen: made from Q ;; in RangeLIS.Curve.Pass.Desk.mk.points: made from Q
+C1 | RangeLIS.Curve.Pass.Desk.move | WRAPS | in RangeLIS.Curve.Pass.Desk.mk.before: Q ;; in RangeLIS.Curve.Pass.Desk.mk.frozen: Q ;; in RangeLIS.Curve.Pass.Desk.mk.points: Q
+T2 | RangeLIS.Curve.Pass.Nest.atT | CARRIES | a PLAIN function in RangeLIS.Curve.Pass.Nest.row
+T2 | RangeLIS.Curve.Pass.Nest.pathsT | CARRIES | a PLAIN function in RangeLIS.Curve.Pass.Nest.row
+T2 | RangeLIS.Curve.Pass.Nest.solveT | CARRIES | a PLAIN function in RangeLIS.Curve.Pass.Nest.row
+G6 | RangeLIS.Curve.Pass.Tools.crew | GIVEN | takes a function that is not counted: a : ℕ → ℤ ;; takes a function that is not counted: cut : ℕ → ℤ ;; takes a function that is not counted: id : ℕ → ℕ
+C1 | RangeLIS.Curve.Pass.Tools.crew | WRAPS | in RangeLIS.Curve.Pass.Crew.mk.desk: T, a, cut, id
+G6 | RangeLIS.Curve.Pass.edgesT | GIVEN | takes a function that is not counted: f : ℕ → RangeLIS.Curve.Net.Role
+G6 | RangeLIS.Curve.Pass.layerT | GIVEN | takes a function that is not counted: a : ℕ → ℤ ;; takes a function that is not counted: cut : ℕ → ℤ
+K3 | RangeLIS.Curve.Pass.layerT | WRAPS | in RangeLIS.Curve.Pass.Nest.row.6: a
+G6 | RangeLIS.Curve.Pass.leastT | GIVEN | takes a function that is not counted: cut : ℕ → ℤ
+T1 | RangeLIS.Curve.Pass.legT | CARRIES | a COUNTED function in RangeLIS.Curve.Pass.Desk.mk
+G6 | RangeLIS.Curve.Pass.nestTools | GIVEN | takes a function that is not counted: T : Bool → RangeLIS.Curve.Pass.Tools ν
+C1 | RangeLIS.Curve.Pass.nestTools | WRAPS | in RangeLIS.Curve.Net.Tools.mk.at_: N ;; in RangeLIS.Curve.Net.Tools.mk.low: T ;; in RangeLIS.Curve.Net.Tools.mk.path: N, T, inst✝, old
+N7 | RangeLIS.Curve.Pass.plantT | NUMBER | DOUBLE 2 , a k - o ;; DOUBLE 2 , lo - o ;; PRODUCT ↑c , ↑k + 1
+G6 | RangeLIS.Curve.Pass.rowScreenT | GIVEN | takes a function that is not counted: C : Bool → RangeLIS.Curve.Pass.Crew ν
+C1 | RangeLIS.Curve.Pass.rowScreenT | WRAPS | in RangeLIS.Curve.Walker.mk.path: C, inst✝, low, old
+G6 | RangeLIS.Curve.Pass.spanT | GIVEN | takes a function that is not counted: q : α → Bool
+G6 | RangeLIS.Curve.Pass.tailT | GIVEN | takes a function that is not counted: a : ℕ → ℤ ;; takes a function that is not counted: f : ℕ → RangeLIS.Curve.Net.Role
+G6 | RangeLIS.Curve.Pass.walkT | GIVEN | takes a function that is not counted: C : Bool → RangeLIS.Curve.Pass.Crew ν
+G2 | RangeLIS.Curve.Quest.Solver.via | GIVEN | takes a function that is not counted: e : α → β ;; takes a function that is not counted: p : β → Option α
+C1 | RangeLIS.Curve.Quest.Solver.via | GROWS | in RangeLIS.Curve.Solver.mk.ask: made from O ;; in RangeLIS.Curve.Solver.mk.shift: made from O
+C1 | RangeLIS.Curve.Quest.Solver.via | WRAPS | in RangeLIS.Curve.Solver.mk.ask: O, p ;; in RangeLIS.Curve.Solver.mk.shift: O, e, p
+G4 | RangeLIS.Curve.Quest.bankOf | GIVEN | takes a function that is not counted: find : ℕ → Option RangeLIS.Curve.Quest.St
+V1 | RangeLIS.Curve.Quest.bankOf | WRAPS | in RangeLIS.Curve.Quest.Bank.mk.flat: find ;; in RangeLIS.Curve.Quest.Bank.mk.layer: find ;; in RangeLIS.Curve.Quest.Bank.mk.loan: opened ;; in RangeLIS.Curve.Quest.Loan.mk.seat: c.1 ;; in RangeLIS.Curve.Quest.Loan.mk.slot: c.1
+N12 | RangeLIS.Curve.Quest.beyondT | NUMBER | PRODUCT -L , x - j
+G5 | RangeLIS.Curve.Quest.dress | GIVEN | takes a function that is not counted: v : RangeLIS.Curve.Ind.Lent → ℕ → ℕ → RangeLIS.Curve.One.View σ τ
+K4 | RangeLIS.Curve.Quest.flatVerT | WRAPS | in RangeLIS.Curve.Quest.FlatVer.mk.a: r
+T1 | RangeLIS.Curve.Quest.itemsT | CARRIES | a COUNTED function in RangeLIS.Curve.Birth.mk in RangeLIS.Curve.Quest.Cell.mk in RangeLIS.Curve.Quest.Item.high
+T1 | RangeLIS.Curve.Quest.layersT | CARRIES | a COUNTED function in RangeLIS.Curve.Adopted.mk in RangeLIS.Curve.StandLayer.mk
+V1 | RangeLIS.Curve.Quest.ownLayerT | WRAPS | in RangeLIS.Curve.One.LayerS.mk.live: f, x.K
+N3 | RangeLIS.Curve.Quest.powerT | NUMBER | PRODUCT r , n
+S2 | RangeLIS.Curve.Quest.seen | GIVEN | takes a function that is not counted: v : RangeLIS.Curve.Ind.Lent → ℕ → ℕ → RangeLIS.Curve.One.View σ τ
+N12 | RangeLIS.Curve.Quest.steepT | NUMBER | PRODUCT Λ , l - x
+G2 | RangeLIS.Curve.Quest.viaS | GIVEN | takes a function that is not counted: e : α → β ;; takes a function that is not counted: p : β → Option α
+V1 | RangeLIS.Curve.Quest.viaS | GROWS | in RangeLIS.Curve.One.LayerS.mk.live: made from Y
+C1 | RangeLIS.Curve.Quest.viaS | WRAPS | in RangeLIS.Curve.One.LayerS.mk.live: Y, e
+V1 | RangeLIS.Curve.Quest.viewT | GROWS | in RangeLIS.Curve.One.View.mk.high: made from T ;; in RangeLIS.Curve.One.View.mk.low: made from T
+V1 | RangeLIS.Curve.Quest.viewT | WRAPS | in RangeLIS.Curve.One.View.mk.high: B, L, T, q ;; in RangeLIS.Curve.One.View.mk.low: B, L, T, q
+N9 | RangeLIS.Curve.Rates.cap | NUMBER | POWER S , 2 ;; PRODUCT A , S ^ 2
+V1 | RangeLIS.Curve.Rates.lowSrc | WRAPS | in RangeLIS.BelowHalf.Sel.Src.mk.low: R
+S2 | RangeLIS.Curve.Rates.runT | GIVEN | takes a function that is not counted: a : ℕ → List (ℤ × ℤ) ;; takes a function that is not counted: c : ℕ → List (ℤ × ℤ)
+V1 | RangeLIS.Curve.Rates.upSrc | WRAPS | in RangeLIS.BelowHalf.Sel.Src.mk.F: R ;; in RangeLIS.BelowHalf.Sel.Src.mk.M: R ;; in RangeLIS.BelowHalf.Sel.Src.mk.low: R
+C1 | RangeLIS.Curve.Screen.back | GROWS | in RangeLIS.Curve.Screen.mk.points: made from Q ;; in RangeLIS.Curve.Screen.mk.test: made from Q
+C1 | RangeLIS.Curve.Screen.back | WRAPS | in RangeLIS.Curve.Screen.mk.points: Q ;; in RangeLIS.Curve.Screen.mk.test: Q
+C1 | RangeLIS.Curve.Screen.move | GROWS | in RangeLIS.Curve.Screen.mk.points: made from Q ;; in RangeLIS.Curve.Screen.mk.test: made from Q
+C1 | RangeLIS.Curve.Screen.move | WRAPS | in RangeLIS.Curve.Screen.mk.points: Q ;; in RangeLIS.Curve.Screen.mk.test: Q
+C1 | RangeLIS.Curve.Screen.neg | GROWS | in RangeLIS.Curve.Screen.mk.points: made from Q ;; in RangeLIS.Curve.Screen.mk.test: made from Q
+C1 | RangeLIS.Curve.Screen.neg | WRAPS | in RangeLIS.Curve.Screen.mk.points: Q ;; in RangeLIS.Curve.Screen.mk.test: Q
+C1 | RangeLIS.Curve.Screen.plusRows | GROWS | in RangeLIS.Curve.Screen.mk.points: made from Q ;; in RangeLIS.Curve.Screen.mk.test: made from Q
+C1 | RangeLIS.Curve.Screen.plusRows | WRAPS | in RangeLIS.Curve.Screen.mk.points: Q ;; in RangeLIS.Curve.Screen.mk.test: Q
+C1 | RangeLIS.Curve.Screen.turn | GROWS | in RangeLIS.Curve.Screen.mk.points: made from Q ;; in RangeLIS.Curve.Screen.mk.test: made from Q
+C1 | RangeLIS.Curve.Screen.turn | WRAPS | in RangeLIS.Curve.Screen.mk.points: Q ;; in RangeLIS.Curve.Screen.mk.test: Q
+N13 | RangeLIS.Curve.Stab.askT | NUMBER | POWER 2 , k
+G5 | RangeLIS.Curve.Stab.fillT | GIVEN | takes a function that is not counted: f : α → ℤ × ℤ
+N13 | RangeLIS.Curve.Stab.putT | NUMBER | POWER 2 , k ;; POWER 2 , k + 1
+V1 | RangeLIS.Curve.StandLayer.fromEnd | WRAPS | in RangeLIS.Curve.Edge.mk.dm: l.A ;; in RangeLIS.Curve.Edge.mk.dw: l.C ;; in RangeLIS.Curve.Edge.mk.find: l ;; in RangeLIS.Curve.Edge.mk.m: l ;; in RangeLIS.Curve.Edge.mk.tree: l ;; in RangeLIS.Curve.Edge.mk.w: l
+V1 | RangeLIS.Curve.StandLayer.fromStart | WRAPS | in RangeLIS.Curve.Edge.mk.dm: l.C ;; in RangeLIS.Curve.Edge.mk.dw: l.A ;; in RangeLIS.Curve.Edge.mk.find: l ;; in RangeLIS.Curve.Edge.mk.tree: l ;; in RangeLIS.Curve.Edge.mk.w: l
+N14 | RangeLIS.Curve.Stripe.addAllT | NUMBER | PRODUCT c , r.2.2
+N4 | RangeLIS.Curve.Top.bitsC | NUMBER | PRODUCT 16 * (3 * b + 20) * (L * L * L * L * L) , L ;; PRODUCT 16 * (3 * b + 20) , L * L * L * L * L ;; PRODUCT L * L * L * L , L ;; PRODUCT L * L * L , L ;; PRODUCT L * L , L ;; PRODUCT q.1 , w ;; SQUARE L , L
+B1 | RangeLIS.Curve.Top.curveService | WRAPS | in RangeLIS.BelowHalf.Service.mk.ask: A ;; in RangeLIS.BelowHalf.Service.mk.assign: A ;; in RangeLIS.BelowHalf.Service.mk.start: A
+N4 | RangeLIS.Curve.Top.drawT | NUMBER | POWER b , 5 ;; PRODUCT 16 * (3 * B + 20) , b ^ 5
+G2 | RangeLIS.Curve.Top.growOf | GIVEN | takes a function that is not counted: S : ℕ → RangeLIS.BelowHalf.Service (List Bool)
+G2 | RangeLIS.Curve.Top.listOf | GIVEN | takes a function that is not counted: S : ℕ → RangeLIS.BelowHalf.Service (List Bool)
+N14 | RangeLIS.Curve.addRunsT | NUMBER | PRODUCT c , r.2.2
+L1 | RangeLIS.Curve.allT | GIVEN | takes a COUNTED function: a._@._internal._hyg.0 : List RangeLIS.Curve.BoxTest
+G5 | RangeLIS.Curve.askT | GIVEN | takes a function that is not counted: g : α → RangeLIS.Curve.Box
+G6 | RangeLIS.Curve.changedT | GIVEN | takes a function that is not counted: y : ℕ → ℤ
+S1 | RangeLIS.Curve.clipBirthGood | NUMBER | PRODUCT DynLIS.CubeOuter.lg n , P₁.unit n κ + 5 * κ + 1
+K5 | RangeLIS.Curve.clipBirthT | WRAPS | in RangeLIS.Curve.Birth.mk.base: f, h, low, ra, rc ;; in RangeLIS.Curve.Birth.mk.pick: f, h, low, ra, rc
+V1 | RangeLIS.Curve.coldTh | WRAPS | in RangeLIS.BelowHalf.Store.Cold.mk.at': C
+S1 | RangeLIS.Curve.crossGood | NUMBER | PRODUCT DynLIS.CubeOuter.lg n , 2 * κ + 1
+G5 | RangeLIS.Curve.dropsT | GIVEN | takes a function that is not counted: start : ℤ → ℤ
+V1 | RangeLIS.Curve.edgeSrc | WRAPS | in RangeLIS.BelowHalf.Sel.Src.mk.F: m ;; in RangeLIS.BelowHalf.Sel.Src.mk.M: w
+N12 | RangeLIS.Curve.extA | NUMBER | PRODUCT -L , x - y
+N12 | RangeLIS.Curve.extC | NUMBER | PRODUCT -L , y - j
+G5 | RangeLIS.Curve.firstA | GIVEN | takes a function that is not counted: p : α → Bool
+G6 | RangeLIS.Curve.gapT | GIVEN | takes a function that is not counted: y : ℕ → ℤ
+T1 | RangeLIS.Curve.groupT | CARRIES | a COUNTED function in RangeLIS.Curve.Solver.mk in RangeLIS.Curve.Job.mk in RangeLIS.Curve.Span.mk
+T1 | RangeLIS.Curve.hullsT | CARRIES | a COUNTED function in RangeLIS.Curve.Solver.mk in RangeLIS.Curve.Job.mk in RangeLIS.Curve.Span.mk
+S1 | RangeLIS.Curve.jointGood | NUMBER | PRODUCT (P₁.unit n (DynLIS.CubeOuter.lg n * (κ + 1) + 1) + 1) * (DynLIS.CubeOuter.lg n + 1) + 3 * κ + 2 , 1 + 4 * (DynLIS.CubeOuter.lg n + 1) ;; PRODUCT 2 *       (DynLIS.CubeOuter.lg n *               (2 * ((P₁.unit n (DynLIS.CubeOuter.lg n * (κ + 1) + 1) + 1) * (DynLIS.CubeOuter.lg n + 1) + 3 * κ + 2) +                 1) +             DynLIS.CubeOuter.lg n * (P₁.unit n (DynLIS.CubeOuter.lg n * (κ + 1) + 1) + 1) +           2 * P₁.unit n (DynLIS.CubeOuter.lg n * (κ + 1) + 1) +         3) +     2 * P₁.unit n 0 +   16 , DynLIS.CubeOuter.lg n + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , 2 * ((P₁.unit n (DynLIS.CubeOuter.lg n * (κ + 1) + 1) + 1) * (DynLIS.CubeOuter.lg n + 1) + 3 * κ + 2) + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , P₁.unit n (DynLIS.CubeOuter.lg n * (κ + 1) + 1) + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , κ + 1 ;; PRODUCT P₁.unit n (DynLIS.CubeOuter.lg n * (κ + 1) + 1) + 1 , DynLIS.CubeOuter.lg n + 1
+G5 | RangeLIS.Curve.labelT | GIVEN | takes a function that is not counted: corner : RangeLIS.Curve.Box → ℤ × ℤ
+K5 | RangeLIS.Curve.legBirthT | WRAPS | in RangeLIS.Curve.Birth.mk.base: f, h, ra, rc ;; in RangeLIS.Curve.Birth.mk.pick: f, h, ra, rc
+T1 | RangeLIS.Curve.legsT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.EndLayer.mk
+V1 | RangeLIS.Curve.lentLayer | WRAPS | in RangeLIS.Curve.One.LayerS.mk.live: T, V, f
+V1 | RangeLIS.Curve.lentLive | WRAPS | in RangeLIS.Curve.Solver.mk.ask: T ;; in RangeLIS.Curve.Solver.mk.shift: T
+V1 | RangeLIS.Curve.lentSide | WRAPS | in RangeLIS.Curve.One.Side.mk.ask: V, a, f ;; in RangeLIS.Curve.One.Side.mk.line: V, a, f
+C1 | RangeLIS.Curve.lineSolver | WRAPS | in RangeLIS.Curve.Solver.mk.ask: C, a, f ;; in RangeLIS.Curve.Solver.mk.shift: C, a, f
+G6 | RangeLIS.Curve.listedT | GIVEN | takes a function that is not counted: y : ℕ → ℤ
+C1 | RangeLIS.Curve.live | WRAPS | in RangeLIS.Curve.Solver.mk.ask: B, m ;; in RangeLIS.Curve.Solver.mk.shift: B, m
+G6 | RangeLIS.Curve.lostT | GIVEN | takes a function that is not counted: y : ℕ → ℤ
+C1 | RangeLIS.Curve.maskScreen | WRAPS | in RangeLIS.Curve.Screen.mk.points: ps ;; in RangeLIS.Curve.Screen.mk.test: ps
+G5 | RangeLIS.Curve.onceT | GIVEN | takes a function that is not counted: key : α → ℕ
+V1 | RangeLIS.Curve.ownLayer | WRAPS | in RangeLIS.Curve.One.LayerS.mk.live: K, f
+V1 | RangeLIS.Curve.ownLive | WRAPS | in RangeLIS.Curve.Solver.mk.ask: K, c ;; in RangeLIS.Curve.Solver.mk.shift: K, c
+V1 | RangeLIS.Curve.ownSide | WRAPS | in RangeLIS.Curve.One.Side.mk.ask: C, a, f ;; in RangeLIS.Curve.One.Side.mk.line: C, a, f
+T1 | RangeLIS.Curve.patchesT | CARRIES | a COUNTED function in RangeLIS.Curve.Patch.mk
+C1 | RangeLIS.Curve.prodScreen | WRAPS | in RangeLIS.Curve.Screen.mk.points: W ;; in RangeLIS.Curve.Screen.mk.test: W, inst✝
+N14 | RangeLIS.Curve.putT | NUMBER | PRODUCT e , c
+G6 | RangeLIS.Curve.quietT | GIVEN | takes a function that is not counted: y : ℕ → ℤ
+N7 | RangeLIS.Curve.rankedT | NUMBER | DOUBLE 2 , h ;; DOUBLE 2 , u
+G5 | RangeLIS.Curve.readT | GIVEN | takes a function that is not counted: p : α → Bool
+T1 | RangeLIS.Curve.runTurnT | CARRIES | a COUNTED function in RangeLIS.Curve.Solver.mk in RangeLIS.Curve.Job.mk in RangeLIS.Curve.Hulls.mk
+V1 | RangeLIS.Curve.soloBase | WRAPS | in RangeLIS.BelowHalf.Store.Cold.mk.at': C, c, w ;; in RangeLIS.BelowHalf.Store.Cold.mk.least: C, c, w
+S1 | RangeLIS.Curve.soloGood | NUMBER | PRODUCT DynLIS.CubeOuter.lg n , 6 * κ + 1 ;; PRODUCT DynLIS.CubeOuter.lg n , κ + 1
+T1 | RangeLIS.Curve.sortOutT | CARRIES | a COUNTED function in RangeLIS.Curve.Screen.mk in RangeLIS.Curve.UsualS.mk in RangeLIS.Curve.TermS.usual
+G1 | RangeLIS.Curve.sortT | GIVEN | takes a function that is not counted: le : α → α → Bool
+N7 | RangeLIS.Curve.sourcesT | NUMBER | DOUBLE 2 , i ;; DOUBLE 2 , ↑u + 1
+T1 | RangeLIS.Curve.stackT | CARRIES | a COUNTED function in RangeLIS.Curve.Fixed.mk in RangeLIS.Curve.EndLayer.mk
+S1 | RangeLIS.Curve.sumGood | NUMBER | PRODUCT 2 + 2 * P₂.unit (4 * n) 0 + κ + P₁.unit (4 * n) 0 , 4 * DynLIS.CubeOuter.lg (4 * n) + 10
+L1 | RangeLIS.Curve.sumScreen | GIVEN | takes a COUNTED function: ts : List RangeLIS.Curve.BoxTest
+L2 | RangeLIS.Curve.sumScreen | WRAPS | in RangeLIS.Curve.Screen.mk.points: ts ;; in RangeLIS.Curve.Screen.mk.test: ts
+L1 | RangeLIS.Curve.sumT | GIVEN | takes a COUNTED function: ts : List RangeLIS.Curve.BoxTest
+T1 | RangeLIS.Curve.tasksT | CARRIES | a COUNTED function in RangeLIS.Curve.Solver.mk in RangeLIS.Curve.Task.mk
+C1 | RangeLIS.Curve.thinScreen | GROWS | in RangeLIS.Curve.Screen.mk.points: made from Q ;; in RangeLIS.Curve.Screen.mk.test: made from Q
+C1 | RangeLIS.Curve.thinScreen | WRAPS | in RangeLIS.Curve.Screen.mk.points: Q ;; in RangeLIS.Curve.Screen.mk.test: Q
+G6 | RangeLIS.Curve.touchesT | GIVEN | takes a function that is not counted: y : ℕ → ℤ
+G5 | RangeLIS.Curve.uniqT | GIVEN | takes a function that is not counted: key : α → ℕ
+G5 | RangeLIS.Curve.zipT | GIVEN | takes a function that is not counted: g : α → β → γ
+N15 | RangeLIS.Gap.delLay | NUMBER | PRODUCT s , w / 2
+N15 | RangeLIS.Gap.findLay | NUMBER | PRODUCT s , w / 2
+N15 | RangeLIS.Gap.insLay | NUMBER | PRODUCT s , w / 2 ;; PRODUCT w / 2 , s - (j - 1)
+N1 | RangeLIS.Gap.powS | NUMBER | DOUBLE 2 , w
+N15 | RangeLIS.Gap.slotN | NUMBER | POWER 2 , RangeLIS.Gap.slotH n ;; PRODUCT RangeLIS.Gap.slotS n , 2 ^ RangeLIS.Gap.slotH n
+N15 | RangeLIS.Gap.writeLay | NUMBER | PRODUCT s , w / 2
+B1 | RangeLIS.PaperText.Below.All.legsV | WRAPS | in RangeLIS.PaperText.Below.PickLegs.mk.B: K ;; in RangeLIS.PaperText.Below.PickLegs.mk.F: K
+N16 | RangeLIS.PaperText.Below.All.sideV | NUMBER | SQUARE S , S
+V1 | RangeLIS.PaperText.Below.Pick.srcHigh | WRAPS | in RangeLIS.BelowHalf.Sel.Src.mk.F: L, s ;; in RangeLIS.BelowHalf.Sel.Src.mk.M: L, s
+V1 | RangeLIS.PaperText.Below.Pick.srcLow | WRAPS | in RangeLIS.BelowHalf.Sel.Src.mk.F: L, s ;; in RangeLIS.BelowHalf.Sel.Src.mk.M: L, s
+N15 | RangeLIS.PaperText.Below.TextFile.putInT | NUMBER | PRODUCT s , w / 2 ;; PRODUCT w / 2 , s - (j - 1)
+N15 | RangeLIS.PaperText.Below.TextFile.seatT | NUMBER | PRODUCT s , w / 2
+B1 | RangeLIS.PaperText.Below.TextFile.serviceT | WRAPS | in RangeLIS.BelowHalf.Service.mk.ask: I ;; in RangeLIS.BelowHalf.Service.mk.assign: I ;; in RangeLIS.BelowHalf.Service.mk.start: I
+N15 | RangeLIS.PaperText.Below.TextFile.spreadT | NUMBER | PRODUCT s , w
+N15 | RangeLIS.PaperText.Below.TextFile.takeOutT | NUMBER | PRODUCT s , w / 2
+N16 | RangeLIS.PaperText.Below.Trade.envQ | NUMBER | SQUARE S , S
+B1 | RangeLIS.PaperText.Below.Trade.highV | WRAPS | in RangeLIS.BelowHalf.Frame.TermOps.mk.ask: O, P ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.build: O, P ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.edit: O, P
+B1 | RangeLIS.PaperText.Below.Trade.indexQ | WRAPS | in RangeLIS.BelowHalf.Index.mk.ask: O ;; in RangeLIS.BelowHalf.Index.mk.build: O ;; in RangeLIS.BelowHalf.Index.mk.push: O
+B1 | RangeLIS.PaperText.Below.Trade.leafQ | WRAPS | in RangeLIS.BelowHalf.Frame.TermOps.mk.ask: K, O ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.build: K, O ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.edit: K, O
+B1 | RangeLIS.PaperText.Below.Trade.lowU | WRAPS | in RangeLIS.BelowHalf.Frame.TermOps.mk.ask: O ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.build: O ;; in RangeLIS.BelowHalf.Frame.TermOps.mk.edit: O
+N16 | RangeLIS.PaperText.Below.Trade.rootS | NUMBER | SQUARE r + b , r + b
+B1 | RangeLIS.PaperText.Below.Trade.rowLegs | WRAPS | in RangeLIS.PaperText.Below.PickLegs.mk.B: K ;; in RangeLIS.PaperText.Below.PickLegs.mk.F: K
+N16 | RangeLIS.PaperText.Below.Trade.sizeG | NUMBER | PRODUCT RangeLIS.PaperText.Below.Trade.sizeR n S * RangeLIS.PaperText.Below.Trade.sizeR n S , RangeLIS.PaperText.Below.Trade.sizeR n S ;; SQUARE RangeLIS.PaperText.Below.Trade.sizeR n S , RangeLIS.PaperText.Below.Trade.sizeR n S
+N16 | RangeLIS.PaperText.Below.Trade.sizeH | NUMBER | PRODUCT S , RangeLIS.PaperText.Below.Trade.sizeR n S * RangeLIS.PaperText.Below.Trade.sizeR n S ;; SQUARE RangeLIS.PaperText.Below.Trade.sizeR n S , RangeLIS.PaperText.Below.Trade.sizeR n S
+N16 | RangeLIS.PaperText.Below.Trade.sizeR | NUMBER | SQUARE S , S
+N16 | RangeLIS.PaperText.Below.Trade.startQ | NUMBER | PRODUCT K * p , S ;; PRODUCT K * p , S * env.E ;; PRODUCT K * p , r * r * (r * r) + q ;; PRODUCT K , p ;; PRODUCT S , env.E ;; SQUARE r * r , r * r ;; SQUARE r , r
+G2 | RangeLIS.PaperText.Below.Trade.textQ | GIVEN | takes a function that is not counted: srv : RangeLIS.BelowHalf.Index (List Bool) → RangeLIS.BelowHalf.Service (List Bool)
+B1 | RangeLIS.PaperText.Below.innerOf | WRAPS | in RangeLIS.BelowHalf.Piece.Inner.mk.legs: L ;; in RangeLIS.BelowHalf.Piece.Inner.mk.shorts: O
+N16 | RangeLIS.PaperText.Below.leftV | NUMBER | PRODUCT P , s / P
+N17 | RangeLIS.PaperText.Below.mainT | NUMBER | SQUARE R , R ;; SQUARE ↑S , ↑S
+N17 | RangeLIS.PaperText.Below.multsT | NUMBER | PRODUCT ↑k , q
+N16 | RangeLIS.PaperText.Below.onV | NUMBER | PRODUCT P , L.1 / P
+B1 | RangeLIS.PaperText.Below.pieceT | WRAPS | in RangeLIS.BelowHalf.Piece.PieceOps.mk.apply: K ;; in RangeLIS.BelowHalf.Piece.PieceOps.mk.ask: K ;; in RangeLIS.BelowHalf.Piece.PieceOps.mk.build: K ;; in RangeLIS.BelowHalf.Piece.PieceOps.mk.edit: K ;; in RangeLIS.BelowHalf.Piece.PieceOps.mk.raw: K ;; in RangeLIS.BelowHalf.Piece.PieceOps.mk.shift: K
+N7 | RangeLIS.PaperText.Below.renewT | NUMBER | DOUBLE 2 , p.age
+B1 | RangeLIS.PaperText.Cube.Layer.sideOpsT | WRAPS | in DynLIS.CubeBlock.SideOps.mk.build: A, mk ;; in DynLIS.CubeBlock.SideOps.mk.read: A ;; in DynLIS.CubeBlock.SideOps.mk.toggle: A
+G6 | RangeLIS.PaperText.Switch.build | GIVEN | takes a function that is not counted: J : ℕ → ℕ
+G6 | RangeLIS.PaperText.Switch.link | GIVEN | takes a function that is not counted: J : ℕ → ℕ
+G6 | RangeLIS.PaperText.Switch.repair | GIVEN | takes a function that is not counted: J : ℕ → ℕ
+B1 | RangeLIS.PaperText.XGap.botV | GROWS | in RangeLIS.PaperText.XGap.Dyn.mk.ask: made from V ;; in RangeLIS.PaperText.XGap.Dyn.mk.edit: made from V ;; in RangeLIS.PaperText.XGap.Dyn.mk.start: made from V
+B1 | RangeLIS.PaperText.XGap.botV | WRAPS | in RangeLIS.PaperText.XGap.Dyn.mk.ask: V ;; in RangeLIS.PaperText.XGap.Dyn.mk.edit: V ;; in RangeLIS.PaperText.XGap.Dyn.mk.start: V
+G2 | RangeLIS.PaperText.XGap.buildV | GIVEN | takes a function that is not counted: W : ℕ → RangeLIS.PaperText.XGap.Dyn (List Bool) RangeLIS.PaperText.XGap.Arr (ℕ × Option ℤ)
+B1 | RangeLIS.PaperText.XGap.gapV | GROWS | in RangeLIS.PaperText.XGap.Dyn.mk.ask: made from V ;; in RangeLIS.PaperText.XGap.Dyn.mk.edit: made from V ;; in RangeLIS.PaperText.XGap.Dyn.mk.start: made from V
+B1 | RangeLIS.PaperText.XGap.gapV | WRAPS | in RangeLIS.PaperText.XGap.Dyn.mk.ask: V ;; in RangeLIS.PaperText.XGap.Dyn.mk.edit: V ;; in RangeLIS.PaperText.XGap.Dyn.mk.start: V
+G2 | RangeLIS.PaperText.XGap.growV | GIVEN | takes a function that is not counted: W : ℕ → RangeLIS.PaperText.XGap.Dyn (List Bool) RangeLIS.PaperText.XGap.Arr (ℕ × Option ℤ)
+B1 | RangeLIS.PaperText.XGap.growV | GROWS | in RangeLIS.PaperText.XGap.Dyn.mk.ask: made from W ;; in RangeLIS.PaperText.XGap.Dyn.mk.edit: made from W ;; in RangeLIS.PaperText.XGap.Dyn.mk.start: made from W
+B1 | RangeLIS.PaperText.XGap.growV | WRAPS | in RangeLIS.PaperText.XGap.Dyn.mk.ask: W ;; in RangeLIS.PaperText.XGap.Dyn.mk.edit: W, bits ;; in RangeLIS.PaperText.XGap.Dyn.mk.start: W, bits
+B1 | RangeLIS.PaperText.XGap.ofService | WRAPS | in RangeLIS.PaperText.XGap.Dyn.mk.edit: S
+N15 | RangeLIS.PaperText.XGap.setLay | NUMBER | PRODUCT s , w / 2

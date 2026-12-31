@@ -1,0 +1,43 @@
+# For the Palomar registry (https://palomar-registry.org). Nothing has been submitted. Before a submission the author must check every line
+# and fill in what is marked TODO(author). This file is about ChallengeLower.lean and comparator-lower.json.
+version: v0.4
+
+project:
+  name: "Exact longest increasing subsequences under updates: a conditional lower bound for the whole array"
+  description: >-
+    A Lean 4 formalization of a reduction from online Boolean matrix-vector multiplication (OMv) to the dynamic longest increasing
+    subsequence problem. Suppose one deterministic structure works for every N >= 1, every initial array and every finite stream of t >= 0 legal assignments, with
+    initial and assigned values in {1, ..., 2N}. After each assignment it reports a number with the same parity as the length of a longest
+    strictly increasing subsequence of the whole array. If setup and the t assignments with their reports together cost at most
+    KP N^cP + t U(N), with U(N) = O(N^(a+o(1))) for some fixed 0 <= a < 1/5, then an explicit online algorithm built from it multiplies
+    an n x n Boolean matrix with n vectors in total cost O(n^(3-eps)) including setup for some fixed eps > 0.
+    Costs are declared by the structure and by the algorithm; there is no machine model, and the OMv conjecture is not a hypothesis of
+    the recorded theorem. The repository also has upper bounds for the same problem, for subarrays and for the whole array.
+  authors: ["Joshua Andersson"]
+  responsible_maintainers: ["Joshua Andersson"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [cs.DS, cs.CC]
+  msc2020: [68P05, 68Q17, 68V20]
+
+# TODO(author): if the paper is public at the time of a submission, replace `original-proof` by a source with `type: paper`, its identifier and
+# `relationship: formalizes`.
+sources:
+  - title: "A lower bound of 1/5 on the assignment exponent for the whole array under the OMv conjecture (deterministic structures, parity of the length)"
+    type: original-proof
+    relationship: other
+  - title: "Unifying and strengthening hardness for dynamic problems via the online matrix-vector multiplication conjecture"
+    type: paper
+    authors: ["Monika Henzinger", "Sebastian Krinninger", "Danupon Nanongkai", "Thatchaphol Saranurak"]
+    identifier: "arXiv:1511.06773"
+    relationship: background
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI's Codex and Anthropic's Claude, as coding agents with Lean, directed by the author. They found the proofs and wrote the Lean code and most comments."
+
+review:
+  status: agent-reviewed
+  notes: "Statements and definitions were read by separate instances of AI systems. No human has reviewed the formalization. TODO(author): change this after your own review."

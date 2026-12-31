@@ -1,0 +1,70 @@
+# lists made without a step | who takes them | why that is paid | where.  Compared by old_merge.py with the output of `#free_lists` (curve_lists.lean); a new pair is refused.
+Array.getD | LET | a list that is stored in a cell or a node: one read | Net.rolesT
+Array.getD | List.cons | a list that is stored in a cell or a node: one read | DynLIS.CubeBlock.K8.fillS Net.putT
+Array.getD | RESULT | a list that is stored in a cell or a node: one read | RangeLIS.BelowHalf.Piece.buildSel
+Array.getD | RangeLIS.Steps.filterL | passes over the whole list and ticks for each element | DynLIS.CubeBlock.K8.layerS
+Array.getD | RangeLIS.Steps.mapL | passes over the whole list and ticks for each element | One.Call.partsT RangeLIS.PaperText.Cube.Layer.buildT RangeLIS.PaperText.Cube.Layer.stagesT
+HAppend.hAppend | RESULT | two lists of at most one element; and a pass of the cost model, whose definition charges the length | Low.Layered.seams RangeLIS.Steps.appendL
+Ind.TermKit.stand | Ind.TermKit.endsT | passes over the whole list and ticks for each element | Ind.TermKit.sideT
+Ind.TermKit.stand | Ind.itemsT | passes over the whole list and ticks for each element | Ind.takeT
+Ind.TermKit.stand | Ind.layersT | passes over the whole list and ticks for each element | Ind.serveT
+Ind.TermKit.stand | Ind.seatsT | passes over the whole list and ticks for each element | Ind.doorT
+Ind.TermKit.stand | Ind.wholeT | takes one layer, but goes to the end of the list and pays for all | Ind.standAtT
+Ind.TermKit.stand | Quest.alongT | passes over the whole list and ticks for each element | Quest.feedItemT
+Ind.TermKit.stand | Quest.layersT | passes over the whole list and ticks for each element | Quest.cellsT
+Ind.TermKit.stand | Quest.numberT | passes over the whole list and ticks for each element | Quest.itemT
+Ind.TermKit.stand | Quest.pairsT | passes over the whole list and ticks for each element; the other list has one element for each layer | Quest.moveItemT
+Ind.TermKit.stand | edgesT | mapL over the whole list | Ind.serveT
+List.drop | LET | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.mtBuild
+List.drop | RESULT | a pass of the cost model: its definition charges the length | RangeLIS.Steps.dropL
+List.drop | RangeLIS.msort | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.msort
+List.filter | RESULT | a pass of the cost model: its definition charges the length | RangeLIS.Steps.filterL
+List.filter | RangeLIS.ant | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.ant
+List.headD | Option.some | the first element: one read | Pass.fillT Pass.stepT
+List.headD | Pass.legT | the first element: one read | Pass.legT
+List.headD | RESULT | the first element: one read | Little.fullT Pass.rowT pointsT renewT runsT solveT
+List.headD | finishT | the first element: one read | thinT
+List.map | LET | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.KP.pBuild
+List.map | Prod.mk | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.ant
+List.map | RESULT | a pass of the cost model: its definition charges the length; kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.KP.rawL RangeLIS.Steps.mapL RangeLIS.blank RangeLIS.tagV
+List.mapIdx | RESULT | the field `stand`; its takers are in the other lines | Ind.Tall.kit Little.High.stands
+List.merge | Prod.mk | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.msort RangeLIS.mtBuild
+List.merge | RESULT | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.mergeL
+List.range | RangeLIS.Steps.traverseL | passes over the whole list and ticks for each element | Pass.layerT Pass.plantT
+List.range' | bindT | passes over the whole list and ticks for each element | logT
+List.replicate | RESULT | a pass of the cost model: its definition charges the length | RangeLIS.Steps.replicateL
+List.reverse | LET | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.rowPass
+List.reverse | Prod.mk | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.rowPass
+List.reverse | RangeLIS.adv | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.colPass
+List.take | RESULT | a pass of the cost model: its definition charges the length | RangeLIS.Steps.takeL
+List.take | RangeLIS.msort | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.msort
+List.take | RangeLIS.mtBuild | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.mtBuild
+List.zipIdx | List.map | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.KP.rawL
+Little.High.lays | Few.startsT | passes over the whole list and ticks for each element; the other list has one element for each layer | Few.fastBuildT
+Little.High.lays | Few.turnsT | passes over the whole list and ticks for each element; the other list has one element for each layer | Few.fastEventT
+Little.High.lays | List.mapIdx | the list `stand` itself; its takers are in the other lines | Little.High.stands
+Little.High.lays | Little.laysEventT | passes over the whole list and ticks for each element; the other list has one element for each layer | Little.highEventT
+Little.High.lays | Little.pairsT | passes over the whole list and ticks for each element; the other list has one element for each layer | Little.highKit
+Little.High.lays | RangeLIS.Steps.traverseL | passes over the whole list and ticks for each element | Little.highRetireT
+Little.High.stands | RESULT | the field `stand`; its takers are in the other lines | Little.highKit
+Low.Layered.seams | RangeLIS.PaperText.Switch.repair | puts at most two elements in front: constant | Low.Layered.twoSolver
+Option.elim | Prod.mk | a case distinction | High.splits
+Pass.withGroup | RESULT | puts at most two elements in front: constant | Pass.Nest.atT
+RangeLIS.KP.rawL | RangeLIS.msort | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.KP.pBuild
+RangeLIS.blank | Prod.mk | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.ant
+RangeLIS.mergeL | LET | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.ant
+RangeLIS.tagV | RangeLIS.mergeL | kernels of the static index and of sorting: the charge is written out (`ofPair`) and covers these passes, see curve_charges.md | RangeLIS.ant
+Stab.here | List.cons | a list that is stored in a cell or a node: one read | Stab.putT
+Stab.here | RESULT | a list that is stored in a cell or a node: one read | Stab.askT
+Stab.here | RangeLIS.Steps.appendL | a list that is stored in a cell or a node: one read | Stab.askT
+Stab.here | Stab.node | a list that is stored in a cell or a node: one read | Stab.putT
+StoredPair.at_ | List.headD | one of two stored lists: one read | Cuts.case
+StoredPair.at_ | List.tail | one of two stored lists: one read | Cuts.case Cuts.next
+StoredPair.at_ | Net.keepT | one of two stored lists: one read | Net.itemsT
+StoredPair.at_ | lookT | one of two stored lists: one read | pickT
+restT | PSigma.mk | puts at most two elements in front: constant | minusT._unary
+Array.toList | RangeLIS.Steps.mapL | passes over the whole list and ticks for each element | Little.smallBuildT Ind.Tall.closeT
+Array.toList | RangeLIS.Steps.traverseL | passes over the whole list and ticks for each element | Ind.Tall.zerosT
+Array.toList | fixedT | `lenL` and `toArrayL` pass over the whole list | Little.highRetireT
+Array.toList | One.numT | passes over the whole list and ticks for each element | One.onceT
+Array.toList | RESULT | the list `lays`; its takers are in the other lines | Little.High.lays

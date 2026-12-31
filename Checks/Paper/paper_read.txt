@@ -1,0 +1,148 @@
+# Numbers that a program of RangeLIS/PaperText computes by a product, a power or a doubling in a recursion, and what is put into the only function that a state may hold (the stream of random bits, `GrowSt.rest`): no complaints by
+# themselves, but repeated squaring makes numbers of too many bits, and a stream that is changed at each event hides work.  Read one by one.  `Checks/Paper/paper_charges.py read` calls every other line NEW: read it, then add it here with its reason.
+# REASON | DEFINITION | LIST | the exact texts, with " ;; " between them.   A code that begins with C was read for the finished proof (Checks/Curve/curve_read.txt).
+#  CN1 = a power of two, at most twice the size of the input: one step for each binary digit of it
+#  CN15 = the place of a slot: width times cells of a slot, at most the length of the file
+#  CN16 = products of at most five polynomial sizes, once in an epoch or for a term; no loop feeds them back
+#  CN17 = multiples k S^2 up to the length of the row; k is counted down
+#  CN2 = keys of the grid of a strip, O(n^2), made from the coordinates at each use
+#  CN3 = b^e, one factor in each step; the exponents are constants of the theorem, b is at most polynomial
+#  CN4 = a product or a fixed power of parameters of the set-up; not fed back
+#  CN5 = the number of a random word of b = O(log n) bits
+#  CN6 = the loop stops as soon as the product is not below the given size: at most one factor above it
+#  CN7 = twice a coordinate, a count or a level, or a product of two of them; not fed back into the loop
+#  CN8 = wd is doubled only while 2 B wd is at most the number of points
+#  G1 = the stream of random bits: handed on as it is, or moved on by the number of bits of the build; one layer for each BUILD, and all layers together are one place in the stream
+#  N3 = b^e, one factor in each step; the exponents are constants of the theorem, b is at most polynomial
+#  N4 = a product or a fixed power of parameters, polynomial; not fed back into a loop
+#  N5 = the number of a random word of b = O(log n) bits, one step for each bit
+#  N6 = the loop stops as soon as the number is not below the given size (`T p <= M`, `n <= R^9`, `x <= p`, `D <= M`): at most one round above it
+#  N7 = a coordinate, a key or the first position of a block: the size of the grid, polynomial; not fed back
+#  N8 = k^i or (k+2)^i with i at most the height h of the tree, one factor in each step: at most the number N of positions
+#  P1 = a power of two, one step for each doubling; the exponent is a constant times sqrt(log n log log n), so the number is at most polynomial
+#  P2 = each product is cut at n before the next one: at most n x <= n^2
+#  P3 = the square of a number tried by a search in 0..n+1: at most (n+2)^2
+#  P4 = the place of a random bit, or the number of bits of a build: O(log^2 n)
+#  P5 = the powers stand in types, and in the number that w random bits make; `readBits` pays a step for each bit
+#  S1 = the prices stand in the types of the parts for the scores (`tau S`, `tau (S + (r+1)(1 + D/S))`) or, `4 S Q`, in the limit for the walk; not fed back
+CN1 | DynLIS.CubeBlock.K3.wide | NUMBER | DOUBLE 2 , q.2
+CN2 | DynLIS.CubeBlock.K8.layerS | NUMBER | PRODUCT a , T
+CN2 | DynLIS.CubeBlock.K9.Frame.Y | NUMBER | PRODUCT 2 * (2 * F.M + 1) , 2 * F.U + 1
+CN2 | DynLIS.CubeBlock.K9.size | NUMBER | PRODUCT 26 * n , n
+CN2 | DynLIS.CubeBlock.slot | NUMBER | PRODUCT v + U , 2 * M + 1
+N6 | DynLIS.CubeOuter.O2.loop | NUMBER | DOUBLE 2 , p ;; PRODUCT T , p ;; PRODUCT κ , T * p
+CN2 | DynLIS.CubeOuter.O2.oneLayer | NUMBER | PRODUCT c , m ;; PRODUCT n , ℓ
+N4 | DynLIS.CubeOuter.O6.fuelOf | NUMBER | PRODUCT 2 * M , Nat.log 2 M + 1 ;; PRODUCT R , c * (2 * M * (Nat.log 2 M + 1)) / T ;; PRODUCT c , 2 * M * (Nat.log 2 M + 1)
+N4 | DynLIS.CubeOuter.O7.bd | NUMBER | PRODUCT ↑k , ↑M
+N4 | DynLIS.CubeOuter.Slow.blocksS | NUMBER | PRODUCT k + 1 , M ;; PRODUCT k , M
+N4 | DynLIS.CubeOuter.Slow.budgetS | NUMBER | PRODUCT (R + 1) * (R + 1) , c + 1 ;; PRODUCT K.c * p , (R + 1) * (R + 1) * (c + 1) ;; PRODUCT K.c , p ;; SQUARE R + 1 , R + 1
+N4 | DynLIS.CubeOuter.Slow.innerS | NUMBER | PRODUCT k , M
+N4 | DynLIS.CubeOuter.Slow.makeS | NUMBER | PRODUCT k , M
+N3 | DynLIS.CubeOuter.Slow.powS | NUMBER | PRODUCT b , p
+N4 | DynLIS.CubeOuter.Space.budgetS | NUMBER | PRODUCT Q.c * p * ((R + 1) * (c + 1)) + 4 , N / M + 2 ;; PRODUCT Q.c * p , (R + 1) * (c + 1) ;; PRODUCT Q.c , p ;; PRODUCT R + 1 , c + 1
+CN3 | RangeLIS.BelowHalf.Frame.powS | NUMBER | PRODUCT b , p
+N4 | RangeLIS.BelowHalf.Frame.startF | NUMBER | PRODUCT K * p , t ;; PRODUCT K * p , t * d ;; PRODUCT K , p ;; PRODUCT t , d ;; SQUARE t , t
+CN4 | RangeLIS.BelowHalf.Odds.drawS | NUMBER | PRODUCT 2 * a + c + 12 , b
+CN5 | RangeLIS.BelowHalf.Odds.wordS | NUMBER | DOUBLE 2 , r.1
+CN6 | RangeLIS.BelowHalf.Piece.climb | NUMBER | DOUBLE 2 , s
+CN7 | RangeLIS.BelowHalf.Piece.mostOf | NUMBER | DOUBLE 2 , u ;; DOUBLE 2 , w
+N4 | RangeLIS.BelowHalf.Route.four | NUMBER | PRODUCT R * R * R , R ;; PRODUCT R * R , R ;; SQUARE R , R
+N6 | RangeLIS.BelowHalf.Scale.doubleS | NUMBER | DOUBLE 2 , R
+N4 | RangeLIS.BelowHalf.Scale.powE | NUMBER | PRODUCT RangeLIS.BelowHalf.Scale.powT R , R
+N4 | RangeLIS.BelowHalf.Scale.powN | NUMBER | PRODUCT RangeLIS.BelowHalf.Scale.powT R , RangeLIS.BelowHalf.Scale.powE R
+N4 | RangeLIS.BelowHalf.Scale.powT | NUMBER | SQUARE R , R ;; SQUARE b , b
+CN7 | RangeLIS.BelowHalf.pointsS | NUMBER | DOUBLE 2 , ↑k ;; DOUBLE 2 , ↑p
+CN8 | RangeLIS.BelowHalf.runs | NUMBER | DOUBLE 2 , B ;; DOUBLE 2 , wd ;; PRODUCT 2 * B , wd ;; PRODUCT B , e ;; PRODUCT B , e'
+N4 | RangeLIS.Corridor.Alg.fanout | NUMBER | PRODUCT l + 1 , l' + 1
+N7 | RangeLIS.Corridor.Alg.mkChgs | NUMBER | DOUBLE 2 , i
+P1 | RangeLIS.Corridor.Alg.twoS | NUMBER | DOUBLE 2 , r
+N4 | RangeLIS.Corridor.Worst.phiS | NUMBER | PRODUCT c , s ;; PRODUCT l + 1 , m + 1
+P1 | RangeLIS.Corridor.Worst.pow2S | NUMBER | DOUBLE 2 , r
+N4 | RangeLIS.Corridor.Worst.share | NUMBER | PRODUCT n + 1 , f + 2
+CN15 | RangeLIS.Gap.delLay | NUMBER | PRODUCT s , w / 2
+CN15 | RangeLIS.Gap.findLay | NUMBER | PRODUCT s , w / 2
+CN15 | RangeLIS.Gap.insLay | NUMBER | PRODUCT s , w / 2 ;; PRODUCT w / 2 , s - (j - 1)
+CN1 | RangeLIS.Gap.powS | NUMBER | DOUBLE 2 , w
+CN15 | RangeLIS.Gap.writeLay | NUMBER | PRODUCT s , w / 2
+N4 | RangeLIS.PaperText.Below.All.lowA | NUMBER | PRODUCT env.R * env.R , env.R ;; SQUARE env.R , env.R
+CN16 | RangeLIS.PaperText.Below.All.sideV | NUMBER | SQUARE S , S
+CN15 | RangeLIS.PaperText.Below.TextFile.putInT | NUMBER | PRODUCT s , w / 2 ;; PRODUCT w / 2 , s - (j - 1)
+CN15 | RangeLIS.PaperText.Below.TextFile.seatT | NUMBER | PRODUCT s , w / 2
+CN15 | RangeLIS.PaperText.Below.TextFile.spreadT | NUMBER | PRODUCT s , w
+CN15 | RangeLIS.PaperText.Below.TextFile.takeOutT | NUMBER | PRODUCT s , w / 2
+CN16 | RangeLIS.PaperText.Below.Trade.envQ | NUMBER | SQUARE S , S
+CN16 | RangeLIS.PaperText.Below.Trade.rootS | NUMBER | SQUARE r + b , r + b
+CN16 | RangeLIS.PaperText.Below.Trade.sizeG | NUMBER | PRODUCT RangeLIS.PaperText.Below.Trade.sizeR n S * RangeLIS.PaperText.Below.Trade.sizeR n S , RangeLIS.PaperText.Below.Trade.sizeR n S ;; SQUARE RangeLIS.PaperText.Below.Trade.sizeR n S , RangeLIS.PaperText.Below.Trade.sizeR n S
+CN16 | RangeLIS.PaperText.Below.Trade.sizeH | NUMBER | PRODUCT S , RangeLIS.PaperText.Below.Trade.sizeR n S * RangeLIS.PaperText.Below.Trade.sizeR n S ;; SQUARE RangeLIS.PaperText.Below.Trade.sizeR n S , RangeLIS.PaperText.Below.Trade.sizeR n S
+CN16 | RangeLIS.PaperText.Below.Trade.sizeR | NUMBER | SQUARE S , S
+CN16 | RangeLIS.PaperText.Below.Trade.startQ | NUMBER | PRODUCT K * p , S ;; PRODUCT K * p , S * env.E ;; PRODUCT K * p , r * r * (r * r) + q ;; PRODUCT K , p ;; PRODUCT S , env.E ;; SQUARE r * r , r * r ;; SQUARE r , r
+CN16 | RangeLIS.PaperText.Below.leftV | NUMBER | PRODUCT P , s / P
+N4 | RangeLIS.PaperText.Below.lowW | NUMBER | PRODUCT env.R * env.R , env.R ;; SQUARE env.R , env.R
+CN17 | RangeLIS.PaperText.Below.mainT | NUMBER | SQUARE R , R ;; SQUARE ↑S , ↑S
+CN17 | RangeLIS.PaperText.Below.multsT | NUMBER | PRODUCT ↑k , q
+CN16 | RangeLIS.PaperText.Below.onV | NUMBER | PRODUCT P , L.1 / P
+CN7 | RangeLIS.PaperText.Below.renewT | NUMBER | DOUBLE 2 , p.age
+S1 | RangeLIS.PaperText.Cube.Filled.cubeAssign | NUMBER | PRODUCT 4 * c.S , Q ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.Filled.cubeAssignW | NUMBER | PRODUCT 4 * c.S , Q ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.Filled.cubeBuilder | NUMBER | POWER DynLIS.CubeOuter.lg (c.M + c.Y) , RangeLIS.PaperText.Cube.partsT_e ;; PRODUCT RangeLIS.PaperText.Cube.partsT_k , DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e ;; PRODUCT max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.partsT_k * DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e) , c.S ;; PRODUCT max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.partsT_k * DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e) , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.Filled.cubePre | NUMBER | PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.Filled.cubePreW | NUMBER | PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.Filled.cubeRowBuilder | NUMBER | POWER DynLIS.CubeOuter.lg (c.M + c.Y) , RangeLIS.PaperText.Cube.partsT_e ;; PRODUCT RangeLIS.PaperText.Cube.partsT_k , DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e ;; PRODUCT max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.partsT_k * DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e) , c.S ;; PRODUCT max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.partsT_k * DynLIS.CubeOuter.lg (c.M + c.Y) ^ RangeLIS.PaperText.Cube.partsT_e) , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.Filled.cubeRun | NUMBER | PRODUCT 4 * c.S , Q ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.Filled.cubeRunW | NUMBER | PRODUCT 4 * c.S , Q ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.Filled.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+G1 | RangeLIS.PaperText.Cube.GrowList.buildS | STREAM | fun i => w (i + F.need (2 * max n m))
+G1 | RangeLIS.PaperText.Cube.GrowList.turnS | STREAM | σ.rest
+N4 | RangeLIS.PaperText.Cube.Par.M | NUMBER | POWER c.S , 2
+S1 | RangeLIS.PaperText.Cube.Uniform.assignTG | NUMBER | PRODUCT r + 1 , 1 + D / c.S ;; PRODUCT τ , c.S ;; PRODUCT τ , c.S + (r + 1) * (1 + D / c.S)
+S1 | RangeLIS.PaperText.Cube.Uniform.assignWG | NUMBER | PRODUCT r + 1 , 1 + D / c.S ;; PRODUCT τ , c.S ;; PRODUCT τ , c.S + (r + 1) * (1 + D / c.S)
+S1 | RangeLIS.PaperText.Cube.Uniform.bdU | NUMBER | PRODUCT r + 1 , 1 + D / c.S ;; PRODUCT τ , c.S ;; PRODUCT τ , c.S + (r + 1) * (1 + D / c.S)
+P4 | RangeLIS.PaperText.Cube.Uniform.drawU | NUMBER | PRODUCT b , q
+P4 | RangeLIS.PaperText.Cube.Uniform.famU | NUMBER | PRODUCT k.Q , k.b
+S1 | RangeLIS.PaperText.Cube.Uniform.jbU | NUMBER | PRODUCT r + 1 , 1 + D / c.S ;; PRODUCT τ , c.S ;; PRODUCT τ , c.S + (r + 1) * (1 + D / c.S)
+N4 | RangeLIS.PaperText.Cube.Uniform.numsT | NUMBER | POWER S , 2 ;; PRODUCT 4 * S , q * l ;; PRODUCT q , l
+N7 | RangeLIS.PaperText.Cube.Uniform.orderU | NUMBER | PRODUCT k + 1 , c.M ;; PRODUCT k , c.M
+S1 | RangeLIS.PaperText.Cube.Uniform.preTG | NUMBER | PRODUCT r + 1 , 1 + D / c.S ;; PRODUCT τ , c.S ;; PRODUCT τ , c.S + (r + 1) * (1 + D / c.S)
+S1 | RangeLIS.PaperText.Cube.Uniform.preWG | NUMBER | PRODUCT r + 1 , 1 + D / c.S ;; PRODUCT τ , c.S ;; PRODUCT τ , c.S + (r + 1) * (1 + D / c.S)
+P5 | RangeLIS.PaperText.Cube.Uniform.wordsK | NUMBER | POWER 2 , DirectLIS.Shared.width k.1 (k.1 ^ 2) ;; POWER 2 , k.2.2 ;; POWER k.1 , 2
+N4 | RangeLIS.PaperText.Cube.Whole.budF | NUMBER | POWER S , 2 ;; POWER l , 2 ;; POWER y , 2 ;; PRODUCT (Q + 1) * m * w , 5 * (u * S) + (4 * S * Q + S + 2) + S + S + 2 ;; PRODUCT (Q + 1) * m , M * w ;; PRODUCT (Q + 1) * m , w ;; PRODUCT 4 * S , Q ;; PRODUCT M + 1 , 300 * l ^ 2 + 12 * g + u + 810 ;; PRODUCT M + 1 , y * (300 * l + 1) + 11 + 3 * ((Q + 1) * (u + 45 * g)) ;; PRODUCT M , w ;; PRODUCT Q + 1 , m ;; PRODUCT Q + 1 , u + 45 * g ;; PRODUCT m , (M + 1) * (y * (300 * l + 1) + 11 + 3 * ((Q + 1) * (u + 45 * g))) + 1 ;; PRODUCT u , S ;; PRODUCT y , 300 * l + 1 ;; PRODUCT y ^ 2 , y + 2 * u
+N4 | RangeLIS.PaperText.Cube.Whole.budT | NUMBER | POWER c.S , 2 ;; PRODUCT 2 * c.U + 1 , c.n + 1
+N4 | RangeLIS.PaperText.Cube.Whole.priceF | NUMBER | PRODUCT k , r
+N7 | RangeLIS.PaperText.Cube.buildRow | NUMBER | PRODUCT k - 1 , c.M
+S1 | RangeLIS.PaperText.Cube.cubeAssignW | NUMBER | PRODUCT 4 * c.S , Q ;; PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.cubeBuilder | NUMBER | PRODUCT max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.scoreCost c.M c.Y) , c.S ;; PRODUCT max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.scoreCost c.M c.Y) , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.cubePre | NUMBER | PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.cubePreW | NUMBER | PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.cubeRowBuilder | NUMBER | PRODUCT max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.scoreCost c.M c.Y) , c.S ;; PRODUCT max (RangeLIS.PaperText.Cube.dictCost c.Y) (RangeLIS.PaperText.Cube.scoreCost c.M c.Y) , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.cubeRun | NUMBER | PRODUCT 4 * c.S , Q ;; PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+S1 | RangeLIS.PaperText.Cube.cubeRunW | NUMBER | PRODUCT 4 * c.S , Q ;; PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S ;; PRODUCT RangeLIS.PaperText.Cube.unitCost c , c.S + (r + 1) * (1 + D / c.S) ;; PRODUCT r + 1 , 1 + D / c.S
+N7 | RangeLIS.PaperText.Cube.evPt | NUMBER | PRODUCT c.blockOf h - 1 , c.M
+N7 | RangeLIS.PaperText.Cube.eventW | NUMBER | PRODUCT k - 1 , c.M
+N7 | RangeLIS.PaperText.Cube.initL | NUMBER | PRODUCT k , c.M
+N7 | RangeLIS.PaperText.Cube.key | NUMBER | PRODUCT (v + ↑U).toNat , n + 1
+N7 | RangeLIS.PaperText.Cube.keyMax | NUMBER | PRODUCT 2 * U + 1 , n + 1
+N5 | RangeLIS.PaperText.Cube.numS | NUMBER | DOUBLE 2 , x
+N7 | RangeLIS.PaperText.Cube.orderL | NUMBER | POWER 2 , RangeLIS.PaperText.Cube.rowH c ;; PRODUCT k + 1 , c.M ;; PRODUCT k , c.M
+N7 | RangeLIS.PaperText.Cube.pickL | NUMBER | PRODUCT r , D
+N7 | RangeLIS.PaperText.Cube.planP | NUMBER | PRODUCT k - 1 , c.M
+N6 | RangeLIS.PaperText.Cube.powS | NUMBER | DOUBLE 2 , p
+N6 | RangeLIS.PaperText.Cube.scalesL | NUMBER | DOUBLE 2 , D ;; DOUBLE 2 , pd
+P2 | RangeLIS.PaperText.Uni.capT | NUMBER | PRODUCT acc , x
+N3 | RangeLIS.PaperText.Uni.powT | NUMBER | PRODUCT r , x
+N4 | RangeLIS.PaperText.XGap.bitsT | NUMBER | PRODUCT 2 * a + a + 12 , b ;; PRODUCT 8 * ((2 * a + a + 12) * b) , b ;; PRODUCT q.1 , w
+CN15 | RangeLIS.PaperText.XGap.setLay | NUMBER | PRODUCT s , w / 2
+P3 | RangeLIS.SqrtAlg.rootS | NUMBER | SQUARE s + 1 , s + 1
+N4 | RangeLIS.PaperText.Cube.Uniform.spaceN | NUMBER | POWER T , 2 ;; PRODUCT 2 * T ^ 2 , m + 1 ;; PRODUCT R , 1 * (2 * T ^ 2 * (m + 1)) / T ;; PRODUCT T , p ;; PRODUCT a + 1 , q
+N4 | RangeLIS.PaperText.Cube.Uniform.startK | NUMBER | POWER k.T , 2 ;; PRODUCT k.R , k.w
+N4 | RangeLIS.PaperText.Cube.Uniform.stepK | NUMBER | POWER k.T , 2
+N4 | RangeLIS.PaperText.Cube.Uniform.spaceK | NUMBER | POWER k.T , 2
+N4 | RangeLIS.PaperText.Cube.Uniform.spaceFamU | NUMBER | PRODUCT k.R , k.w
+N4 | RangeLIS.PaperText.Cube.Uniform.needT | NUMBER | PRODUCT k.Q , k.b
+N4 | RangeLIS.PaperText.Cube.Uniform.slotT | NUMBER | PRODUCT p.1 , w
+CN1 | RangeLIS.PaperText.Cube.Uniform.doubS | NUMBER | DOUBLE 2 , p
+N8 | RangeLIS.PaperText.Sweep.powS | NUMBER | PRODUCT y , x
+N8 | RangeLIS.PaperText.Sweep.FS | NUMBER | PRODUCT x , 2 * p.h - i
+N8 | RangeLIS.PaperText.Sweep.szS | NUMBER | PRODUCT x , p.P
+N4 | RangeLIS.PaperText.Sweep.parS | NUMBER | PRODUCT 16 * h , k ;; SQUARE k , k
+N7 | RangeLIS.PaperText.Sweep.pos | NUMBER | PRODUCT j.1 , s
+CN1 | RangeLIS.PaperText.Sweep.Tr.flat | NUMBER | DOUBLE st , st
+N6 | RangeLIS.PaperText.Sweep.upS | NUMBER | PRODUCT if t = true then i else 1 , pw ;; PRODUCT pw , b

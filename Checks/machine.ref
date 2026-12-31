@@ -1,0 +1,1059 @@
+inductive RangeLIS.Final.Word : Type
+number of parameters: 0
+constructors:
+RangeLIS.Final.Word.num : ℤ → RangeLIS.Final.Word
+RangeLIS.Final.Word.ptr : ℕ → RangeLIS.Final.Word
+@[reducible] def RangeLIS.Final.Heap : Type :=
+Array (RangeLIS.Final.Word × RangeLIS.Final.Word)
+structure RangeLIS.Final.Machine : Type
+number of parameters: 0
+fields:
+  RangeLIS.Final.Machine.L : ℕ
+  RangeLIS.Final.Machine.tape : List ℕ
+constructor:
+  RangeLIS.Final.Machine.mk (L : ℕ) (tape : List ℕ) : RangeLIS.Final.Machine
+structure RangeLIS.Final.State : Type
+number of parameters: 0
+fields:
+  RangeLIS.Final.State.heap : RangeLIS.Final.Heap
+  RangeLIS.Final.State.busy : Bool
+  RangeLIS.Final.State.code : RangeLIS.Final.Word
+  RangeLIS.Final.State.val : RangeLIS.Final.Word
+  RangeLIS.Final.State.stack : RangeLIS.Final.Word
+constructor:
+  RangeLIS.Final.State.mk (heap : RangeLIS.Final.Heap) (busy : Bool) (code val stack : RangeLIS.Final.Word) :
+    RangeLIS.Final.State
+def RangeLIS.Final.Heap.at : RangeLIS.Final.Heap →
+  RangeLIS.Final.Word → Option (RangeLIS.Final.Word × RangeLIS.Final.Word) :=
+fun h x =>
+  match x with
+  | RangeLIS.Final.Word.ptr a => h[a]?
+  | RangeLIS.Final.Word.num z => none
+def RangeLIS.Final.State.get : RangeLIS.Final.State →
+  RangeLIS.Final.Word → Option (RangeLIS.Final.Word × RangeLIS.Final.Word) :=
+fun s w => s.heap.at w
+def RangeLIS.Final.cons : RangeLIS.Final.Heap →
+  RangeLIS.Final.Word → RangeLIS.Final.Word → RangeLIS.Final.Heap × RangeLIS.Final.Word :=
+fun h u v => (Array.push h (u, v), RangeLIS.Final.Word.ptr (Array.size h))
+def RangeLIS.Final.arith : ℤ → ℤ → ℤ → Option ℤ :=
+fun x x_1 x_2 =>
+  match x, x_1, x_2 with
+  | 3, a, b => some (a + b)
+  | 4, a, b => some (a - b)
+  | 5, a, b => some (a * b)
+  | 6, a, b => some (a / b)
+  | 7, a, b => some (if a < b then 1 else 0)
+  | 8, a, b => some (if a = b then 1 else 0)
+  | x, x_3, x_4 => none
+def RangeLIS.Final.prim : RangeLIS.Final.Machine →
+  RangeLIS.Final.State → ℤ → RangeLIS.Final.Word → Option RangeLIS.Final.Word :=
+fun M s o x =>
+  if o = 0 then some x
+  else
+    if o = 10 then some (RangeLIS.Final.Word.num ↑M.L)
+    else
+      if o = 9 then
+        match x with
+        | RangeLIS.Final.Word.num i =>
+          Option.map (fun z => RangeLIS.Final.Word.num z) do
+            let a ← M.tape[i.toNat]?
+            pure ↑a
+        | x => none
+      else do
+        let __x ← s.get x
+        match __x with
+          | (u, v) =>
+            if o = 1 then pure u
+            else
+              if o = 2 then pure v
+              else
+                match u, v with
+                | RangeLIS.Final.Word.num a, RangeLIS.Final.Word.num b => do
+                  let z ← RangeLIS.Final.arith o a b
+                  if z.natAbs < 2 ^ M.L then pure (RangeLIS.Final.Word.num z) else none
+                | x, x_1 => none
+def RangeLIS.Final.step : RangeLIS.Final.Machine → RangeLIS.Final.State → Option RangeLIS.Final.State :=
+fun M s =>
+  if s.busy = true then do
+    let __x ← s.get s.code
+    match __x with
+      | (i, d) =>
+        match i with
+        | RangeLIS.Final.Word.num 0 =>
+          pure { heap := s.heap, busy := false, code := s.code, val := d, stack := s.stack }
+        | RangeLIS.Final.Word.num 1 => do
+          let __x ← s.get d
+          match __x with
+            | (a, b) =>
+              match RangeLIS.Final.cons s.heap (RangeLIS.Final.Word.num 0) b with
+              | (h, f) =>
+                match RangeLIS.Final.cons h f s.stack with
+                | (h, k) => pure { heap := h, busy := true, code := a, val := s.val, stack := k }
+        | RangeLIS.Final.Word.num 2 => do
+          let __x ← s.get d
+          match __x with
+            | (a, b) =>
+              match RangeLIS.Final.cons s.heap b s.val with
+              | (h, q) =>
+                match RangeLIS.Final.cons h (RangeLIS.Final.Word.num 1) q with
+                | (h, f) =>
+                  match RangeLIS.Final.cons h f s.stack with
+                  | (h, k) => pure { heap := h, busy := true, code := a, val := s.val, stack := k }
+        | RangeLIS.Final.Word.num 3 => do
+          let __x ← s.get d
+          match __x with
+            | (a, b) => do
+              let __x ← s.get s.val
+              match __x with
+                | (t, y) =>
+                  pure
+                    { heap := s.heap, busy := s.busy, code := if t = RangeLIS.Final.Word.num 0 then b else a, val := y,
+                      stack := s.stack }
+        | RangeLIS.Final.Word.num 4 => do
+          let __x ← s.get s.val
+          match __x with
+            | (p, snd) => do
+              let __x ← s.get p
+              match __x with
+                | (c, snd) => pure { heap := s.heap, busy := s.busy, code := c, val := s.val, stack := s.stack }
+        | RangeLIS.Final.Word.num 5 =>
+          match d with
+          | RangeLIS.Final.Word.num o => do
+            let __do_lift ← RangeLIS.Final.prim M s o s.val
+            pure { heap := s.heap, busy := false, code := s.code, val := __do_lift, stack := s.stack }
+          | x => none
+        | x => none
+  else
+    match s.stack with
+    | RangeLIS.Final.Word.num z => some s
+    | k => do
+      let __x ← s.get k
+      match __x with
+        | (f, r) => do
+          let __x ← s.get f
+          match __x with
+            | (i, q) =>
+              match i with
+              | RangeLIS.Final.Word.num 0 => pure { heap := s.heap, busy := true, code := q, val := s.val, stack := r }
+              | RangeLIS.Final.Word.num 1 => do
+                let __x ← s.get q
+                match __x with
+                  | (b, x) =>
+                    match RangeLIS.Final.cons s.heap (RangeLIS.Final.Word.num 2) s.val with
+                    | (h, f) =>
+                      match RangeLIS.Final.cons h f r with
+                      | (h, k) => pure { heap := h, busy := true, code := b, val := x, stack := k }
+              | RangeLIS.Final.Word.num 2 =>
+                match RangeLIS.Final.cons s.heap q s.val with
+                | (h, v) => pure { heap := h, busy := false, code := s.code, val := v, stack := r }
+              | x => none
+def RangeLIS.Final.steps : RangeLIS.Final.Machine → ℕ → RangeLIS.Final.State → Option RangeLIS.Final.State :=
+fun M x x_1 =>
+  Nat.brecOn (motive := fun x => RangeLIS.Final.State → Option RangeLIS.Final.State) x (RangeLIS.Final.steps._f M) x_1
+equations:
+@[backward_defeq] theorem RangeLIS.Final.steps.eq_1 : ∀ (M : RangeLIS.Final.Machine) (x : RangeLIS.Final.State),
+  RangeLIS.Final.steps M 0 x = some x
+@[backward_defeq] theorem RangeLIS.Final.steps.eq_2 : ∀ (M : RangeLIS.Final.Machine) (x : RangeLIS.Final.State) (t : ℕ),
+  RangeLIS.Final.steps M t.succ x = (RangeLIS.Final.step M x).bind (RangeLIS.Final.steps M t)
+def RangeLIS.Final.Within : RangeLIS.Final.Heap → List RangeLIS.Final.Word → ℕ → Prop :=
+fun h ds S =>
+  ∃ F,
+    F.card ≤ S ∧
+      (∀ (a : ℕ), RangeLIS.Final.Word.ptr a ∈ ds → a ∈ F) ∧
+        ∀ a ∈ F,
+          ∀ (p : RangeLIS.Final.Word × RangeLIS.Final.Word),
+            h[a]? = some p → ∀ (b : ℕ), p.1 = RangeLIS.Final.Word.ptr b ∨ p.2 = RangeLIS.Final.Word.ptr b → b ∈ F
+def RangeLIS.Final.Runs : RangeLIS.Final.Machine →
+  ℕ →
+    ℕ →
+      RangeLIS.Final.Heap →
+        RangeLIS.Final.Word → RangeLIS.Final.Word → RangeLIS.Final.Heap → RangeLIS.Final.Word → Prop :=
+fun M S t h p x h' v =>
+  (∃ c z,
+      RangeLIS.Final.steps M t { heap := h, busy := true, code := p, val := x, stack := RangeLIS.Final.Word.num 0 } =
+        some { heap := h', busy := false, code := c, val := v, stack := RangeLIS.Final.Word.num z }) ∧
+    ∀ i ≤ t,
+      ∀ (s : RangeLIS.Final.State),
+        RangeLIS.Final.steps M i { heap := h, busy := true, code := p, val := x, stack := RangeLIS.Final.Word.num 0 } =
+            some s →
+          RangeLIS.Final.Within s.heap [p, s.code, s.val, s.stack] S
+inductive RangeLIS.Final.Tree : Type
+number of parameters: 0
+constructors:
+RangeLIS.Final.Tree.num : ℤ → RangeLIS.Final.Tree
+RangeLIS.Final.Tree.pair : RangeLIS.Final.Tree → RangeLIS.Final.Tree → RangeLIS.Final.Tree
+def RangeLIS.Final.Tree.load : RangeLIS.Final.Tree → RangeLIS.Final.Heap → RangeLIS.Final.Heap × RangeLIS.Final.Word :=
+fun x x_1 =>
+  RangeLIS.Final.Tree.brecOn (motive := fun x => RangeLIS.Final.Heap → RangeLIS.Final.Heap × RangeLIS.Final.Word) x
+    RangeLIS.Final.Tree.load._f x_1
+equations:
+@[backward_defeq] theorem RangeLIS.Final.Tree.load.eq_1 : ∀ (x : RangeLIS.Final.Heap) (z : ℤ),
+  (RangeLIS.Final.Tree.num z).load x = (x, RangeLIS.Final.Word.num z)
+@[backward_defeq] theorem RangeLIS.Final.Tree.load.eq_2 : ∀ (x : RangeLIS.Final.Heap) (a b : RangeLIS.Final.Tree),
+  (a.pair b).load x =
+    match a.load x with
+    | (h, u) =>
+      match b.load h with
+      | (h, v) => RangeLIS.Final.cons h u v
+def RangeLIS.Final.Tree.Fits : ℕ → RangeLIS.Final.Tree → Prop :=
+fun L x => RangeLIS.Final.Tree.brecOn x (RangeLIS.Final.Tree.Fits._f L)
+equations:
+@[backward_defeq] theorem RangeLIS.Final.Tree.Fits.eq_1 : ∀ (L : ℕ) (z : ℤ),
+  RangeLIS.Final.Tree.Fits L (RangeLIS.Final.Tree.num z) = (z.natAbs < 2 ^ L)
+@[backward_defeq] theorem RangeLIS.Final.Tree.Fits.eq_2 : ∀ (L : ℕ) (a b : RangeLIS.Final.Tree),
+  RangeLIS.Final.Tree.Fits L (a.pair b) = (RangeLIS.Final.Tree.Fits L a ∧ RangeLIS.Final.Tree.Fits L b)
+def RangeLIS.Final.cell : Option ℤ → RangeLIS.Final.Tree :=
+fun x =>
+  match x with
+  | none => RangeLIS.Final.Tree.num 0
+  | some v => (RangeLIS.Final.Tree.num v).pair (RangeLIS.Final.Tree.num 0)
+def RangeLIS.Final.listOf : List RangeLIS.Final.Tree → RangeLIS.Final.Tree :=
+fun x => List.brecOn x RangeLIS.Final.listOf._f
+equations:
+@[backward_defeq] theorem RangeLIS.Final.listOf.eq_1 : RangeLIS.Final.listOf [] = RangeLIS.Final.Tree.num 0
+@[backward_defeq] theorem RangeLIS.Final.listOf.eq_2 : ∀ (t : RangeLIS.Final.Tree) (l : List RangeLIS.Final.Tree),
+  RangeLIS.Final.listOf (t :: l) = t.pair (RangeLIS.Final.listOf l)
+inductive RangeLIS.Final.Op : Type
+number of parameters: 0
+constructors:
+RangeLIS.Final.Op.assign : ℕ → Option ℤ → RangeLIS.Final.Op
+RangeLIS.Final.Op.query : ℕ → ℕ → RangeLIS.Final.Op
+def RangeLIS.Final.Op.tree : RangeLIS.Final.Op → RangeLIS.Final.Tree :=
+fun x =>
+  match x with
+  | RangeLIS.Final.Op.assign x v =>
+    (RangeLIS.Final.Tree.num 0).pair ((RangeLIS.Final.Tree.num ↑x).pair (RangeLIS.Final.cell v))
+  | RangeLIS.Final.Op.query l r =>
+    (RangeLIS.Final.Tree.num 1).pair ((RangeLIS.Final.Tree.num ↑l).pair (RangeLIS.Final.Tree.num ↑r))
+def RangeLIS.Final.Op.Ok : ℕ → ℕ → RangeLIS.Final.Op → Prop :=
+fun n B x =>
+  match x with
+  | RangeLIS.Final.Op.assign x none => x < n
+  | RangeLIS.Final.Op.assign x (some v) => x < n ∧ |v| ≤ ↑B
+  | RangeLIS.Final.Op.query l r => l ≤ n ∧ r < n
+def RangeLIS.Final.lis : List (Option ℤ) → ℕ :=
+fun A => sSup {k | ∃ l, l.Sublist (List.filterMap id A) ∧ l.SortedLT ∧ l.length = k}
+def RangeLIS.Final.update : List (Option ℤ) → RangeLIS.Final.Op → List (Option ℤ) :=
+fun A x =>
+  match x with
+  | RangeLIS.Final.Op.assign x v => A.set x v
+  | RangeLIS.Final.Op.query l r => A
+def RangeLIS.Final.answer : List (Option ℤ) → RangeLIS.Final.Op → ℕ :=
+fun A x =>
+  match x with
+  | RangeLIS.Final.Op.assign x v => 0
+  | RangeLIS.Final.Op.query l r => RangeLIS.Final.lis (List.drop l (List.take (r + 1) A))
+structure RangeLIS.Final.Event : Type
+number of parameters: 0
+fields:
+  RangeLIS.Final.Event.op : RangeLIS.Final.Op
+  RangeLIS.Final.Event.out : ℤ
+  RangeLIS.Final.Event.time : ℕ
+constructor:
+  RangeLIS.Final.Event.mk (op : RangeLIS.Final.Op) (out : ℤ) (time : ℕ) : RangeLIS.Final.Event
+def RangeLIS.Final.Run : RangeLIS.Final.Machine →
+  RangeLIS.Final.Word →
+    (List ℤ → RangeLIS.Final.Op) →
+      ℕ → ℕ → RangeLIS.Final.Heap → RangeLIS.Final.Word → List ℤ → List RangeLIS.Final.Event → Prop :=
+fun M p policy S x x_1 x_2 x_3 x_4 =>
+  Nat.brecOn (motive := fun x => RangeLIS.Final.Heap → RangeLIS.Final.Word → List ℤ → List RangeLIS.Final.Event → Prop)
+    x (RangeLIS.Final.Run._f M p policy S) x_1 x_2 x_3 x_4
+equations:
+@[backward_defeq] theorem RangeLIS.Final.Run.eq_1 : ∀ (M : RangeLIS.Final.Machine) (p : RangeLIS.Final.Word)
+  (policy : List ℤ → RangeLIS.Final.Op) (S : ℕ) (x : RangeLIS.Final.Heap) (x_1 : RangeLIS.Final.Word) (x_2 : List ℤ)
+  (x_3 : List RangeLIS.Final.Event), RangeLIS.Final.Run M p policy S 0 x x_1 x_2 x_3 = (x_3 = [])
+@[backward_defeq] theorem RangeLIS.Final.Run.eq_2 : ∀ (M : RangeLIS.Final.Machine) (p : RangeLIS.Final.Word)
+  (policy : List ℤ → RangeLIS.Final.Op) (S : ℕ) (x : RangeLIS.Final.Heap) (x_1 : RangeLIS.Final.Word) (x_2 : List ℤ)
+  (x_3 : List RangeLIS.Final.Event) (s : ℕ),
+  RangeLIS.Final.Run M p policy S s.succ x x_1 x_2 x_3 =
+    match (policy x_2).tree.load x with
+    | (h₁, w) =>
+      match RangeLIS.Final.cons h₁ x_1 w with
+      | (h₂, x) =>
+        ∃ t h' v d' z es',
+          RangeLIS.Final.Runs M S t h₂ p x h' v ∧
+            h'.at v = some (d', RangeLIS.Final.Word.num z) ∧
+              x_3 = { op := policy x_2, out := z, time := t } :: es' ∧
+                RangeLIS.Final.Run M p policy S s h' d' (z :: x_2) es'
+def RangeLIS.Final.Play : ℕ →
+  List ℕ →
+    List ℕ →
+      RangeLIS.Final.Tree →
+        RangeLIS.Final.Tree →
+          RangeLIS.Final.Tree →
+            List (Option ℤ) → (List ℤ → RangeLIS.Final.Op) → ℕ → ℕ → ℕ → List RangeLIS.Final.Event → Prop :=
+fun L tape₀ tape init prog i A policy t₀ S s es =>
+  RangeLIS.Final.Tree.Fits L init ∧
+    RangeLIS.Final.Tree.Fits L prog ∧
+      RangeLIS.Final.Tree.Fits L i ∧
+        match init.load #[] with
+        | (h, c) =>
+          match prog.load h with
+          | (h, p) =>
+            match ((RangeLIS.Final.listOf (List.map RangeLIS.Final.cell A)).pair i).load h with
+            | (h, x) =>
+              ∃ h' d,
+                RangeLIS.Final.Runs { L := L, tape := tape₀ } S t₀ h c x h' d ∧
+                  RangeLIS.Final.Run { L := L, tape := tape } p policy S s h' d [] es
+def RangeLIS.Final.Correct : (List (Option ℤ) → RangeLIS.Final.Op → ℕ) →
+  List (Option ℤ) → List RangeLIS.Final.Event → Prop :=
+fun ans x x_1 => List.brecOn (motive := fun x => List (Option ℤ) → Prop) x_1 (RangeLIS.Final.Correct._f ans) x
+equations:
+@[backward_defeq] theorem RangeLIS.Final.Correct.eq_1 : ∀ (ans : List (Option ℤ) → RangeLIS.Final.Op → ℕ)
+  (x : List (Option ℤ)), RangeLIS.Final.Correct ans x [] = True
+@[backward_defeq] theorem RangeLIS.Final.Correct.eq_2 : ∀ (ans : List (Option ℤ) → RangeLIS.Final.Op → ℕ)
+  (x : List (Option ℤ)) (e : RangeLIS.Final.Event) (es : List RangeLIS.Final.Event),
+  RangeLIS.Final.Correct ans x (e :: es) =
+    (e.out = ↑(ans (RangeLIS.Final.update x e.op) e.op) ∧ RangeLIS.Final.Correct ans (RangeLIS.Final.update x e.op) es)
+def RangeLIS.Final.Op.isAssign : RangeLIS.Final.Op → Bool :=
+fun x =>
+  match x with
+  | RangeLIS.Final.Op.assign x v => true
+  | RangeLIS.Final.Op.query l r => false
+def RangeLIS.Final.Each : ℕ → ℕ → List RangeLIS.Final.Event → Prop :=
+fun t q es => ∀ e ∈ es, e.time ≤ if e.op.isAssign = true then t else q
+def RangeLIS.Final.Amortised : ℕ → List RangeLIS.Final.Event → Prop :=
+fun t es =>
+  (∀ e ∈ es, e.op.isAssign = false → e.time ≤ t) ∧
+    ∀ (k : ℕ),
+      have us := List.filter (fun x => x.op.isAssign) (List.take k es);
+      (List.map RangeLIS.Final.Event.time us).sum ≤ us.length * t
+def RangeLIS.Final.bits : ℕ → ℕ → ℕ :=
+fun n B => (n + B + (1 : ℕ)).log2 + (1 : ℕ)
+def RangeLIS.Final.IntervalLIS : Prop :=
+∃ init prog,
+  ∀ (a : ℕ) (ε : ℝ),
+    (0 : ℝ) < ε →
+      ∃ C,
+        ∀ (α : ℝ) (n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s : ℕ),
+          (0 : ℝ) ≤ α →
+            α ≤ (1 : ℝ) →
+              A.length = n →
+                (1 : ℕ) ≤ n →
+                  (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+                    (∀ (seen : List ℤ), RangeLIS.Final.Op.Ok n B (policy seen)) →
+                      s ≤ n ^ a →
+                        have b := C * RangeLIS.Final.bits n B;
+                        have N := ⌊↑n ^ ((1 : ℝ) + ε) * ↑b⌋₊;
+                        ∃ es,
+                          RangeLIS.Final.Play (((1000 : ℕ) + (2 : ℕ) * a) * RangeLIS.Final.bits n B) [] [] init prog
+                              ((RangeLIS.Final.Tree.num ↑B).pair (RangeLIS.Final.Tree.num ↑⌈(↑n + (1 : ℝ)) ^ α⌉₊)) A
+                              policy N N s es ∧
+                            RangeLIS.Final.Each ⌊↑n ^ ((1 : ℝ) - α + ε) * ↑b⌋₊ ⌊↑n ^ (α + ε) * ↑b⌋₊ es ∧
+                              RangeLIS.Final.Correct RangeLIS.Final.answer A es
+def RangeLIS.Machine.CubeFinal.WholeLIS : Prop :=
+∃ init prog C,
+  ∀ (a e n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s : ℕ),
+    A.length = n →
+      (2 : ℕ) ≤ n →
+        (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+          (∀ (seen : List ℤ),
+              RangeLIS.Final.Op.Ok n B (policy seen) ∧
+                (policy seen).isAssign = true ∧ ∀ (x : ℕ), policy seen ≠ RangeLIS.Final.Op.assign x none) →
+            s ≤ n ^ a →
+              have d := (2 : ℕ) * a + e + (8 : ℕ);
+              have w := ((1000 : ℕ) + d) * RangeLIS.Final.bits n B;
+              have r := (64 : ℕ) * d * RangeLIS.Final.bits n B;
+              have b := C * d ^ (3 : ℕ) * RangeLIS.Final.bits n B ^ (47 : ℕ);
+              have t := ⌊↑n ^ (1 / 3 : ℝ) * ↑b⌋₊;
+              ((1 : ℝ) - (1 : ℝ) / ↑n ^ e) * ((2 : ℝ) ^ w) ^ r ≤
+                ↑(Nat.card
+                    { ω //
+                      have tape := List.map (fun x => ↑x) (List.ofFn ω);
+                      ∃ es,
+                        RangeLIS.Final.Play w tape tape init prog
+                            ((RangeLIS.Final.Tree.num ↑B).pair (RangeLIS.Final.Tree.num ↑d)) A policy (n * b) (n * b) s
+                            es ∧
+                          RangeLIS.Final.Each t t es ∧ RangeLIS.Final.Correct (fun A x => RangeLIS.Final.lis A) A es })
+def RangeLIS.Machine.BelowRoom.BelowHalfLIS : Prop :=
+∀ (a c : ℕ),
+  ∃ init prog W C k,
+    ∀ (n B : ℕ) (A : List ℤ) (policy : List ℤ → RangeLIS.Final.Op),
+      A.length = n →
+        (1 : ℕ) ≤ n →
+          (∀ y ∈ A, |y| ≤ ↑B) →
+            (∀ (seen : List ℤ),
+                RangeLIS.Final.Op.Ok n B (policy seen) ∧ ∀ (x : ℕ), policy seen ≠ RangeLIS.Final.Op.assign x none) →
+              have b := C * RangeLIS.Final.bits n B ^ k;
+              have r := (512 : ℕ) * ((2 : ℕ) * a + c + (12 : ℕ)) * RangeLIS.Final.bits n B ^ (2 : ℕ);
+              have play := fun ω =>
+                RangeLIS.Final.Play (W * RangeLIS.Final.bits n B) (List.map Bool.toNat (List.ofFn ω)) [] init prog
+                  (RangeLIS.Final.Tree.num ↑B) (List.map some A) policy (n * b) (n * b);
+              (∀ (ω : Fin r → Bool) (s : ℕ), ∃ es, play ω s es ∧ RangeLIS.Final.Amortised ⌊↑n ^ (4 / 9 : ℝ) * ↑b⌋₊ es) ∧
+                ((1 : ℝ) - (1 : ℝ) / ((64 : ℝ) * (↑n + (2 : ℝ))) ^ (c + (1 : ℕ))) * (2 : ℝ) ^ r ≤
+                  ↑(Nat.card
+                      { ω //
+                        ∀ s ≤ n ^ a,
+                          ∃ es,
+                            play ω s es ∧
+                              RangeLIS.Final.Amortised ⌊↑n ^ (4 / 9 : ℝ) * ↑b⌋₊ es ∧
+                                RangeLIS.Final.Correct RangeLIS.Final.answer (List.map some A) es })
+def RangeLIS.Machine.Top.IntervalLISTime : Prop :=
+∃ init prog,
+  ∀ (a : ℕ) (ε : ℝ),
+    (0 : ℝ) < ε →
+      ∃ C,
+        ∀ (α : ℝ) (n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s : ℕ),
+          (0 : ℝ) ≤ α →
+            α ≤ (1 : ℝ) →
+              A.length = n →
+                (1 : ℕ) ≤ n →
+                  (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+                    (∀ (seen : List ℤ), RangeLIS.Final.Op.Ok n B (policy seen)) →
+                      s ≤ n ^ a →
+                        have b := C * RangeLIS.Final.bits n B;
+                        have N := ⌊↑n ^ ((1 : ℝ) + ε) * ↑b⌋₊;
+                        ∃ es,
+                          RangeLIS.Final.Play (((1000 : ℕ) + (2 : ℕ) * a) * RangeLIS.Final.bits n B) [] [] init prog
+                              ((RangeLIS.Final.Tree.num ↑B).pair (RangeLIS.Final.Tree.num ↑⌈(↑n + (1 : ℝ)) ^ α⌉₊)) A
+                              policy N ((s + (1 : ℕ)) * N) s es ∧
+                            RangeLIS.Final.Each ⌊↑n ^ ((1 : ℝ) - α + ε) * ↑b⌋₊ ⌊↑n ^ (α + ε) * ↑b⌋₊ es ∧
+                              RangeLIS.Final.Correct RangeLIS.Final.answer A es
+@[reducible] def RangeLIS.Ram.Reg : Type :=
+Fin 32
+inductive RangeLIS.Ram.Instr : Type
+number of parameters: 0
+constructors:
+RangeLIS.Ram.Instr.const : RangeLIS.Ram.Reg → ℕ → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.move : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.add : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.sub : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.mul : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.div : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.load : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.store : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.jump : ℕ → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.jlt : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → ℕ → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.jeq : RangeLIS.Ram.Reg → RangeLIS.Ram.Reg → ℕ → RangeLIS.Ram.Instr
+RangeLIS.Ram.Instr.halt : RangeLIS.Ram.Instr
+@[reducible] def RangeLIS.Ram.Program : Type :=
+List RangeLIS.Ram.Instr
+structure RangeLIS.Ram.Size : Type
+number of parameters: 0
+fields:
+  RangeLIS.Ram.Size.w : ℕ
+  RangeLIS.Ram.Size.cells : ℕ
+constructor:
+  RangeLIS.Ram.Size.mk (w cells : ℕ) : RangeLIS.Ram.Size
+structure RangeLIS.Ram.State : Type
+number of parameters: 0
+fields:
+  RangeLIS.Ram.State.pc : ℕ
+  RangeLIS.Ram.State.reg : RangeLIS.Ram.Reg → ℕ
+  RangeLIS.Ram.State.mem : ℕ → ℕ
+constructor:
+  RangeLIS.Ram.State.mk (pc : ℕ) (reg : RangeLIS.Ram.Reg → ℕ) (mem : ℕ → ℕ) : RangeLIS.Ram.State
+def RangeLIS.Ram.set : {α : Type} → [DecidableEq α] → (α → ℕ) → α → ℕ → α → ℕ :=
+fun {α} [DecidableEq α] f i v j => if j = i then v else f j
+def RangeLIS.Ram.State.put : RangeLIS.Ram.State → RangeLIS.Ram.Reg → ℕ → RangeLIS.Ram.State :=
+fun s d v => { pc := s.pc + 1, reg := RangeLIS.Ram.set s.reg d v, mem := s.mem }
+def RangeLIS.Ram.step : RangeLIS.Ram.Size → RangeLIS.Ram.Program → RangeLIS.Ram.State → Option RangeLIS.Ram.State :=
+fun R P s =>
+  match P[s.pc]? with
+  | none => none
+  | some i =>
+    match i with
+    | RangeLIS.Ram.Instr.const d n => if n < 2 ^ R.w then some (s.put d n) else none
+    | RangeLIS.Ram.Instr.move d a => some (s.put d (s.reg a))
+    | RangeLIS.Ram.Instr.add d a b => if s.reg a + s.reg b < 2 ^ R.w then some (s.put d (s.reg a + s.reg b)) else none
+    | RangeLIS.Ram.Instr.sub d a b => if s.reg b ≤ s.reg a then some (s.put d (s.reg a - s.reg b)) else none
+    | RangeLIS.Ram.Instr.mul d a b => if s.reg a * s.reg b < 2 ^ R.w then some (s.put d (s.reg a * s.reg b)) else none
+    | RangeLIS.Ram.Instr.div d a b => if s.reg b ≠ 0 then some (s.put d (s.reg a / s.reg b)) else none
+    | RangeLIS.Ram.Instr.load d a => if s.reg a < R.cells then some (s.put d (s.mem (s.reg a))) else none
+    | RangeLIS.Ram.Instr.store a b =>
+      if s.reg a < R.cells then some { pc := s.pc + 1, reg := s.reg, mem := RangeLIS.Ram.set s.mem (s.reg a) (s.reg b) }
+      else none
+    | RangeLIS.Ram.Instr.jump l => some { pc := l, reg := s.reg, mem := s.mem }
+    | RangeLIS.Ram.Instr.jlt a b l =>
+      some { pc := if s.reg a < s.reg b then l else s.pc + 1, reg := s.reg, mem := s.mem }
+    | RangeLIS.Ram.Instr.jeq a b l =>
+      some { pc := if s.reg a = s.reg b then l else s.pc + 1, reg := s.reg, mem := s.mem }
+    | RangeLIS.Ram.Instr.halt => some s
+def RangeLIS.Ram.steps : RangeLIS.Ram.Size →
+  RangeLIS.Ram.Program → ℕ → RangeLIS.Ram.State → Option RangeLIS.Ram.State :=
+fun R P x x_1 =>
+  Nat.brecOn (motive := fun x => RangeLIS.Ram.State → Option RangeLIS.Ram.State) x (RangeLIS.Ram.steps._f R P) x_1
+equations:
+@[backward_defeq] theorem RangeLIS.Ram.steps.eq_1 : ∀ (R : RangeLIS.Ram.Size) (P : RangeLIS.Ram.Program)
+  (x : RangeLIS.Ram.State), RangeLIS.Ram.steps R P 0 x = some x
+@[backward_defeq] theorem RangeLIS.Ram.steps.eq_2 : ∀ (R : RangeLIS.Ram.Size) (P : RangeLIS.Ram.Program)
+  (x : RangeLIS.Ram.State) (t : ℕ),
+  RangeLIS.Ram.steps R P t.succ x = (RangeLIS.Ram.step R P x).bind (RangeLIS.Ram.steps R P t)
+def RangeLIS.Ram.Halts : RangeLIS.Ram.Size →
+  RangeLIS.Ram.Program → ℕ → RangeLIS.Ram.State → RangeLIS.Ram.State → Prop :=
+fun R P t s s' => ∃ k ≤ t, RangeLIS.Ram.steps R P k s = some s' ∧ P[s'.pc]? = some RangeLIS.Ram.Instr.halt
+def RangeLIS.Ram.State.Words : RangeLIS.Ram.Size → RangeLIS.Ram.State → Prop :=
+fun R s => (∀ (i : RangeLIS.Ram.Reg), s.reg i < 2 ^ R.w) ∧ ∀ (a : ℕ), s.mem a < 2 ^ R.w
+def RangeLIS.Ram.sign : ℤ → ℕ :=
+fun z => if z < 0 then 1 else 0
+def RangeLIS.Ram.opRegs : RangeLIS.Final.Op → (RangeLIS.Ram.Reg → ℕ) → RangeLIS.Ram.Reg → ℕ :=
+fun q r =>
+  match (motive := RangeLIS.Final.Op → RangeLIS.Ram.Reg → ℕ) q with
+  | RangeLIS.Final.Op.assign x none => RangeLIS.Ram.set (RangeLIS.Ram.set r 10 0) 11 x
+  | RangeLIS.Final.Op.assign x (some v) =>
+    RangeLIS.Ram.set (RangeLIS.Ram.set (RangeLIS.Ram.set (RangeLIS.Ram.set r 10 1) 11 x) 12 (RangeLIS.Ram.sign v)) 13
+      v.natAbs
+  | RangeLIS.Final.Op.query a c =>
+    RangeLIS.Ram.set (RangeLIS.Ram.set (RangeLIS.Ram.set (RangeLIS.Ram.set r 10 2) 11 a) 12 0) 13 c
+def RangeLIS.Ram.Run : RangeLIS.Ram.Size →
+  RangeLIS.Ram.Program →
+    (List ℤ → RangeLIS.Final.Op) → ℕ → RangeLIS.Ram.State → List ℤ → List RangeLIS.Final.Event → Prop :=
+fun R P policy x x_1 x_2 x_3 =>
+  Nat.brecOn (motive := fun x => RangeLIS.Ram.State → List ℤ → List RangeLIS.Final.Event → Prop) x
+    (RangeLIS.Ram.Run._f R P policy) x_1 x_2 x_3
+equations:
+@[backward_defeq] theorem RangeLIS.Ram.Run.eq_1 : ∀ (R : RangeLIS.Ram.Size) (P : RangeLIS.Ram.Program)
+  (policy : List ℤ → RangeLIS.Final.Op) (x : RangeLIS.Ram.State) (x_1 : List ℤ) (x_2 : List RangeLIS.Final.Event),
+  RangeLIS.Ram.Run R P policy 0 x x_1 x_2 = (x_2 = [])
+@[backward_defeq] theorem RangeLIS.Ram.Run.eq_2 : ∀ (R : RangeLIS.Ram.Size) (P : RangeLIS.Ram.Program)
+  (policy : List ℤ → RangeLIS.Final.Op) (x : RangeLIS.Ram.State) (x_1 : List ℤ) (x_2 : List RangeLIS.Final.Event)
+  (s : ℕ),
+  RangeLIS.Ram.Run R P policy s.succ x x_1 x_2 =
+    ∃ t c' z es',
+      RangeLIS.Ram.State.Words R { pc := 0, reg := RangeLIS.Ram.opRegs (policy x_1) x.reg, mem := x.mem } ∧
+        RangeLIS.Ram.Halts R P t { pc := 0, reg := RangeLIS.Ram.opRegs (policy x_1) x.reg, mem := x.mem } c' ∧
+          c'.reg 12 = RangeLIS.Ram.sign z ∧
+            c'.reg 13 = z.natAbs ∧
+              x_2 = { op := policy x_1, out := z, time := t } :: es' ∧ RangeLIS.Ram.Run R P policy s c' (z :: x_1) es'
+def RangeLIS.Ram.entry : Option ℤ → List ℕ :=
+fun x =>
+  match x with
+  | none => [2, 0]
+  | some v => [RangeLIS.Ram.sign v, v.natAbs]
+def RangeLIS.Ram.input : ℕ → List ℕ → List (Option ℤ) → ℕ → ℕ → RangeLIS.Ram.State :=
+fun L tape A x y =>
+  { pc := 0,
+    reg := fun i =>
+      if i = 3 then tape.length
+      else if i = 5 then A.length else if i = 8 then L else if i = 13 then x else if i = 15 then y else 0,
+    mem := fun a => (tape ++ List.flatMap RangeLIS.Ram.entry A).getD a 0 }
+def RangeLIS.Ram.Play : RangeLIS.Ram.Size →
+  RangeLIS.Ram.Program →
+    ℕ → List ℕ → List (Option ℤ) → ℕ → ℕ → (List ℤ → RangeLIS.Final.Op) → ℕ → ℕ → List RangeLIS.Final.Event → Prop :=
+fun R P L tape A x y policy t₀ s es =>
+  ∃ c,
+    RangeLIS.Ram.State.Words R (RangeLIS.Ram.input L tape A x y) ∧
+      RangeLIS.Ram.Halts R P t₀ (RangeLIS.Ram.input L tape A x y) c ∧ RangeLIS.Ram.Run R P policy s c [] es
+def RangeLIS.Ram.IntervalLIS : Prop :=
+∃ P,
+  ∀ (a : ℕ) (ε : ℝ),
+    (0 : ℝ) < ε →
+      ∃ C,
+        ∀ (α : ℝ) (n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s : ℕ),
+          (0 : ℝ) ≤ α →
+            α ≤ (1 : ℝ) →
+              A.length = n →
+                (1 : ℕ) ≤ n →
+                  (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+                    (∀ (seen : List ℤ), RangeLIS.Final.Op.Ok n B (policy seen)) →
+                      s ≤ n ^ a →
+                        have w := ((1000 : ℕ) + (2 : ℕ) * a) * RangeLIS.Final.bits n B;
+                        have b := C * RangeLIS.Final.bits n B;
+                        have N := ⌊↑n ^ ((1 : ℝ) + ε) * ↑b⌋₊;
+                        ∃ es,
+                          RangeLIS.Ram.Play { w := w, cells := N } P w [] A B ⌈(↑n + (1 : ℝ)) ^ α⌉₊ policy N s es ∧
+                            RangeLIS.Final.Each ⌊↑n ^ ((1 : ℝ) - α + ε) * ↑b⌋₊ ⌊↑n ^ (α + ε) * ↑b⌋₊ es ∧
+                              RangeLIS.Final.Correct RangeLIS.Final.answer A es
+RangeLIS.Ram.intervalLIS : RangeLIS.Ram.IntervalLIS
+RangeLIS.Ram.intervalLIS_words : ∃ P,
+  ∀ (a : ℕ) (ε : ℝ),
+    0 < ε →
+      ∃ C,
+        ∀ (α : ℝ) (n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s w : ℕ),
+          0 ≤ α →
+            α ≤ 1 →
+              A.length = n →
+                1 ≤ n →
+                  (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+                    (∀ (seen : List ℤ), RangeLIS.Final.Op.Ok n B (policy seen)) →
+                      s ≤ n ^ a →
+                        (1000 + 2 * a) * RangeLIS.Final.bits n B ≤ w →
+                          have b := C * RangeLIS.Final.bits n B;
+                          have N := ⌊↑n ^ (1 + ε) * ↑b⌋₊;
+                          ∃ es,
+                            RangeLIS.Ram.Play { w := w, cells := N } P ((1000 + 2 * a) * RangeLIS.Final.bits n B) [] A B
+                                ⌈(↑n + 1) ^ α⌉₊ policy N s es ∧
+                              RangeLIS.Final.Each ⌊↑n ^ (1 - α + ε) * ↑b⌋₊ ⌊↑n ^ (α + ε) * ↑b⌋₊ es ∧
+                                RangeLIS.Final.Correct RangeLIS.Final.answer A es
+def RangeLIS.Ram.First.program : RangeLIS.Ram.Program :=
+RangeLIS.Ram.Rc.ram RangeLIS.Ram.First.tab.heap (RangeLIS.Final.Word.ptr RangeLIS.Ram.First.initAt)
+  (RangeLIS.Final.Word.ptr RangeLIS.Ram.First.progAt) true
+RangeLIS.Ram.First.program_words : ∀ (a : ℕ) (ε : ℝ),
+  0 < ε →
+    ∃ C,
+      ∀ (α : ℝ) (n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s w : ℕ),
+        0 ≤ α →
+          α ≤ 1 →
+            A.length = n →
+              1 ≤ n →
+                (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+                  (∀ (seen : List ℤ), RangeLIS.Final.Op.Ok n B (policy seen)) →
+                    s ≤ n ^ a →
+                      (1000 + 2 * a) * RangeLIS.Final.bits n B ≤ w →
+                        have b := C * RangeLIS.Final.bits n B;
+                        have N := ⌊↑n ^ (1 + ε) * ↑b⌋₊;
+                        ∃ es,
+                          RangeLIS.Ram.Play { w := w, cells := N } RangeLIS.Ram.First.program
+                              ((1000 + 2 * a) * RangeLIS.Final.bits n B) [] A B ⌈(↑n + 1) ^ α⌉₊ policy N s es ∧
+                            RangeLIS.Final.Each ⌊↑n ^ (1 - α + ε) * ↑b⌋₊ ⌊↑n ^ (α + ε) * ↑b⌋₊ es ∧
+                              RangeLIS.Final.Correct RangeLIS.Final.answer A es
+RangeLIS.Ram.First.table : RangeLIS.Ram.Rc.Table RangeLIS.Ram.First.tab.heap
+  (RangeLIS.Final.Word.ptr RangeLIS.Ram.First.initAt) (RangeLIS.Final.Word.ptr RangeLIS.Ram.First.progAt)
+  RangeLIS.Machine.Top.init RangeLIS.Machine.Top.prog
+RangeLIS.Ram.Rc.exists_ram : ∀ (init prog : RangeLIS.Final.Tree) (two : Bool),
+  ∃ P,
+    ∃ C ≤ 400 * (init.pairs + prog.pairs) + 13000,
+      ∀ (R : RangeLIS.Ram.Size) (L S t₀ s x y : ℕ) (tape₀ tape : List ℕ) (A : List (Option ℤ))
+        (policy : List ℤ → RangeLIS.Final.Op) (es : List RangeLIS.Final.Event),
+        RangeLIS.Final.Play L tape₀ tape init prog (RangeLIS.Ram.Rc.param two x y) A policy t₀ S s es →
+          tape <+: tape₀ →
+            4 ≤ R.w →
+              L ≤ R.w →
+                R.cells < 2 ^ R.w →
+                  C * (tape₀.length + A.length + S + 1) ≤ R.cells →
+                    (∀ z ∈ tape₀, z < 2 ^ R.w) →
+                      (∀ (v : ℤ), some v ∈ A → v.natAbs < 2 ^ L) →
+                        x < 2 ^ R.w →
+                          y < 2 ^ R.w →
+                            (∀ (seen : List ℤ), RangeLIS.Final.Tree.Fits L (policy seen).tree) →
+                              RangeLIS.Ram.Play R P L tape₀ A x y policy (C * (A.length + t₀ + 1)) s
+                                (List.map (fun e => { op := e.op, out := e.out, time := C * (e.time + 1) }) es)
+'RangeLIS.Ram.intervalLIS' depends on axioms: [propext, Classical.choice, Quot.sound]
+def RangeLIS.Ram.WholeLIS : Prop :=
+∃ P C,
+  ∀ (a e n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s : ℕ),
+    A.length = n →
+      (2 : ℕ) ≤ n →
+        (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+          (∀ (seen : List ℤ),
+              RangeLIS.Final.Op.Ok n B (policy seen) ∧
+                (policy seen).isAssign = true ∧ ∀ (x : ℕ), policy seen ≠ RangeLIS.Final.Op.assign x none) →
+            s ≤ n ^ a →
+              have d := (2 : ℕ) * a + e + (8 : ℕ);
+              have w := ((1000 : ℕ) + d) * RangeLIS.Final.bits n B;
+              have r := (64 : ℕ) * d * RangeLIS.Final.bits n B;
+              have b := C * d ^ (3 : ℕ) * RangeLIS.Final.bits n B ^ (47 : ℕ);
+              have t := ⌊↑n ^ (1 / 3 : ℝ) * ↑b⌋₊;
+              ((1 : ℝ) - (1 : ℝ) / ↑n ^ e) * ((2 : ℝ) ^ w) ^ r ≤
+                ↑(Nat.card
+                    { ω //
+                      have tape := List.map (fun x => ↑x) (List.ofFn ω);
+                      ∃ es,
+                        RangeLIS.Ram.Play { w := w, cells := n * b } P w tape A B d policy (n * b) s es ∧
+                          RangeLIS.Final.Each t t es ∧ RangeLIS.Final.Correct (fun A x => RangeLIS.Final.lis A) A es })
+def RangeLIS.Ram.Second.Claim : RangeLIS.Ram.Program → ℕ → Prop :=
+fun P C =>
+  ∀ (a e n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s : ℕ),
+    A.length = n →
+      (2 : ℕ) ≤ n →
+        (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+          (∀ (seen : List ℤ),
+              RangeLIS.Final.Op.Ok n B (policy seen) ∧
+                (policy seen).isAssign = true ∧ ∀ (x : ℕ), policy seen ≠ RangeLIS.Final.Op.assign x none) →
+            s ≤ n ^ a →
+              have d := (2 : ℕ) * a + e + (8 : ℕ);
+              have w := ((1000 : ℕ) + d) * RangeLIS.Final.bits n B;
+              have r := (64 : ℕ) * d * RangeLIS.Final.bits n B;
+              have b := C * d ^ (3 : ℕ) * RangeLIS.Final.bits n B ^ (47 : ℕ);
+              have t := ⌊↑n ^ (1 / 3 : ℝ) * ↑b⌋₊;
+              ∀ v ≥ w,
+                ((1 : ℝ) - (1 : ℝ) / ↑n ^ e) * ((2 : ℝ) ^ w) ^ r ≤
+                  ↑(Nat.card
+                      { ω //
+                        have tape := List.map (fun x => ↑x) (List.ofFn ω);
+                        ∃ es,
+                          RangeLIS.Ram.Play { w := v, cells := n * b } P w tape A B d policy (n * b) s es ∧
+                            RangeLIS.Final.Each t t es ∧
+                              RangeLIS.Final.Correct (fun A x => RangeLIS.Final.lis A) A es })
+def RangeLIS.Ram.Second.ramC : ℕ :=
+2 ^ 1000
+RangeLIS.Ram.wholeLIS : RangeLIS.Ram.WholeLIS
+def RangeLIS.Ram.Second.program : RangeLIS.Ram.Program :=
+RangeLIS.Ram.Rc.ram RangeLIS.Ram.Second.tab.heap (RangeLIS.Final.Word.ptr RangeLIS.Ram.Second.initAt)
+  (RangeLIS.Final.Word.ptr RangeLIS.Ram.Second.progAt) true
+RangeLIS.Ram.Second.explicit : RangeLIS.Ram.Second.Claim RangeLIS.Ram.Second.program RangeLIS.Ram.Second.ramC
+RangeLIS.Ram.Second.table : RangeLIS.Ram.Rc.Table RangeLIS.Ram.Second.tab.heap
+  (RangeLIS.Final.Word.ptr RangeLIS.Ram.Second.initAt) (RangeLIS.Final.Word.ptr RangeLIS.Ram.Second.progAt)
+  RangeLIS.Machine.CubeFinal.init RangeLIS.Machine.CubeFinal.prog
+'RangeLIS.Ram.wholeLIS' depends on axioms: [propext, Classical.choice, Quot.sound]
+def RangeLIS.Ram.BelowHalfLIS : Prop :=
+∀ (a c : ℕ),
+  ∃ P W C k,
+    ∀ (n B : ℕ) (A : List ℤ) (policy : List ℤ → RangeLIS.Final.Op),
+      A.length = n →
+        (1 : ℕ) ≤ n →
+          (∀ y ∈ A, |y| ≤ ↑B) →
+            (∀ (seen : List ℤ),
+                RangeLIS.Final.Op.Ok n B (policy seen) ∧ ∀ (x : ℕ), policy seen ≠ RangeLIS.Final.Op.assign x none) →
+              have w := W * RangeLIS.Final.bits n B;
+              have b := C * RangeLIS.Final.bits n B ^ k;
+              have r := (512 : ℕ) * ((2 : ℕ) * a + c + (12 : ℕ)) * RangeLIS.Final.bits n B ^ (2 : ℕ);
+              have play := fun ω =>
+                RangeLIS.Ram.Play { w := w, cells := n * b } P w (List.map Bool.toNat (List.ofFn ω)) (List.map some A) B
+                  (0 : ℕ) policy (n * b);
+              (∀ (ω : Fin r → Bool) (s : ℕ), ∃ es, play ω s es ∧ RangeLIS.Final.Amortised ⌊↑n ^ (4 / 9 : ℝ) * ↑b⌋₊ es) ∧
+                ((1 : ℝ) - (1 : ℝ) / ((64 : ℝ) * (↑n + (2 : ℝ))) ^ (c + (1 : ℕ))) * (2 : ℝ) ^ r ≤
+                  ↑(Nat.card
+                      { ω //
+                        ∀ s ≤ n ^ a,
+                          ∃ es,
+                            play ω s es ∧
+                              RangeLIS.Final.Amortised ⌊↑n ^ (4 / 9 : ℝ) * ↑b⌋₊ es ∧
+                                RangeLIS.Final.Correct RangeLIS.Final.answer (List.map some A) es })
+def RangeLIS.Ram.Third.Claim : ℕ → ℕ → RangeLIS.Ram.Program → ℕ → ℕ → ℕ → Prop :=
+fun a c P W C k =>
+  ∀ (n B : ℕ) (A : List ℤ) (policy : List ℤ → RangeLIS.Final.Op),
+    A.length = n →
+      (1 : ℕ) ≤ n →
+        (∀ y ∈ A, |y| ≤ ↑B) →
+          (∀ (seen : List ℤ),
+              RangeLIS.Final.Op.Ok n B (policy seen) ∧ ∀ (x : ℕ), policy seen ≠ RangeLIS.Final.Op.assign x none) →
+            have w := W * RangeLIS.Final.bits n B;
+            have b := C * RangeLIS.Final.bits n B ^ k;
+            have r := (512 : ℕ) * ((2 : ℕ) * a + c + (12 : ℕ)) * RangeLIS.Final.bits n B ^ (2 : ℕ);
+            have play := fun ω =>
+              RangeLIS.Ram.Play { w := w, cells := n * b } P w (List.map Bool.toNat (List.ofFn ω)) (List.map some A) B
+                (0 : ℕ) policy (n * b);
+            (∀ (ω : Fin r → Bool) (s : ℕ), ∃ es, play ω s es ∧ RangeLIS.Final.Amortised ⌊↑n ^ (4 / 9 : ℝ) * ↑b⌋₊ es) ∧
+              ((1 : ℝ) - (1 : ℝ) / ((64 : ℝ) * (↑n + (2 : ℝ))) ^ (c + (1 : ℕ))) * (2 : ℝ) ^ r ≤
+                ↑(Nat.card
+                    { ω //
+                      ∀ s ≤ n ^ a,
+                        ∃ es,
+                          play ω s es ∧
+                            RangeLIS.Final.Amortised ⌊↑n ^ (4 / 9 : ℝ) * ↑b⌋₊ es ∧
+                              RangeLIS.Final.Correct RangeLIS.Final.answer (List.map some A) es })
+RangeLIS.Ram.belowHalfLIS : RangeLIS.Ram.BelowHalfLIS
+RangeLIS.Ram.Third.explicit : RangeLIS.Machine.BelowRoom.SafeStmt →
+  ∀ (a c : ℕ), ∃ P k W₁ K, ∀ W ≥ W₁, RangeLIS.Ram.Third.Claim a c P W (K * W) k
+RangeLIS.Ram.Third.numbers : ∀ (a c : ℕ),
+  ∃ P, ∀ W ≥ 12200 + 32 * (a + c), RangeLIS.Ram.Third.Claim a c P W (2 ^ (4112 + 5 * (a + c)) * W) 214
+def RangeLIS.Ram.Third.program : ℕ → ℕ → RangeLIS.Ram.Program :=
+fun a c => RangeLIS.Ram.Third.programOf (RangeLIS.Machine.BelowConst.limK a c) 211 a c
+def RangeLIS.Ram.Third.programOf : ℕ → ℕ → ℕ → ℕ → RangeLIS.Ram.Program :=
+fun K e a c =>
+  RangeLIS.Ram.Rc.ram (RangeLIS.Ram.Rc.Tab.fill (RangeLIS.Ram.Rc.mark K e a c) RangeLIS.Ram.Third.tab).heap
+    (RangeLIS.Final.Word.ptr RangeLIS.Ram.Third.initAt) (RangeLIS.Final.Word.ptr RangeLIS.Ram.Third.progAt) false
+def RangeLIS.Ram.Rc.mark : ℕ → ℕ → ℕ → ℕ → ℤ → ℤ :=
+fun K e a c x =>
+  match x with
+  | Int.ofNat n =>
+    bif n.ble 1000000000 then Int.ofNat n
+    else
+      bif n.beq 1000000001 then Int.ofNat K
+      else
+        bif n.beq 1000000002 then Int.ofNat e
+        else bif n.beq 1000000003 then Int.ofNat a else bif n.beq 1000000004 then Int.ofNat c else Int.ofNat n
+  | Int.negSucc n => Int.negSucc n
+def RangeLIS.Ram.Rc.fillW : (ℤ → ℤ) → RangeLIS.Final.Word → RangeLIS.Final.Word :=
+fun f x =>
+  match x with
+  | RangeLIS.Final.Word.num z => RangeLIS.Final.Word.num (f z)
+  | RangeLIS.Final.Word.ptr k => RangeLIS.Final.Word.ptr k
+RangeLIS.Ram.Third.program_eq : ∀ (a c : ℕ),
+  RangeLIS.Ram.Third.program a c =
+    RangeLIS.Ram.Rc.ram
+      (RangeLIS.Ram.Rc.Tab.fill (RangeLIS.Ram.Rc.mark (RangeLIS.Machine.BelowConst.limK a c) 211 a c)
+          RangeLIS.Ram.Third.tab).heap
+      (RangeLIS.Final.Word.ptr RangeLIS.Ram.Third.initAt) (RangeLIS.Final.Word.ptr RangeLIS.Ram.Third.progAt) false
+RangeLIS.Ram.Third.program_numbers : ∀ (a c W : ℕ),
+  W ≥ 12200 + 32 * (a + c) →
+    RangeLIS.Ram.Third.Claim a c (RangeLIS.Ram.Third.program a c) W (2 ^ (4112 + 5 * (a + c)) * W) 214
+@RangeLIS.Ram.Third.table : ∀ {K e a c : ℕ} {I P : RangeLIS.Final.Tree},
+  I.val = RangeLIS.Machine.BelowRoom.initV K e a c →
+    P.val = RangeLIS.Machine.BelowRoom.progV K e a c →
+      RangeLIS.Ram.Rc.Table (RangeLIS.Ram.Rc.Tab.fill (RangeLIS.Ram.Rc.mark K e a c) RangeLIS.Ram.Third.tab).heap
+        (RangeLIS.Final.Word.ptr RangeLIS.Ram.Third.initAt) (RangeLIS.Final.Word.ptr RangeLIS.Ram.Third.progAt) I P
+RangeLIS.Ram.paper_form : ∀ (β : ℕ),
+  ∃ P W C k,
+    ∀ (n : ℕ) (A : List ℤ) (policy : List ℤ → RangeLIS.Final.Op),
+      A.length = n →
+        (2 : ℕ) ≤ n →
+          (∀ y ∈ A, |y| ≤ ↑(n ^ β)) →
+            (∀ (seen : List ℤ),
+                RangeLIS.Final.Op.Ok n (n ^ β) (policy seen) ∧
+                  ∀ (x : ℕ), policy seen ≠ RangeLIS.Final.Op.assign x none) →
+              ∃ w r N t,
+                w ≤ W * (n.log2 + (1 : ℕ)) ∧
+                  r ≤ W * (n.log2 + (1 : ℕ)) ^ (2 : ℕ) ∧
+                    N ≤ n * (C * (n.log2 + (1 : ℕ)) ^ k) ∧
+                      ↑t ≤ ↑n ^ (4 / 9 : ℝ) * ↑(C * (n.log2 + (1 : ℕ)) ^ k) ∧
+                        (∀ (ω : Fin r → Bool) (s : ℕ),
+                            ∃ es,
+                              RangeLIS.Ram.Play { w := w, cells := N } P w (List.map Bool.toNat (List.ofFn ω))
+                                  (List.map some A) (n ^ β) (0 : ℕ) policy N s es ∧
+                                RangeLIS.Final.Amortised t es) ∧
+                          ((1 : ℝ) - (1 : ℝ) / ↑n ^ β) * (2 : ℝ) ^ r ≤
+                            ↑(Nat.card
+                                { ω //
+                                  ∀ s ≤ n ^ β,
+                                    ∃ es,
+                                      RangeLIS.Ram.Play { w := w, cells := N } P w (List.map Bool.toNat (List.ofFn ω))
+                                          (List.map some A) (n ^ β) (0 : ℕ) policy N s es ∧
+                                        RangeLIS.Final.Amortised t es ∧
+                                          RangeLIS.Final.Correct RangeLIS.Final.answer (List.map some A) es })
+'RangeLIS.Ram.belowHalfLIS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Ram.Third.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Ram.Third.program_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Ram.paper_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangeLIS.Machine.BelowJoin.below_lis : RangeLIS.Machine.BelowRoom.BelowHalfLIS
+'RangeLIS.Machine.BelowJoin.below_lis' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangeLIS.Machine.CubeFinal.whole_lis : RangeLIS.Machine.CubeFinal.WholeLIS
+'RangeLIS.Machine.CubeFinal.whole_lis' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangeLIS.Machine.Space.intervalLIS : RangeLIS.Final.IntervalLIS
+'RangeLIS.Machine.Space.intervalLIS' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangeLIS.Machine.Top.IntervalLIS_time : RangeLIS.Machine.Top.IntervalLISTime
+RangeLIS.Machine.Top.time_of_full : RangeLIS.Final.IntervalLIS → RangeLIS.Machine.Top.IntervalLISTime
+'RangeLIS.Machine.Top.IntervalLIS_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Machine.Top.time_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+def RangeLIS.Machine.Top.prepN : ℕ → ℕ → ℕ → ℕ :=
+fun k L n => k * (L * ((n + 1) * RangeLIS.Corridor.Phi 153 n))
+def RangeLIS.Machine.Top.assignN : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun k L n E => k * (L * ((n / E + 1) * RangeLIS.Corridor.Phi 153 n))
+def RangeLIS.Machine.Top.queryN : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun k L n E => k * (L * (E * RangeLIS.Corridor.Phi 153 n))
+def RangeLIS.Machine.Top.pairsN : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun k L n E => k * RangeLIS.Machine.Top.between L n E
+def RangeLIS.Machine.Top.between : ℕ → ℕ → ℕ → ℕ :=
+fun L n E => L * ((n + E + 1) * RangeLIS.Corridor.Phi 153 n)
+def RangeLIS.Corridor.Phi : ℕ → ℕ → ℕ :=
+fun c n => 2 ^ (c * (RangeLIS.Corridor.lg n * RangeLIS.Corridor.lg (RangeLIS.Corridor.lg n)).sqrt)
+def RangeLIS.Corridor.lg : ℕ → ℕ :=
+fun n => Nat.log 2 (n + 2) + 1
+RangeLIS.Machine.Top.explicit_run : ∃ k ≤ 10 ^ 37,
+  ∀ (a n B E : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s L : ℕ),
+    L = (1000 + 2 * a) * RangeLIS.Final.bits n B →
+      1 ≤ E →
+        E ≤ n + 1 →
+          A.length = n →
+            1 ≤ n →
+              (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+                (∀ (seen : List ℤ), RangeLIS.Final.Op.Ok n B (policy seen)) →
+                  s ≤ n ^ a →
+                    ∃ es,
+                      RangeLIS.Final.Play L [] [] RangeLIS.Machine.Top.init RangeLIS.Machine.Top.prog
+                          ((RangeLIS.Final.Tree.num ↑B).pair (RangeLIS.Final.Tree.num ↑E)) A policy
+                          (RangeLIS.Machine.Top.prepN k L n) (RangeLIS.Machine.Top.pairsN k L n E) s es ∧
+                        RangeLIS.Final.Each (RangeLIS.Machine.Top.assignN k L n E) (RangeLIS.Machine.Top.queryN k L n E)
+                            es ∧
+                          RangeLIS.Final.Correct RangeLIS.Final.answer A es
+RangeLIS.Machine.Top.pairs_sq : ∀ (k : ℕ),
+  ∃ D, ∀ (L n E : ℕ), 1 ≤ n → E ≤ n + 1 → RangeLIS.Machine.Top.pairsN k L n E ≤ D * (L * n ^ 2)
+RangeLIS.Machine.Top.interval_numbers : ∃ init prog k D,
+  (∀ (L n E : ℕ),
+      1 ≤ n →
+        E ≤ n + 1 →
+          RangeLIS.Machine.Top.prepN k L n ≤ RangeLIS.Machine.Top.pairsN k L n E ∧
+            RangeLIS.Machine.Top.pairsN k L n E ≤ D * (L * n ^ 2)) ∧
+    ∀ (a : ℕ) (ε : ℝ),
+      0 < ε →
+        ∃ C,
+          ∀ (α : ℝ) (n B : ℕ) (A : List (Option ℤ)) (policy : List ℤ → RangeLIS.Final.Op) (s : ℕ),
+            0 ≤ α →
+              α ≤ 1 →
+                A.length = n →
+                  1 ≤ n →
+                    (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+                      (∀ (seen : List ℤ), RangeLIS.Final.Op.Ok n B (policy seen)) →
+                        s ≤ n ^ a →
+                          have L := (1000 + 2 * a) * RangeLIS.Final.bits n B;
+                          have E := ⌈(↑n + 1) ^ α⌉₊;
+                          have b := C * RangeLIS.Final.bits n B;
+                          E ≤ n + 1 ∧
+                            RangeLIS.Machine.Top.pairsN k L n E ≤ ⌊↑n ^ (1 + ε) * ↑b⌋₊ ∧
+                              ∃ es,
+                                RangeLIS.Final.Play L [] [] init prog
+                                    ((RangeLIS.Final.Tree.num ↑B).pair (RangeLIS.Final.Tree.num ↑E)) A policy
+                                    (RangeLIS.Machine.Top.prepN k L n) (RangeLIS.Machine.Top.pairsN k L n E) s es ∧
+                                  RangeLIS.Final.Each ⌊↑n ^ (1 - α + ε) * ↑b⌋₊ ⌊↑n ^ (α + ε) * ↑b⌋₊ es ∧
+                                    RangeLIS.Final.Correct RangeLIS.Final.answer A es
+def RangeLIS.Final.Increasing : List (Option ℤ) → Finset ℕ → Prop :=
+fun A I =>
+  (∀ i ∈ I, ∃ x, A[i]? = some (some x)) ∧
+    ∀ i ∈ I, ∀ j ∈ I, i < j → ∀ (x y : ℤ), A[i]? = some (some x) → A[j]? = some (some y) → x < y
+def RangeLIS.Final.after : List (Option ℤ) → List RangeLIS.Final.Event → List (Option ℤ) :=
+fun A es => List.foldl (fun A e => RangeLIS.Final.update A e.op) A es
+def RangeLIS.Final.PlayTo : ℕ →
+  List ℕ →
+    List ℕ →
+      RangeLIS.Final.Tree →
+        RangeLIS.Final.Tree →
+          RangeLIS.Final.Tree →
+            List (Option ℤ) →
+              (List ℤ → RangeLIS.Final.Op) →
+                ℕ → ℕ → ℕ → List RangeLIS.Final.Event → RangeLIS.Final.Heap → RangeLIS.Final.Word → Prop :=
+fun L tape₀ tape init prog i A policy t₀ S s es H D =>
+  RangeLIS.Final.Tree.Fits L init ∧
+    RangeLIS.Final.Tree.Fits L prog ∧
+      RangeLIS.Final.Tree.Fits L i ∧
+        match init.load #[] with
+        | (h, c) =>
+          match prog.load h with
+          | (h, p) =>
+            match ((RangeLIS.Final.listOf (List.map RangeLIS.Final.cell A)).pair i).load h with
+            | (h, x) =>
+              ∃ h' d,
+                RangeLIS.Final.Runs { L := L, tape := tape₀ } S t₀ h c x h' d ∧
+                  RangeLIS.Final.RunTo { L := L, tape := tape } p policy S s h' d [] es H D
+def RangeLIS.Final.Word.Ok : ℕ → ℕ → RangeLIS.Final.Word → Prop :=
+fun L n x =>
+  match x with
+  | RangeLIS.Final.Word.num z => z.natAbs < 2 ^ L
+  | RangeLIS.Final.Word.ptr a => a < n
+structure RangeLIS.Final.Fine (L : ℕ) (h : RangeLIS.Final.Heap) (ds : List RangeLIS.Final.Word) : Prop
+number of parameters: 3
+fields:
+  RangeLIS.Final.Fine.heap : ∀ (a : ℕ) (q : RangeLIS.Final.Word × RangeLIS.Final.Word),
+      h[a]? = some q → RangeLIS.Final.Word.Ok L a q.1 ∧ RangeLIS.Final.Word.Ok L a q.2
+  RangeLIS.Final.Fine.regs : ∀ w ∈ ds, RangeLIS.Final.Word.Ok L (Array.size h) w
+constructor:
+  RangeLIS.Final.Fine.mk {L : ℕ} {h : RangeLIS.Final.Heap} {ds : List RangeLIS.Final.Word}
+    (heap :
+      ∀ (a : ℕ) (q : RangeLIS.Final.Word × RangeLIS.Final.Word),
+        h[a]? = some q → RangeLIS.Final.Word.Ok L a q.1 ∧ RangeLIS.Final.Word.Ok L a q.2)
+    (regs : ∀ w ∈ ds, RangeLIS.Final.Word.Ok L (Array.size h) w) : RangeLIS.Final.Fine L h ds
+def RangeLIS.Final.Word.Rel : (ℕ → ℕ → Prop) → RangeLIS.Final.Word → RangeLIS.Final.Word → Prop :=
+fun R x x_1 =>
+  match x, x_1 with
+  | RangeLIS.Final.Word.num z, w => w = RangeLIS.Final.Word.num z
+  | RangeLIS.Final.Word.ptr a, w => ∃ b, w = RangeLIS.Final.Word.ptr b ∧ R a b
+def RangeLIS.Final.Same : (ℕ → ℕ → Prop) → RangeLIS.Final.Heap → RangeLIS.Final.Heap → Prop :=
+fun R h g =>
+  ∀ (a b : ℕ),
+    R a b →
+      ∃ q r, h[a]? = some q ∧ g[b]? = some r ∧ RangeLIS.Final.Word.Rel R q.1 r.1 ∧ RangeLIS.Final.Word.Rel R q.2 r.2
+structure RangeLIS.Final.Alike (R : ℕ → ℕ → Prop) (s s' : RangeLIS.Final.State) : Prop
+number of parameters: 3
+fields:
+  RangeLIS.Final.Alike.heap : RangeLIS.Final.Same R s.heap s'.heap
+  RangeLIS.Final.Alike.busy : s'.busy = s.busy
+  RangeLIS.Final.Alike.code : RangeLIS.Final.Word.Rel R s.code s'.code
+  RangeLIS.Final.Alike.val : RangeLIS.Final.Word.Rel R s.val s'.val
+  RangeLIS.Final.Alike.stack : RangeLIS.Final.Word.Rel R s.stack s'.stack
+constructor:
+  RangeLIS.Final.Alike.mk {R : ℕ → ℕ → Prop} {s s' : RangeLIS.Final.State} (heap : RangeLIS.Final.Same R s.heap s'.heap)
+    (busy : s'.busy = s.busy) (code : RangeLIS.Final.Word.Rel R s.code s'.code)
+    (val : RangeLIS.Final.Word.Rel R s.val s'.val) (stack : RangeLIS.Final.Word.Rel R s.stack s'.stack) :
+    RangeLIS.Final.Alike R s s'
+inductive RangeLIS.Final.Seen : RangeLIS.Final.Heap → List RangeLIS.Final.Word → RangeLIS.Final.Word → Prop
+number of parameters: 2
+constructors:
+RangeLIS.Final.Seen.root : ∀ {h : RangeLIS.Final.Heap} {ds : List RangeLIS.Final.Word} {w : RangeLIS.Final.Word},
+  w ∈ ds → RangeLIS.Final.Seen h ds w
+RangeLIS.Final.Seen.left : ∀ {h : RangeLIS.Final.Heap} {ds : List RangeLIS.Final.Word} {w u v : RangeLIS.Final.Word},
+  RangeLIS.Final.Seen h ds w → h.at w = some (u, v) → RangeLIS.Final.Seen h ds u
+RangeLIS.Final.Seen.right : ∀ {h : RangeLIS.Final.Heap} {ds : List RangeLIS.Final.Word} {w u v : RangeLIS.Final.Word},
+  RangeLIS.Final.Seen h ds w → h.at w = some (u, v) → RangeLIS.Final.Seen h ds v
+def RangeLIS.Final.Agree : Finset ℕ → RangeLIS.Final.Heap → RangeLIS.Final.Heap → Prop :=
+fun F h g => Array.size h = Array.size g ∧ ∀ a ∈ F, g[a]? = h[a]?
+def RangeLIS.Final.OneQuery : ℕ →
+  List ℕ →
+    List ℕ → RangeLIS.Final.Tree → RangeLIS.Final.Tree → RangeLIS.Final.Tree → ℕ → ℕ → ℕ → List (Option ℤ) → Prop :=
+fun L tape₀ tape init prog i t₀ q S A =>
+  ∃ es,
+    RangeLIS.Final.Play L tape₀ tape init prog i A (fun x => RangeLIS.Final.Op.query 0 (A.length - 1)) t₀ S 1 es ∧
+      RangeLIS.Final.Each 0 q es ∧ RangeLIS.Final.Correct RangeLIS.Final.answer A es
+def RangeLIS.Final.double : ℤ → List (Option ℤ) → List (Option ℤ) :=
+fun b A => List.flatMap (fun c => [some b, some (c.getD b)]) A
+RangeLIS.Final.answer_isGreatest : ∀ (A : List (Option ℤ)) (l r : ℕ),
+  IsGreatest {k | ∃ I, (∀ i ∈ I, l ≤ i ∧ i ≤ r) ∧ RangeLIS.Final.Increasing A I ∧ I.card = k}
+    (RangeLIS.Final.answer A (RangeLIS.Final.Op.query l r))
+RangeLIS.Final.correct_iff : ∀ (ans : List (Option ℤ) → RangeLIS.Final.Op → ℕ) (A : List (Option ℤ))
+  (es : List RangeLIS.Final.Event),
+  RangeLIS.Final.Correct ans A es ↔
+    ∀ (k : ℕ) (e : RangeLIS.Final.Event),
+      es[k]? = some e → e.out = ↑(ans (RangeLIS.Final.after A (List.take (k + 1) es)) e.op)
+@RangeLIS.Final.Run.unique : ∀ {M : RangeLIS.Final.Machine} {p : RangeLIS.Final.Word}
+  {policy : List ℤ → RangeLIS.Final.Op} {S S' s : ℕ} {h : RangeLIS.Final.Heap} {d : RangeLIS.Final.Word} {seen : List ℤ}
+  {es es' : List RangeLIS.Final.Event},
+  RangeLIS.Final.Run M p policy S s h d seen es →
+    RangeLIS.Final.Run M p policy S' s h d seen es' →
+      List.map (fun e => (e.op, e.out)) es = List.map (fun e => (e.op, e.out)) es'
+@RangeLIS.Final.step_local : ∀ {M : RangeLIS.Final.Machine} {s s' : RangeLIS.Final.State},
+  RangeLIS.Final.step M s = some s' →
+    ∃ F ps,
+      F.card ≤ 3 ∧
+        s'.heap = s.heap ++ ps.toArray ∧
+          ∀ (g : RangeLIS.Final.Heap),
+            RangeLIS.Final.Agree F s.heap g →
+              RangeLIS.Final.step M { heap := g, busy := s.busy, code := s.code, val := s.val, stack := s.stack } =
+                some { heap := g ++ ps.toArray, busy := s'.busy, code := s'.code, val := s'.val, stack := s'.stack }
+@RangeLIS.Final.PlayTo.fine : ∀ {L : ℕ} {tape₀ tape : List ℕ} {init prog i : RangeLIS.Final.Tree} {A : List (Option ℤ)}
+  {policy : List ℤ → RangeLIS.Final.Op} {t₀ S s : ℕ} {es : List RangeLIS.Final.Event} {n B : ℕ}
+  {H : RangeLIS.Final.Heap} {D : RangeLIS.Final.Word},
+  RangeLIS.Final.PlayTo L tape₀ tape init prog i A policy t₀ S s es H D →
+    2 ≤ L →
+      (∀ y ∈ tape₀, y < 2 ^ L) →
+        (∀ y ∈ tape, y < 2 ^ L) →
+          n < 2 ^ L →
+            B < 2 ^ L →
+              (∀ (y : ℤ), some y ∈ A → |y| ≤ ↑B) →
+                (∀ (seen : List ℤ), RangeLIS.Final.Op.Ok n B (policy seen)) → RangeLIS.Final.Fine L H [D]
+RangeLIS.Final.addresses : ∀ (init prog : RangeLIS.Final.Tree) (a C m : ℕ),
+  ∃ K,
+    ∀ (L n B : ℕ) (tape₀ tape : List ℕ) (i : RangeLIS.Final.Tree) (A : List (Option ℤ))
+      (policy : List ℤ → RangeLIS.Final.Op) (t₀ S s : ℕ) (es : List RangeLIS.Final.Event) (H : RangeLIS.Final.Heap)
+      (D : RangeLIS.Final.Word),
+      RangeLIS.Final.PlayTo L tape₀ tape init prog i A policy t₀ S s es H D →
+        1 ≤ n →
+          A.length = n →
+            i.size ≤ 1 →
+              s ≤ n ^ a →
+                t₀ ≤ C * n ^ m * RangeLIS.Final.bits n B ^ C →
+                  (∀ e ∈ es, e.time ≤ C * n ^ m * RangeLIS.Final.bits n B ^ C) →
+                    Array.size H ≤ 2 ^ (K * RangeLIS.Final.bits n B)
+@RangeLIS.Final.steps_rename : ∀ {M : RangeLIS.Final.Machine} (t : ℕ) {R : ℕ → ℕ → Prop}
+  {s₁ s₁' s₂ : RangeLIS.Final.State},
+  RangeLIS.Final.Alike R s₁ s₂ →
+    RangeLIS.Final.steps M t s₁ = some s₁' →
+      ∃ s₂' R', RangeLIS.Final.steps M t s₂ = some s₂' ∧ (∀ (a b : ℕ), R a b → R' a b) ∧ RangeLIS.Final.Alike R' s₁' s₂'
+@RangeLIS.Final.size_le : ∀ {h : RangeLIS.Final.Heap} {ds : List RangeLIS.Final.Word} {S : ℕ},
+  RangeLIS.Final.Within h ds S →
+    ∀ (rank : ℕ → ℕ),
+      (∀ (a : ℕ) (q : RangeLIS.Final.Word × RangeLIS.Final.Word),
+          h[a]? = some q →
+            ∀ (b : ℕ), q.1 = RangeLIS.Final.Word.ptr b ∨ q.2 = RangeLIS.Final.Word.ptr b → rank b < rank a) →
+        (∀ b < Array.size h,
+            RangeLIS.Final.Word.ptr b ∈ ds ∨
+              ∃ a q, h[a]? = some q ∧ (q.1 = RangeLIS.Final.Word.ptr b ∨ q.2 = RangeLIS.Final.Word.ptr b)) →
+          Array.size h ≤ S
+@RangeLIS.Final.must_read : ∀ {L : ℕ} {tape₀ tape : List ℕ} {init prog i : RangeLIS.Final.Tree} {t₀ q n : ℕ},
+  (∀ (A : List (Option ℤ)),
+      A.length = n →
+        (∀ (y : ℤ), some y ∈ A → |y| ≤ 1) → ∃ S, RangeLIS.Final.OneQuery L tape₀ tape init prog i t₀ q S A) →
+    n ≤ 3 * t₀ + 3 * q + 2
+RangeLIS.Final.no_free_preprocessing : ¬∃ init prog C,
+    ∀ (n : ℕ) (A : List (Option ℤ)),
+      A.length = n →
+        1 ≤ n →
+          (∀ (y : ℤ), some y ∈ A → |y| ≤ 1) →
+            ∃ S,
+              RangeLIS.Final.OneQuery (C * RangeLIS.Final.bits n 1) [] [] init prog (RangeLIS.Final.Tree.num 1)
+                (C * RangeLIS.Final.bits n 1 ^ C) (C * RangeLIS.Final.bits n 1 ^ C) S A
+@RangeLIS.Final.answer_full : ∀ {b : ℤ} {A : List (Option ℤ)},
+  (∀ (y : ℤ), some y ∈ A → b < y) →
+    ∀ {l r : ℕ},
+      l ≤ r →
+        r < A.length →
+          RangeLIS.Final.answer (RangeLIS.Final.double b A) (RangeLIS.Final.Op.query (2 * l) (2 * r + 1)) =
+            RangeLIS.Final.answer A (RangeLIS.Final.Op.query l r) + 1
+all 33 definitions and types of Statement.lean are printed
+all 11 definitions and types of Ram.lean are printed
+all 6 definitions and types of RamIO.lean are printed
+all 1 definitions and types of RamStatement.lean are printed
+all 1 definitions and types of RamStatementWhole.lean are printed
+all 1 definitions and types of RamStatementBelow.lean are printed
+RangeLIS.Final.IntervalLIS uses only definitions of [RangeLIS.Machine.Statement]
+RangeLIS.Machine.CubeFinal.WholeLIS uses only definitions of [RangeLIS.Machine.Statement]
+RangeLIS.Machine.BelowRoom.BelowHalfLIS uses only definitions of [RangeLIS.Machine.Statement]
+RangeLIS.Ram.IntervalLIS uses only definitions of [RangeLIS.Machine.Statement,
+ RangeLIS.Machine.Ram,
+ RangeLIS.Machine.RamIO]
+RangeLIS.Ram.WholeLIS uses only definitions of [RangeLIS.Machine.Statement,
+ RangeLIS.Machine.Ram,
+ RangeLIS.Machine.RamIO]
+RangeLIS.Ram.BelowHalfLIS uses only definitions of [RangeLIS.Machine.Statement,
+ RangeLIS.Machine.Ram,
+ RangeLIS.Machine.RamIO]
+no declaration in 382 modules is an axiom or uses sorryAx
+34 theorems use no axioms but propext, Classical.choice, Quot.sound

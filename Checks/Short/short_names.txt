@@ -1,0 +1,95 @@
+# the final theorems
+RangeLIS.Short.the_curve_uniform
+RangeLIS.Short.the_plain_uniform
+RangeLIS.Short.the_third_uniform
+RangeLIS.Short.the_above_uniform
+RangeLIS.Short.the_cells_uniform
+RangeLIS.Short.the_below_uniform
+RangeLIS.Short.the_lists_uniform
+RangeLIS.Short.the_third_lists_uniform
+RangeLIS.Short.the_above_lists_uniform
+RangeLIS.Short.the_grow_uniform
+RangeLIS.Short.the_sized_uniform
+RangeLIS.Short.the_sized_core
+RangeLIS.Short.the_curve
+RangeLIS.Short.the_plain
+RangeLIS.Short.the_third
+RangeLIS.Short.the_above
+RangeLIS.Short.the_cells
+RangeLIS.Short.the_below
+RangeLIS.Short.the_lists
+RangeLIS.Short.the_third_lists
+RangeLIS.Short.the_above_lists
+RangeLIS.Short.the_grow
+RangeLIS.Short.the_sized
+RangeLIS.Short.the_sized_with
+RangeLIS.Short.one_level
+RangeLIS.Short.thePieces_ok
+RangeLIS.Short.legKit_ok
+RangeLIS.PaperText.XGap.list_trade
+# the theorems of RangeLIS/Short in the table of SHORT.md, with the label
+RangeLIS.Short.short_plain thm:main
+RangeLIS.Short.cells_ok lem:cells
+RangeLIS.Short.Leaf.leaf_ok lem:small
+RangeLIS.Short.LegRects.lem_static_index_b lem:static-index
+RangeLIS.Short.steep_a_order lem:steep
+RangeLIS.Short.steep_a_patch lem:steep
+RangeLIS.Short.steep_a_path lem:steep
+RangeLIS.Short.steep_b lem:steep
+RangeLIS.Short.steep_c lem:steep
+RangeLIS.Short.lem_hull lem:hull
+RangeLIS.Short.lem_refusal lem:refusal
+RangeLIS.Short.OldRow.lem_old_row lem:old-row
+RangeLIS.Short.OldRow.old_row lem:old-row
+RangeLIS.Short.lem_along lem:along
+RangeLIS.Short.lem_one_column lem:one-column
+RangeLIS.Short.lem_one_column_legs lem:one-column
+RangeLIS.Short.Pass.lem_contacts lem:contacts
+RangeLIS.Short.Pass.lem_charge lem:charge
+RangeLIS.Short.Pass.path_charge lem:charge
+RangeLIS.Short.Pass.product_charge lem:charge
+RangeLIS.Short.Grp.charge_sum lem:charge
+RangeLIS.Short.Grp.points_claim lem:group-points
+RangeLIS.Short.Pass.lem_group_points lem:group-points
+RangeLIS.Short.Grp.boxes_claim lem:group-boxes
+RangeLIS.Short.Pass.lem_group_boxes lem:group-boxes
+RangeLIS.Short.Pass.VoteExample.vote_sharp lem:group-boxes
+RangeLIS.Short.Grp.intervals_claim lem:group-intervals
+RangeLIS.Short.lem_cold_desk lem:cold-desk
+RangeLIS.Short.Calcul.calc_done thm:calc
+RangeLIS.Short.Recur.lem_recurrence lem:recurrence
+RangeLIS.Short.Recur.lem_recurrence_steps lem:recurrence
+RangeLIS.Short.calc_fits lem:recurrence
+RangeLIS.Short.Fixed.fixed_ok lem:fixed
+RangeLIS.Short.inputs_ok lem:inputs
+RangeLIS.Short.lem_sweep lem:sweep
+RangeLIS.Short.lowKit_ok lem:sweep
+RangeLIS.Short.cap_step lem:units
+RangeLIS.Short.cap_zero lem:units
+RangeLIS.Short.Clock.cross_sizes lem:units
+RangeLIS.Short.Clock.lem_suspend lem:suspend
+RangeLIS.Short.Clock.group_ok lem:suspend
+RangeLIS.Short.the_suspend lem:suspend
+RangeLIS.Short.tower_ok lem:prices
+RangeLIS.Short.leg_ok lem:prices
+RangeLIS.Short.LowT.low_ok' lem:prices
+RangeLIS.Short.cross_done lem:prices
+RangeLIS.Short.Bottom.bottom_ok lem:prices
+RangeLIS.Short.legKitOf_ok lem:advance
+RangeLIS.Short.legKitG_ok lem:advance
+RangeLIS.Short.Clock.structure_time lem:structure-time
+RangeLIS.Short.Clock.desk_of_last_save lem:structure-time
+RangeLIS.Short.the_structure_time lem:structure-time
+RangeLIS.Short.the_outer lem:structure-time
+RangeLIS.Short.Query.query_ok lem:query
+RangeLIS.Short.root_ok lem:assignments
+RangeLIS.Short.the_lists_sharp cor:lists
+RangeLIS.Short.the_third_lists_sharp cor:lists
+RangeLIS.Short.Om_big eq:steep
+RangeLIS.Short.OldRow.Data.Ok.pot_max eq:potential-max
+RangeLIS.Short.OldRow.Data.Ok.pot_nonneg eq:potential-max
+RangeLIS.Short.OldRow.Data.Ok.pot_sum eq:potential-sum
+RangeLIS.Short.OldRow.Data.Ok.enter eq:enter
+RangeLIS.Short.Pass.contact_order eq:contact-order
+RangeLIS.Short.Pass.lem_lost eq:lost
+RangeLIS.Short.Pass.lost_eighth eq:lost

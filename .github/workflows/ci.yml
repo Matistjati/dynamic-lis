@@ -1,0 +1,52 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Prebuilt Mathlib
+        run: lake exe cache get
+      - name: Build
+        run: lake build
+      - name: Axioms, definitions behind the statements, uncounted work
+        run: scripts/check.sh
+      - name: Tests against brute force
+        run: lake build Tests
+      - name: Theorems about programs of a word RAM
+        run: scripts/check_machine.sh
+      - name: Numbered statements of the papers
+        run: scripts/check_paper.sh
+      - name: The whole curve for ranges
+        run: scripts/check_short.sh lean quick
+      - name: The second proof for the whole curve
+        run: scripts/check_curve.sh lean quick
+      - name: Sandbox for the comparator
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Comparator, word RAM
+        run: lake comparator
+      - name: Comparator, word RAM, the earlier result for ranges
+        run: lake comparator --config=comparator-below.json
+      - name: Comparator, lower bound
+        run: lake comparator --config=comparator-lower.json

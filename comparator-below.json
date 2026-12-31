@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ChallengeBelow",
+  "solution_module": "SolutionBelow",
+  "theorem_names": [
+    "RangeLIS.Ram.belowHalfLIS"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,99 @@
+# the final theorems
+RangeLIS.Curve.curve
+RangeLIS.Curve.curve_plain
+RangeLIS.Curve.curve_text
+RangeLIS.Curve.curve_third
+RangeLIS.Curve.curve_cells
+RangeLIS.Curve.curve_above
+RangeLIS.Curve.curve_lists
+RangeLIS.Curve.third_lists
+RangeLIS.Curve.above_lists
+RangeLIS.Curve.curve_grow
+RangeLIS.Curve.Above.above_late
+RangeLIS.Curve.Size.curve_sized
+# the theorems of RangeLIS/Curve in the table of the paper, with the label
+RangeLIS.Curve.MText.lem_cold lem:cold
+RangeLIS.Curve.MText.lem_cells lem:cells
+RangeLIS.Curve.MText.lem_cells_time lem:cells
+RangeLIS.Curve.MText.lem_terms lem:terms
+RangeLIS.Curve.MText.lem_dense lem:dense
+RangeLIS.Curve.Text.lem_small lem:small
+RangeLIS.Curve.Text.lem_pick lem:pick
+RangeLIS.Curve.Text.lem_patch_list_a lem:patch-list
+RangeLIS.Curve.Text.lem_patch_list_b lem:patch-list
+RangeLIS.Curve.Text.lem_patch_list_b_sum lem:patch-list
+RangeLIS.Curve.Text.lem_patch_list_c lem:patch-list
+RangeLIS.Curve.Text.lem_product_patch lem:product-patch
+RangeLIS.Curve.Text.lem_signed lem:signed
+RangeLIS.Curve.Text.lem_history lem:history
+RangeLIS.Curve.Text.lem_compress lem:compress
+RangeLIS.Curve.Text.lem_static_index_a lem:static-index
+RangeLIS.Curve.Text.lem_static_index_b lem:static-index
+RangeLIS.Curve.Text.lem_joint lem:joint
+RangeLIS.Curve.Text.lem_new_maxima_a lem:new-maxima
+RangeLIS.Curve.Text.lem_new_maxima_b lem:new-maxima
+RangeLIS.Curve.Text.lem_new_maxima_c lem:new-maxima
+RangeLIS.Curve.Text.lem_renew lem:renew
+RangeLIS.Curve.Text.lem_layer_solvers_a lem:layer-solvers
+RangeLIS.Curve.Text.lem_layer_solvers_b lem:layer-solvers
+RangeLIS.Curve.Text.lem_layer_solvers_c lem:layer-solvers
+RangeLIS.Curve.Text.thm_ordered_maxima thm:ordered-maxima
+RangeLIS.Curve.Text.thm_ordered_maxima_solved thm:ordered-maxima
+RangeLIS.Curve.Text.lem_peak lem:peak
+RangeLIS.Curve.Text.lem_star lem:star
+RangeLIS.Curve.Text.lem_potential_a lem:potential
+RangeLIS.Curve.Text.lem_potential_b lem:potential
+RangeLIS.Curve.Text.lem_potential_c lem:potential
+RangeLIS.Curve.Text.lem_potential_d lem:potential
+RangeLIS.Curve.Text.lem_path_order lem:path-order
+RangeLIS.Curve.Text.lem_exchange lem:exchange
+RangeLIS.Curve.Text.thm_two_dates thm:two-dates
+RangeLIS.Curve.Text.lem_flags lem:flags
+RangeLIS.Curve.MText.lem_term_tests_a lem:term-tests
+RangeLIS.Curve.MText.lem_term_tests_b lem:term-tests
+RangeLIS.Curve.Text.certified_of_test lem:term-tests
+RangeLIS.Curve.MText.lem_regions_a lem:regions
+RangeLIS.Curve.MText.lem_regions_b_ratios lem:regions
+RangeLIS.Curve.MText.lem_regions_b lem:regions
+RangeLIS.Curve.MText.lem_regions_c lem:regions
+RangeLIS.Curve.MText.lem_small_lists_a lem:small-lists
+RangeLIS.Curve.MText.lem_small_lists_b lem:small-lists
+RangeLIS.Curve.MText.lem_adoptions lem:adoptions
+RangeLIS.Curve.MText.lem_edges lem:edges
+RangeLIS.Curve.MText.lem_endpoints lem:endpoints
+RangeLIS.Curve.MText.lem_endpoints_prepare lem:endpoints
+RangeLIS.Curve.MText.lem_renewal_cost lem:renewal-cost
+RangeLIS.Curve.MText.lem_renewal_cost_region lem:renewal-cost
+RangeLIS.Curve.MText.lem_dates lem:dates
+RangeLIS.Curve.Text.dates_certified lem:dates
+RangeLIS.Curve.MText.lem_group_points lem:group-points
+RangeLIS.Curve.MText.lem_frozen lem:frozen
+RangeLIS.Curve.MText.tab_desk tab:desk
+RangeLIS.Curve.Text.lem_group_line lem:group-line
+RangeLIS.Curve.Text.lem_row lem:row
+RangeLIS.Curve.Text.lem_sources lem:sources
+RangeLIS.Curve.Text.lem_row_screen_a lem:row-screen
+RangeLIS.Curve.Text.lem_row_screen_b lem:row-screen
+RangeLIS.Curve.Text.cor_row_long_a cor:row-long
+RangeLIS.Curve.Text.cor_row_long_b cor:row-long
+RangeLIS.Curve.Low.fam_exact lem:artificial
+RangeLIS.Curve.Text.lem_family_a lem:family
+RangeLIS.Curve.Text.lem_family_b lem:family
+RangeLIS.Curve.Text.lem_divider lem:divider
+RangeLIS.Curve.Text.lem_opening lem:opening
+RangeLIS.Curve.Text.lem_low_life_a lem:low-life
+RangeLIS.Curve.Text.lem_low_life_b lem:low-life
+RangeLIS.Curve.Text.lem_low_life_periods lem:low-life
+RangeLIS.Curve.Text.lem_division lem:division
+RangeLIS.Curve.Text.lem_division_steps lem:division
+RangeLIS.Curve.Text.lem_high_step lem:high-step
+RangeLIS.Curve.Text.lem_low_step lem:low-step
+RangeLIS.Curve.Text.lem_setup lem:setup
+RangeLIS.Curve.Ind.holds_all thm:levels
+RangeLIS.Curve.Ind.Comp.the_parts thm:levels
+RangeLIS.Curve.Rates.gaps lem:powers
+RangeLIS.Curve.Rates.plan_ok lem:powers
+RangeLIS.Curve.Text.lem_query lem:query
+RangeLIS.Curve.Text.lem_assignments lem:assignments
+RangeLIS.Curve.Text.lem_right lem:right
+RangeLIS.Curve.Rates.right_powers lem:right

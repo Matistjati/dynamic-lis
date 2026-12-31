@@ -1,0 +1,41 @@
+AFTER RangeLIS.Short.ASt.advance | the profile at the last save is read from the old stores `gain`, `terms` (`Dic` of `Vec`, `Dual.Roots`): persistent on purpose: a tree with path copying (`Store.Vec`, `Store.Table`, `Dic`), a price for each new node; no chain through `last` (`s₀` has `last := idleLast`), but the base of a term born cold is a function that keeps the state of its cold date, so old versions stay in memory as long as such a term; the space bound covers them, since it counts steps, and no array is read in an old state
+SHARED RangeLIS.Short.ASt.advance | `edgesT` changes the `Dic` of the terms (persistent on purpose: a tree with path copying (`Store.Vec`, `Store.Table`, `Dic`), a price for each new node); of `s` it reads only the numbers and the calculation, not the stores that it changes
+PART RangeLIS.Short.ASt.eachT | `T.putT` replaces the cell that was read; persistent on purpose: a tree with path copying (`Store.Vec`, `Store.Table`, `Dic`), a price for each new node
+AFTER RangeLIS.Short.Grp.highT | `o` is a list of `none`; nothing is written
+AFTER RangeLIS.Short.Leaf.St.act | `gapsT` reads the cells before and after the event: persistent on purpose: a tree with path copying (`Store.Vec`, `Store.Table`, `Dic`), a price for each new node; `part` is the tree of the terms, which is never changed
+AFTER RangeLIS.Short.OldRow.hand | a version of a solver (`Vec`, `Sw`, `Dual.Roots`): persistent on purpose: a tree with path copying (`Store.Vec`, `Store.Table`, `Dic`), a price for each new node; each trial starts at the same version
+AFTER RangeLIS.Short.OldRow.tryFar | the same
+AFTER RangeLIS.Short.OldRow.tryNear | the same
+SHARED RangeLIS.Short.OldRow.addE | `lone` does name the state, in `start`, but `slide` calls only `bump` and `jump` and never `start`; also the version is persistent on purpose: a tree with path copying (`Store.Vec`, `Store.Table`, `Dic`), a price for each new node
+AFTER RangeLIS.Short.bothT | the queries get the group before and after the command: every store of a group is a tree with path copying or an array that is made new and paid; no writer reaches it
+BESIDE RangeLIS.Short.blankDesk | a constant version, used in several places; nothing is written
+BESIDE RangeLIS.Short.lateOld | the same
+BESIDE RangeLIS.BelowHalf.Service.reach | only for statements: the run against a policy
+SHARED RangeLIS.Short.LegState.act | `advance` gets the present stores `st` and `s'.parts`, which reads only the new seats, not `st`; the stores are persistent on purpose: a tree with path copying (`Store.Vec`, `Store.Table`, `Dic`), a price for each new node
+AFTER RangeLIS.Short.Clock.UState.actT | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.Clock.UState.birthT | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.Fixed.grpT | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.Fixed.grpsT | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.layerT | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.legBirth | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.lowBirth | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.seatsT | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+ALIAS RangeLIS.Short.Clock.UState.actT | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+ALIAS RangeLIS.Short.Clock.UState.birthT | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+SHARED RangeLIS.Short.Clock.groupWith | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.crossOf | `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+BESIDE RangeLIS.Short.Fixed.grpAt | only for statements (`noncomputable`): the group after `k` commands; `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+BESIDE RangeLIS.Short.stateAt | only for statements (`noncomputable`, in LegMain and BottomState): the state after `k` commands; `G.sd` holds two numbers and the array `χ` of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets `χ`; it is only passed on and read
+AFTER RangeLIS.Short.Grp.boxM | `twoT` puts the box `p` into a record beside two new lists and writes nothing; `P` is a list of boxes, that is of numbers
+AFTER RangeLIS.Short.Grp.groupB | `preT` puts the box `q` into a record beside four numbers and writes nothing; of the list only the length is named afterwards
+LOOP RangeLIS.Short.cellT | `layerT` gets the same `g.sd` for each layer: two numbers and the array of the random words, made once in `startT`; no true writer (`.lake/sold.real`) gets it, it is only read
+LOOP RangeLIS.Short.crossOf | the same: each cell gets `G.sd`, which is only read
+LOOP RangeLIS.Short.OldRow.lone | `start` returns the state as it is (`return s` counts as a writing), and `slide` never calls it; the state is persistent, see SHARED OldRow.addE
+LOOP RangeLIS.Short.blankDesk | the empty solver returns the constant version `s` as it is; it is never asked, and nothing is written
+LOOP RangeLIS.Short.blankOld | the same
+LOOP RangeLIS.Short.lateOld | the same: `s₀` stands only in `blankOld s₀`, for a table without an entry; nothing is written
+LOOP RangeLIS.Short.Fixed.coldAt | only for statements (`noncomputable`): the live maxima of a group
+LOOP RangeLIS.Short.Fixed.manySt | only for statements (`noncomputable`): the state as a term
+LOOP RangeLIS.Short.actB | only for statements (`noncomputable`): the time that one command may take
+LOOP RangeLIS.Short.fan | only for statements (`noncomputable`): the seats after `k` commands
+LOOP RangeLIS.Short.seatPrice | only for statements: the price of one command and the weights of the new terms, a number that no program computes

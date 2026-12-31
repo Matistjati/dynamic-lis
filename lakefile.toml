@@ -1,0 +1,78 @@
+name = "DynamicLIS"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["RangeLIS"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "DynLIS"
+globs = ["DynLIS", "DynLIS.+"]
+
+[[lean_lib]]
+name = "RangeLIS"
+globs = ["RangeLIS", "RangeLIS.Charges.+"]
+
+[[lean_lib]]
+name = "Tests"
+globs = ["Tests.BelowBlind", "Tests.BelowCert", "Tests.BelowFile", "Tests.BelowFinal", "Tests.BelowFrame", "Tests.BelowHead", "Tests.BelowHigh", "Tests.BelowInner", "Tests.BelowLeaf", "Tests.BelowLive", "Tests.BelowMasks", "Tests.BelowNames", "Tests.BelowOdds", "Tests.BelowPart", "Tests.BelowPiece", "Tests.BelowReplay", "Tests.BelowRoute", "Tests.BelowSel", "Tests.BelowSelCan", "Tests.BelowSelGrid", "Tests.BelowService", "Tests.BelowSizes", "Tests.BelowSizesFields", "Tests.BelowStarts", "Tests.BelowStores", "Tests.Corridor", "Tests.CorridorAsk", "Tests.CorridorBlocks", "Tests.CorridorContracts", "Tests.CorridorConv", "Tests.CorridorFrozen", "Tests.CorridorJob", "Tests.CorridorSizes", "Tests.CorridorTree", "Tests.CorridorWorst", "Tests.CorridorWrap", "Tests.CubeCalm", "Tests.CubeChain", "Tests.CubeCut", "Tests.CubeEvent", "Tests.CubeFace", "Tests.CubeLegs", "Tests.CubeSel", "Tests.CubeShort", "Tests.CubeSizes", "Tests.CubeSizesFields", "Tests.CubeSlow", "Tests.CubeSnap", "Tests.CubeSpace", "Tests.CubeTime", "Tests.CubeTree", "Tests.CubeWave", "Tests.Lib.BelowDuoRev", "Tests.Lib.BelowFinalRuns", "Tests.Lib.BelowFrameToy", "Tests.Lib.BelowHeadKit", "Tests.Lib.BelowLeafRuns", "Tests.Lib.BelowLiveCases", "Tests.Lib.BelowLiveRuns", "Tests.Lib.BelowMeetCases", "Tests.Lib.BelowNamesPlay", "Tests.Lib.BelowNamesRuns", "Tests.Lib.BelowNamesWrong", "Tests.Lib.BelowPieceBuilt", "Tests.Lib.BelowPieceCases", "Tests.Lib.BelowPieceHard", "Tests.Lib.BelowPieceWrong", "Tests.Lib.BelowRouteRuns", "Tests.Lib.BelowRouteToy", "Tests.Lib.CorridorContracts", "Tests.Lib.CorridorParts", "Tests.Lib.CorridorQueries", "Tests.Lib.CorridorUtil", "Tests.Lib.CubeRuns", "Tests.Lib.LowerUtil", "Tests.LowerA", "Tests.LowerGJ", "Tests.LowerInfer", "Tests.LowerMasks", "Tests.LowerMasksScore", "Tests.LowerMasksWitness", "Tests.LowerRed", "Tests.LowerTapes", "Tests.LowerTapesBits", "Tests.LowerTapesGeometric", "Tests.LowerTapesMeasure", "Tests.LowerTapesSquare", "Tests.LowerTapesWitness", "Tests.LowerThreshold", "Tests.LowerThresholdChecks", "Tests.LowerThresholdHamming", "Tests.LowerThresholdSizes", "Tests.LowerThresholdWitness", "Tests.LowerVacuity", "Tests.LowerVacuityParity", "Tests.LowerVacuityRandom"]
+
+# Theorems about programs of a word RAM. Not a default target and not imported by RangeLIS: it has meta code, a translator.
+[[lean_lib]]
+name = "Machine"
+globs = ["RangeLIS.Machine.+"]
+
+# The numbered statements of the papers, as the text states them.
+[[lean_lib]]
+name = "PaperText"
+globs = ["RangeLIS.PaperText.+"]
+
+# A second proof of the main theorem of paper 2, by a longer algorithm; `Short` uses many of its files. Not imported by RangeLIS.
+[[lean_lib]]
+name = "Curve"
+globs = ["RangeLIS.Curve.+"]
+
+# Its tests. Some run for a quarter of an hour: scripts/check_curve.sh runs them, not `lake build`.
+[[lean_lib]]
+name = "CurveTests"
+globs = ["Tests.Curve.+"]
+
+# The whole curve for ranges, the theorems of paper 2. Not imported by RangeLIS.
+[[lean_lib]]
+name = "Short"
+globs = ["RangeLIS.Short.+"]
+
+# Its tests, and two programs that show what the theorems do not exclude: scripts/check_short.sh runs them.
+[[lean_lib]]
+name = "ShortTests"
+globs = ["Tests.Short.+"]
+
+# 2 statements for `lake comparator`, each with a deliberate `sorry`.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+# 1 statement for `lake comparator` with a deliberate `sorry`.
+[[lean_lib]]
+name = "ChallengeBelow"
+
+[[lean_lib]]
+name = "SolutionBelow"
+
+# 1 statement for `lake comparator` with a deliberate `sorry`.
+[[lean_lib]]
+name = "ChallengeLower"
+
+[[lean_lib]]
+name = "SolutionLower"

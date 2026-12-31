@@ -1,0 +1,1493 @@
+== ERightTest
+{ asks := 1120,
+  wrong := 0,
+  old := 960,
+  tree := 536,
+  pending := 260,
+  none_ := 139,
+  cells := 20,
+  layers := 80,
+  noChange := 372,
+  changes := 188,
+  bad := #[0, 404, 9, 3, 319] }
+{ asks := 5408,
+  wrong := 0,
+  old := 4464,
+  tree := 124,
+  pending := 28,
+  none_ := 306,
+  cells := 236,
+  layers := 944,
+  noChange := 3666,
+  changes := 1742,
+  bad := #[0, 1741, 6, 0, 111] }
+== ESelPTest
+{ asks := 58968,
+  wrong := 0,
+  tree := 39576,
+  pending := 18014,
+  split := 8910,
+  empty := 6432,
+  both := 266,
+  events := 4800,
+  changed := 1391,
+  rejected := 4285,
+  bad := #[0, 7996, 37, 21, 122, 5340, 23328, 75, 16] }
+== ETopCheck
+[(some 3, 25), (none, 1), (some 2, 24)]
+'RangeLIS.Curve.Top.Check.zero_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Curve.Top.Check.right_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+== HTestA
+m=4 z=4 r=3 b=3 Q=6 pert=0 cells=false: 1 instances, wrong 0; start, shift, ask, W, own steps: [0, 0, 0, 0, 866]; largest 866
+m=8 z=8 r=7 b=7 Q=6 pert=8 cells=false: 1 instances, wrong 0; start, shift, ask, W, own steps: [0, 0, 0, 0, 6077]; largest 6077
+m=8 z=8 r=7 b=7 Q=6 pert=8 cells=false: 5 instances, wrong 0; start, shift, ask, W, own steps: [0, 0, 0, 0, 22750]; largest 8639
+== HTestB0
+m=8 z=8 r=7 b=7 Q=6 pert=0 cells=false: 80 instances, wrong 0; start, shift, ask, W, own steps: [0, 0, 0, 0, 151128]; largest 2096
+== HTestB1
+m=8 z=8 r=7 b=7 Q=6 pert=8 cells=false: 80 instances, wrong 0; start, shift, ask, W, own steps: [0, 0, 0, 0, 367646]; largest 11013
+== HTestB2
+m=8 z=8 r=10 b=10 Q=6 pert=16 cells=true: 60 instances, wrong 0; start, shift, ask, W, own steps: [0, 0, 0, 0, 1917650]; largest 107301
+== HTestB3
+m=10 z=10 r=12 b=15 Q=7 pert=12 cells=false: 30 instances, wrong 0; start, shift, ask, W, own steps: [0, 0, 0, 0, 679696]; largest 42463
+== HTestB4
+m=10 z=10 r=12 b=15 Q=7 pert=25 cells=true: 30 instances, wrong 0; start, shift, ask, W, own steps: [0, 0, 0, 0, 2059674]; largest 251889
+== OLifeTest
+{ bad := 0, runs := 10, values := 1100, moved := 214, const := 90, flat := 6, none := 32, events := 60, excess := 0 }
+{ bad := 0, runs := 13, values := 660, moved := 190, const := 80, flat := 10, none := 33, events := 61, excess := 0 }
+{ bad := 0, runs := 10, values := 352, moved := 120, const := 49, flat := 4, none := 22, events := 46, excess := 0 }
+{ bad := 0, runs := 7, values := 440, moved := 101, const := 39, flat := 0, none := 20, events := 39, excess := 0 }
+{ bad := 36, runs := 13, values := 660, moved := 190, const := 77, flat := 10, none := 33, events := 61, excess := 0 }
+{ bad := 23, runs := 13, values := 660, moved := 190, const := 78, flat := 9, none := 28, events := 61, excess := 0 }
+{ bad := 58, runs := 12, values := 660, moved := 190, const := 91, flat := 10, none := 31, events := 61, excess := 0 }
+== OTest
+{ bad := 0, drops := 52, rises := 171, moved := 316, ties := 484, none := 48, flags := 19, runs := 19, period := 74 }
+{ bad := 0, drops := 42, rises := 126, moved := 477, ties := 726, none := 35, flags := 16, runs := 14, period := 76 }
+{ bad := 0, drops := 25, rises := 78, moved := 344, ties := 577, none := 21, flags := 6, runs := 6, period := 64 }
+{ bad := 0, drops := 43, rises := 133, moved := 131, ties := 176, none := 30, flags := 20, runs := 20, period := 101 }
+{ bad := 1433, drops := 42, rises := 126, moved := 423, ties := 724, none := 35, flags := 16, runs := 14, period := 76 }
+== PRoleTest
+[0, 833, 148, 0, 681, 5, 1223, 0, 106, 4]
+[0, 422, 63, 0, 377, 6, 643, 0, 118, 3]
+[0, 86, 9, 0, 85, 5, 198, 0, 168, 5]
+[0, 354]
+[[30, 3], [40, 3], [88, 3], [276, 3], [600, 3]]
+[[30, 3], [40, 3], [184, 3], [780, 3], [3596, 3]]
+[[49, 138, 24, 0], [138, 138, 24, 0], [104, 138, 24, 0], [1, 138, 23, 39]]
+== PTest
+[0, 830, 148, 59, 562, 0, 24, 42]
+[0, 1267, 221, 83, 991, 0, 34, 52]
+[0, 1983, 473, 118, 1759, 0, 54, 71]
+[0, 974, 137, 26, 899, 0, 62, 52]
+[0, 381, 143, 56, 338, 0, 60, 29]
+[[0, 4, 0, 0, 4, 0, 10, 7], [0, 11, 2, 1, 10, 0, 36, 28], [0, 52, 12, 4, 45, 0, 58, 40],
+  [0, 234, 59, 3, 190, 0, 80, 34], [0, 926, 215, 8, 761, 0, 100, 31], [0, 3756, 838, 5, 3094, 0, 128, 30]]
+[[0, 4, 0, 0, 4, 0, 10, 7], [0, 11, 2, 1, 10, 0, 52, 36], [0, 52, 12, 4, 45, 8, 230, 91],
+  [0, 234, 59, 3, 190, 37, 888, 121], [0, 926, 215, 8, 761, 48, 3714, 138]]
+[[61, 1267, 247, 94, 991, 0, 34, 49], [94, 1267, 156, 19, 991, 0, 26, 44], [13, 1267, 221, 88, 991, 0, 34, 46]]
+[[24, 381, 151, 57, 338, 0, 56, 27], [81, 381, 104, 10, 338, 0, 40, 15], [25, 381, 143, 62, 338, 0, 60, 28]]
+[[0, 1, 1, 1, 0, 0, 16, 61], [1, 1, 1, 0, 0, 0, 16, 39]]
+[0, 221, 0, 26, 26]
+[26, 221, 8, 35, 26]
+== RTry
+(0, 988, 334)
+== RTryIndex
+[(0, 7839, 5676, 354, 39), (440, 7839, 5676, 354, 51), (289, 7839, 5676, 354, 29), (567, 7839, 5676, 354, 29),
+  (948, 7839, 5676, 354, 18), (95, 7839, 5676, 354, 120)]
+== RTryJoint
+[(0, 29154, 300, 3567, 4018), (1640, 29154, 300, 3567, 4018), (1579, 29154, 300, 3567, 4018),
+  (1786, 29154, 300, 3567, 4018)]
+== RTryMany
+(0, 1023, 1925, 1385)
+== HonestQuick
+seed 3, S 4, n 12, blocks of 4, events 3, period 2, bad 0: layers 5, pivots [3, 4, 3, 3, 4], groups 45, adoptions 1
+  desk, frozen (in last groups 468): 1188, wrong 0
+  desk, true: 1188, wrong 0
+  desk, frozen, lists: 1492, wrong 0
+  desk, true, narrow sites: 1188, wrong 0
+  desk, test (flags 22): 302, wrong 0
+seed 3, S 4, n 12, blocks of 4, events 3, period 2, bad 2: layers 5, pivots [3, 4, 3, 3, 4], groups 45, adoptions 1
+  desk, frozen (in last groups 468): 1188, wrong 12 FIRST: seed 3, slab (9, 12), period 5, date 6, name -1, exit 7: (0, 7), true (0, 6)
+  desk, true: 1188, wrong 0
+  desk, frozen, lists: 1492, wrong 16 FIRST: seed 3, slab (9, 12), period 5, date 6, name -1, exit 7 in a list of 7: (0, 7), true (0, 6)
+  desk, true, narrow sites: 1188, wrong 0
+  desk, test (flags 22): 302, wrong 0
+== DoorSizeHoles
+'RangeLIS.Curve.Size.Holes.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Curve.Size.Holes.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+== KSizeHighHoles
+'RangeLIS.Curve.Size.High.Holes.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Curve.Size.High.Holes.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+== KSizeFindHoleTest
+
+== HonestTryA
+logs 393 [(0, (6, (7, (12, (12, 12))))), (0, (3, (4, (6, (6, 6))))), (0, (3, (0, (3, (3, 3))))), (4, (6, (4, (6, (2, 2))))), (7, (9, (10, (12, (5, 5))))), (7, (9, (7, (9, (2, 2))))), (10, (12, (10, (12, (2, 2)))))]
+cut: cost 483, terms 13
+  high 6584
+  high 12177
+  high 23776
+  high 37685
+  high 15919
+  high 25598
+  high 38695
+  high 51125
+  high 46032
+  high 51191
+  high 68609
+  high 83355
+  low 792
+cut: cost 220, terms 10
+  high 7256
+  high 11925
+  high 16247
+  high 18013
+  high 23652
+  high 30221
+  high 23506
+  high 29809
+  high 37549
+  low 790
+small
+small
+cut: cost 157, terms 7
+  high 6992
+  high 12017
+  high 18323
+  high 17363
+  high 23994
+  high 30500
+  low 790
+small
+small
+logs 863 [(0, (12, (13, (24, (24, 24))))), (0, (6, (7, (12, (12, 12))))), (0, (3, (4, (6, (6, 6))))), (0, (3, (0, (3, (3, 3))))), (4, (6, (4, (6, (2, 2))))), (7, (9, (10, (12, (5, 5))))), (7, (9, (7, (9, (2, 2))))), (10, (12, (10, (12, (2, 2))))), (13, (18, (19, (24, (11, 11))))), (13, (15, (16, (18, (5, 5))))), (13, (15, (13, (15, (2, 2))))), (16, (18, (16, (18, (2, 2))))), (19, (21, (22, (24, (5, 5))))), (19, (21, (19, (21, (2, 2))))), (22, (24, (22, (24, (2, 2)))))]
+cut: cost 1238, terms 21
+  high 7044
+  high 13786
+  high 25990
+  high 57550
+  high 90141
+  high 20792
+  high 26240
+  high 43547
+  high 73881
+  high 109519
+  high 45678
+  high 59810
+  high 74933
+  high 109669
+  high 146458
+  high 99113
+  high 109537
+  high 126658
+  high 164429
+  high 205832
+  low 794
+cut: cost 483, terms 13
+  high 8994
+  high 14612
+  high 27073
+  high 44524
+  high 19765
+  high 28507
+  high 44456
+  high 58064
+  high 50560
+  high 55210
+  high 74848
+  high 91264
+  low 792
+cut: cost 220, terms 10
+  high 8730
+  high 14520
+  high 21289
+  high 22155
+  high 28797
+  high 34135
+  high 27793
+  high 34465
+  high 44664
+  low 790
+small
+small
+cut: cost 157, terms 7
+  high 8010
+  high 13440
+  high 20819
+  high 20191
+  high 27119
+  high 35323
+  low 790
+small
+small
+cut: cost 442, terms 13
+  high 8142
+  high 13478
+  high 29029
+  high 44510
+  high 19531
+  high 28767
+  high 44672
+  high 55204
+  high 44266
+  high 47926
+  high 66939
+  high 82621
+  low 792
+cut: cost 157, terms 7
+  high 7758
+  high 14570
+  high 19557
+  high 19775
+  high 27385
+  high 34771
+  low 790
+small
+small
+cut: cost 157, terms 7
+  high 8442
+  high 15058
+  high 21285
+  high 22075
+  high 28529
+  high 34812
+  low 790
+small
+small
+== HonestTryR0
+n 12, events 12, S 2, points 9: generations 13 (7 small), terms 73 (large high 42, large low 6), events with two closings 2, starts 8, moves 16, shifts 12
+birth of the group: calls 1, counted 2570884 (one call 2570884 … 2570884), bill 10150724, bill/counted 394 %
+event at a small generation: calls 9, counted 12685773 (one call 290136 … 3820704), bill 50743000, bill/counted 399 %
+closing of a small generation: calls 4, counted 21156 (one call 8 … 15360), bill 84576, bill/counted 399 %
+births after a small closing: calls 4, counted 951013 (one call 25274 … 869846), bill 3803980, bill/counted 399 %
+event at a large generation: calls 15, counted 28891 (one call 322 … 6243), bill 114680, bill/counted 396 %
+closing of a large generation: calls 4, counted 165653 (one call 34993 … 49691), bill 662332, bill/counted 399 %
+births after a large closing: calls 4, counted 361732 (one call 69045 … 132970), bill 1444861, bill/counted 399 %
+logs, events with a closing: calls 6, counted 110062 (one call 3212 … 28670), bill 110070, bill/counted 100 %
+logs, quiet events (last summand): calls 6, counted 263 (one call 35 … 58), bill 0, bill/counted 0 %
+searches at events: calls 12, counted 95054692 (one call 261 … 26428652), bill 95054648, bill/counted 99 %
+  of these: start, small: calls 4, counted 12379 (one call 676 … 10202), bill 0, bill/counted 0 %
+  start, large: calls 4, counted 28437 (one call 2583 … 13749), bill 0, bill/counted 0 %
+  move, small: calls 5, counted 48732533 (one call 133 … 26425992), bill 0, bill/counted 0 %
+  move, large: calls 11, counted 46281299 (one call 72 … 17698106), bill 0, bill/counted 0 %
+first family: calls 1, counted 21204 (one call 21204 … 21204), bill 21221, bill/counted 100 %
+next families: calls 3, counted 11076265 (one call 37154 … 11000756), bill 11075884, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 178; events with parts > whole: 0
+work 111950297, accounts 162168871, ratio 144 %, base of the last summand 35, least K 0
+== HonestTryR1
+n 12, events 12, S 2, points 9: generations 15 (8 small), terms 85 (large high 47, large low 7), events with two closings 3, starts 10, moves 19, shifts 1
+birth of the group: calls 1, counted 2730822 (one call 2730822 … 2730822), bill 10790476, bill/counted 395 %
+event at a small generation: calls 11, counted 15959741 (one call 177907 … 3706399), bill 63838852, bill/counted 399 %
+closing of a small generation: calls 5, counted 35620 (one call 8 … 16058), bill 142416, bill/counted 399 %
+births after a small closing: calls 5, counted 2239931 (one call 25726 … 1068596), bill 8959620, bill/counted 399 %
+event at a large generation: calls 18, counted 38526 (one call 211 … 6193), bill 152932, bill/counted 396 %
+closing of a large generation: calls 5, counted 173288 (one call 14848 … 56857), bill 692804, bill/counted 399 %
+births after a large closing: calls 5, counted 396694 (one call 38671 … 179569), bill 1584628, bill/counted 399 %
+logs, events with a closing: calls 7, counted 114603 (one call 4148 … 42811), bill 114613, bill/counted 100 %
+logs, quiet events (last summand): calls 5, counted 241 (one call 35 … 58), bill 0, bill/counted 0 %
+searches at events: calls 12, counted 128990452 (one call 261 … 28905852), bill 128990401, bill/counted 99 %
+  of these: start, small: calls 5, counted 9497 (one call 517 … 3025), bill 0, bill/counted 0 %
+  start, large: calls 5, counted 18535 (one call 1127 … 6693), bill 0, bill/counted 0 %
+  move, small: calls 6, counted 99154855 (one call 133 … 28905780), bill 0, bill/counted 0 %
+  move, large: calls 13, counted 29807514 (one call 50 … 9918549), bill 0, bill/counted 0 %
+first family: calls 1, counted 21424 (one call 21424 … 21424), bill 21441, bill/counted 100 %
+next families: calls 3, counted 11997465 (one call 6 … 11997452), bill 11997399, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 210; events with parts > whole: 0
+work 150680128, accounts 215266742, ratio 142 %, base of the last summand 35, least K 0
+== HonestTryR2
+n 16, events 16, S 2, points 5: generations 20 (11 small), terms 95 (large high 51, large low 9), events with two closings 3, starts 17, moves 24, shifts 20
+birth of the group: calls 1, counted 1423891 (one call 1423891 … 1423891), bill 5643243, bill/counted 396 %
+event at a small generation: calls 15, counted 23225583 (one call 177045 … 4509836), bill 92902200, bill/counted 399 %
+closing of a small generation: calls 7, counted 73304 (one call 8 … 36060), bill 293116, bill/counted 399 %
+births after a small closing: calls 7, counted 4688497 (one call 30264 … 2965559), bill 18753399, bill/counted 399 %
+event at a large generation: calls 22, counted 121841 (one call 231 … 23697), bill 486144, bill/counted 398 %
+closing of a large generation: calls 6, counted 322047 (one call 16905 … 77476), bill 1287812, bill/counted 399 %
+births after a large closing: calls 6, counted 709575 (one call 21122 … 214830), bill 2835447, bill/counted 399 %
+logs, events with a closing: calls 9, counted 167668 (one call 7876 … 33080), bill 167681, bill/counted 100 %
+logs, quiet events (last summand): calls 7, counted 381 (one call 48 … 62), bill 0, bill/counted 0 %
+searches at events: calls 16, counted 724892232 (one call 174 … 278713748), bill 724892158, bill/counted 99 %
+  of these: start, small: calls 9, counted 49472 (one call 88 … 39362), bill 0, bill/counted 0 %
+  start, large: calls 8, counted 68843 (one call 576 … 30940), bill 0, bill/counted 0 %
+  move, small: calls 8, counted 508579224 (one call 136 … 278713605), bill 0, bill/counted 0 %
+  move, large: calls 16, counted 216194619 (one call 52 … 71622169), bill 0, bill/counted 0 %
+first family: calls 1, counted 34069 (one call 34069 … 34069), bill 34078, bill/counted 100 %
+next families: calls 4, counted 225572055 (one call 8 … 118341208), bill 225571139, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 273; events with parts > whole: 0
+work 755625292, accounts 847261200, ratio 112 %, base of the last summand 39, least K 0
+== HonestTryR3
+n 20, events 12, S 2, points 15: generations 16 (9 small), terms 114 (large high 60, large low 7), events with two closings 1, starts 9, moves 26, shifts 8
+birth of the group: calls 1, counted 8615288 (one call 8615288 … 8615288), bill 34163598, bill/counted 396 %
+event at a small generation: calls 11, counted 28969237 (one call 261711 … 7741061), bill 115876820, bill/counted 399 %
+closing of a small generation: calls 5, counted 55683 (one call 8 … 19262), bill 222644, bill/counted 399 %
+births after a small closing: calls 5, counted 2635025 (one call 31654 … 1198005), bill 10539992, bill/counted 399 %
+event at a large generation: calls 24, counted 91396 (one call 348 … 17631), bill 363748, bill/counted 397 %
+closing of a large generation: calls 4, counted 295916 (one call 27461 … 187015), bill 1183312, bill/counted 399 %
+births after a large closing: calls 4, counted 498555 (one call 71953 … 253985), bill 1991835, bill/counted 399 %
+logs, events with a closing: calls 8, counted 151587 (one call 3772 … 60343), bill 151596, bill/counted 100 %
+logs, quiet events (last summand): calls 4, counted 237 (one call 51 … 62), bill 0, bill/counted 0 %
+searches at events: calls 12, counted 469385620 (one call 3257 … 121529215), bill 469385564, bill/counted 99 %
+  of these: start, small: calls 5, counted 34857 (one call 660 … 28262), bill 0, bill/counted 0 %
+  start, large: calls 4, counted 37388 (one call 1889 … 16867), bill 0, bill/counted 0 %
+  move, small: calls 6, counted 264853646 (one call 2599 … 121520024), bill 0, bill/counted 0 %
+  move, large: calls 20, counted 204459673 (one call 71 … 71531399), bill 0, bill/counted 0 %
+first family: calls 1, counted 54533 (one call 54533 … 54533), bill 54558, bill/counted 100 %
+next families: calls 3, counted 69817677 (one call 8 … 69789146), bill 69817329, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 233; events with parts > whole: 0
+work 510698777, accounts 633879109, ratio 124 %, base of the last summand 41, least K 0
+== HonestTryR4
+n 12, events 8, S 2, points 9: generations 13 (7 small), terms 58 (large high 33, large low 6), events with two closings 2, starts 8, moves 12, shifts 4
+birth of the group: calls 1, counted 4573341 (one call 4573341 … 4573341), bill 18160552, bill/counted 397 %
+event at a small generation: calls 8, counted 12795196 (one call 154817 … 3838828), bill 51180704, bill/counted 399 %
+closing of a small generation: calls 4, counted 11116 (one call 8 … 5772), bill 44416, bill/counted 399 %
+births after a small closing: calls 4, counted 77527 (one call 195 … 27980), bill 310060, bill/counted 399 %
+event at a large generation: calls 12, counted 60343640 (one call 613269 … 15577162), bill 241373864, bill/counted 399 %
+closing of a large generation: calls 4, counted 109023 (one call 6689 … 48165), bill 435820, bill/counted 399 %
+births after a large closing: calls 4, counted 1756040 (one call 28461 … 804716), bill 7022921, bill/counted 399 %
+logs, events with a closing: calls 5, counted 68332 (one call 3320 … 37397), bill 68340, bill/counted 100 %
+logs, quiet events (last summand): calls 3, counted 148 (one call 45 … 58), bill 0, bill/counted 0 %
+searches at events: calls 8, counted 57903217 (one call 208 … 30398759), bill 57903181, bill/counted 99 %
+  of these: start, small: calls 4, counted 2261 (one call 86 … 840), bill 0, bill/counted 0 %
+  start, large: calls 4, counted 8521 (one call 379 … 3980), bill 0, bill/counted 0 %
+  move, small: calls 4, counted 46686465 (one call 133 … 26409305), bill 0, bill/counted 0 %
+  move, large: calls 8, counted 11205934 (one call 72 … 7216014), bill 0, bill/counted 0 %
+first family: calls 1, counted 22008 (one call 22008 … 22008), bill 22025, bill/counted 100 %
+next families: calls 2, counted 38824927 (one call 7 … 38824920), bill 38824806, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 150; events with parts > whole: 0
+work 137637730, accounts 376499858, ratio 273 %, base of the last summand 27, least K 0
+== HonestTryR5
+n 12, events 14, S 2, points 9: generations 18 (9 small), terms 79 (large high 49, large low 9), events with two closings 3, starts 13, moves 16, shifts 0
+birth of the group: calls 1, counted 2379873 (one call 2379873 … 2379873), bill 9386680, bill/counted 394 %
+event at a small generation: calls 13, counted 12699293 (one call 141755 … 3814185), bill 50797080, bill/counted 399 %
+closing of a small generation: calls 6, counted 13884 (one call 8 … 8124), bill 55480, bill/counted 399 %
+births after a small closing: calls 6, counted 202033 (one call 22520 … 80312), bill 808060, bill/counted 399 %
+event at a large generation: calls 23, counted 65992 (one call 198 … 27027), bill 262824, bill/counted 398 %
+closing of a large generation: calls 7, counted 221411 (one call 19291 … 48479), bill 885240, bill/counted 399 %
+births after a large closing: calls 7, counted 454943 (one call 40504 … 95256), bill 1817162, bill/counted 399 %
+logs, events with a closing: calls 9, counted 129826 (one call 2926 … 37739), bill 129839, bill/counted 100 %
+logs, quiet events (last summand): calls 5, counted 241 (one call 35 … 58), bill 0, bill/counted 0 %
+searches at events: calls 14, counted 44840 (one call 1 … 23168), bill 44784, bill/counted 99 %
+  of these: start, small: calls 6, counted 5670 (one call 509 … 2474), bill 0, bill/counted 0 %
+  start, large: calls 7, counted 39098 (one call 513 … 14476), bill 0, bill/counted 0 %
+  move, small: calls 4, counted 4 (one call 1 … 1), bill 0, bill/counted 0 %
+  move, large: calls 12, counted 12 (one call 1 … 1), bill 0, bill/counted 0 %
+first family: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+next families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+openings of artificial families: calls 4, counted 4 (one call 1 … 1), bill 0, bill/counted 0 %
+glue of the events, in no account: 263; events with parts > whole: 0
+work 16212599, accounts 64187149, ratio 395 %, base of the last summand 39, least K 0
+== HonestTryR6
+n 8, events 10, S 2, points 6: generations 10 (6 small), terms 35 (large high 19, large low 4), events with two closings 2, starts 7, moves 11, shifts 6
+birth of the group: calls 1, counted 613685 (one call 613685 … 613685), bill 2396480, bill/counted 390 %
+event at a small generation: calls 8, counted 3876768 (one call 58384 … 1523395), bill 15507016, bill/counted 399 %
+closing of a small generation: calls 4, counted 2810 (one call 8 … 2786), bill 11208, bill/counted 398 %
+births after a small closing: calls 4, counted 110828 (one call 198 … 70752), bill 443264, bill/counted 399 %
+event at a large generation: calls 10, counted 9176 (one call 130 … 3014), bill 36240, bill/counted 394 %
+closing of a large generation: calls 3, counted 27132 (one call 4925 … 14612), bill 108372, bill/counted 399 %
+births after a large closing: calls 3, counted 43241 (one call 7792 … 17800), bill 172199, bill/counted 398 %
+logs, events with a closing: calls 5, counted 45085 (one call 3074 … 17346), bill 45092, bill/counted 100 %
+logs, quiet events (last summand): calls 5, counted 215 (one call 35 … 45), bill 0, bill/counted 0 %
+searches at events: calls 10, counted 15455076 (one call 177 … 11789107), bill 15455041, bill/counted 99 %
+  of these: start, small: calls 4, counted 2730 (one call 80 … 1664), bill 0, bill/counted 0 %
+  start, large: calls 3, counted 1413 (one call 360 … 536), bill 0, bill/counted 0 %
+  move, small: calls 4, counted 9214851 (one call 124 … 9213406), bill 0, bill/counted 0 %
+  move, large: calls 7, counted 6236047 (one call 50 … 2575698), bill 0, bill/counted 0 %
+first family: calls 1, counted 5745 (one call 5745 … 5745), bill 5754, bill/counted 100 %
+next families: calls 3, counted 3061756 (one call 7 … 3048703), bill 3061538, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 139; events with parts > whole: 0
+work 20184155, accounts 34174912, ratio 169 %, base of the last summand 28, least K 0
+== HonestTryR7
+n 8, events 10, S 2, points 6: generations 9 (5 small), terms 33 (large high 18, large low 4), events with two closings 3, starts 6, moves 12, shifts 4
+birth of the group: calls 1, counted 503671 (one call 503671 … 503671), bill 1956424, bill/counted 388 %
+event at a small generation: calls 8, counted 3408819 (one call 186912 … 881694), bill 13635228, bill/counted 399 %
+closing of a small generation: calls 3, counted 4199 (one call 8 … 4183), bill 16768, bill/counted 399 %
+births after a small closing: calls 3, counted 89705 (one call 20648 … 48388), bill 358784, bill/counted 399 %
+event at a large generation: calls 10, counted 6868 (one call 69 … 2411), bill 27032, bill/counted 393 %
+closing of a large generation: calls 3, counted 30913 (one call 4582 … 19683), bill 123488, bill/counted 399 %
+births after a large closing: calls 3, counted 37219 (one call 9326 … 17587), bill 148171, bill/counted 398 %
+logs, events with a closing: calls 3, counted 43664 (one call 11522 … 17018), bill 43670, bill/counted 100 %
+logs, quiet events (last summand): calls 7, counted 295 (one call 35 … 45), bill 0, bill/counted 0 %
+searches at events: calls 10, counted 7729748 (one call 139 … 5134934), bill 7729714, bill/counted 99 %
+  of these: start, small: calls 3, counted 2841 (one call 475 … 1877), bill 0, bill/counted 0 %
+  start, large: calls 3, counted 1286 (one call 325 … 513), bill 0, bill/counted 0 %
+  move, small: calls 5, counted 4623496 (one call 124 … 4620221), bill 0, bill/counted 0 %
+  move, large: calls 7, counted 3102091 (one call 34 … 1350278), bill 0, bill/counted 0 %
+first family: calls 1, counted 5761 (one call 5761 … 5761), bill 5770, bill/counted 100 %
+next families: calls 3, counted 1726227 (one call 6 … 1711359), bill 1726090, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 136; events with parts > whole: 0
+work 11855237, accounts 24039279, ratio 202 %, base of the last summand 28, least K 0
+== HonestTryR8
+n 8, events 14, S 2, points 4: generations 12 (7 small), terms 44 (large high 12, large low 5), events with two closings 1, starts 11, moves 14, shifts 6
+birth of the group: calls 1, counted 725234 (one call 725234 … 725234), bill 2877848, bill/counted 396 %
+event at a small generation: calls 11, counted 6892236 (one call 58664 … 1665768), bill 27568836, bill/counted 399 %
+closing of a small generation: calls 5, counted 24478 (one call 8 … 12816), bill 97836, bill/counted 399 %
+births after a small closing: calls 5, counted 1017054 (one call 198 … 534171), bill 4067735, bill/counted 399 %
+event at a large generation: calls 12, counted 10618 (one call 124 … 3658), bill 42072, bill/counted 396 %
+closing of a large generation: calls 4, counted 21981 (one call 2318 … 8174), bill 87796, bill/counted 399 %
+births after a large closing: calls 4, counted 59302 (one call 7650 … 24248), bill 236041, bill/counted 398 %
+logs, events with a closing: calls 8, counted 80261 (one call 735 … 21181), bill 80270, bill/counted 100 %
+logs, quiet events (last summand): calls 6, counted 227 (one call 32 … 45), bill 0, bill/counted 0 %
+searches at events: calls 14, counted 36548771 (one call 95 … 17793168), bill 36548721, bill/counted 99 %
+  of these: start, small: calls 6, counted 8201 (one call 80 … 5575), bill 0, bill/counted 0 %
+  start, large: calls 5, counted 6227 (one call 379 … 2154), bill 0, bill/counted 0 %
+  move, small: calls 6, counted 29213968 (one call 709 … 17791534), bill 0, bill/counted 0 %
+  move, large: calls 8, counted 7320325 (one call 91 … 2675469), bill 0, bill/counted 0 %
+first family: calls 1, counted 4355 (one call 4355 … 4355), bill 4356, bill/counted 100 %
+next families: calls 4, counted 8298221 (one call 6 … 8294015), bill 8298036, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 185; events with parts > whole: 0
+work 45380347, accounts 71607155, ratio 157 %, base of the last summand 34, least K 0
+== HonestTryR10
+n 8, events 24, S 2, points 6: generations 20 (11 small), terms 64 (large high 38, large low 9), events with two closings 5, starts 17, moves 27, shifts 27
+birth of the group: calls 1, counted 614209 (one call 614209 … 614209), bill 2398576, bill/counted 390 %
+event at a small generation: calls 20, counted 6481436 (one call 77034 … 1523395), bill 25925640, bill/counted 399 %
+closing of a small generation: calls 9, counted 2850 (one call 8 … 2786), bill 11348, bill/counted 398 %
+births after a small closing: calls 9, counted 310696 (one call 198 … 104706), bill 1242676, bill/counted 399 %
+event at a large generation: calls 24, counted 29175 (one call 86 … 4901), bill 115680, bill/counted 396 %
+closing of a large generation: calls 8, counted 67936 (one call 1864 … 14776), bill 271376, bill/counted 399 %
+births after a large closing: calls 8, counted 150338 (one call 3103 … 39606), bill 599252, bill/counted 398 %
+logs, events with a closing: calls 12, counted 116177 (one call 3072 … 17751), bill 116194, bill/counted 100 %
+logs, quiet events (last summand): calls 12, counted 500 (one call 35 … 45), bill 0, bill/counted 0 %
+searches at events: calls 24, counted 27746884 (one call 75 … 9213547), bill 27746799, bill/counted 99 %
+  of these: start, small: calls 9, counted 6509 (one call 80 … 1335), bill 0, bill/counted 0 %
+  start, large: calls 8, counted 8047 (one call 261 … 2567), bill 0, bill/counted 0 %
+  move, small: calls 11, counted 9218593 (one call 124 … 9213406), bill 0, bill/counted 0 %
+  move, large: calls 16, counted 18513650 (one call 52 … 4905946), bill 0, bill/counted 0 %
+first family: calls 1, counted 5761 (one call 5761 … 5761), bill 5770, bill/counted 100 %
+next families: calls 12, counted 15829465 (one call 8 … 4040738), bill 15828611, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 340; events with parts > whole: 0
+work 35520541, accounts 58427541, ratio 164 %, base of the last summand 56, least K 0
+== HonestTryR11
+n 8, events 24, S 2, points 3: generations 23 (12 small), terms 65 (large high 25, large low 11), events with two closings 3, starts 22, moves 21, shifts 18
+birth of the group: calls 1, counted 330476 (one call 330476 … 330476), bill 1309644, bill/counted 396 %
+event at a small generation: calls 21, counted 9204365 (one call 68692 … 1816019), bill 36817320, bill/counted 399 %
+closing of a small generation: calls 10, counted 28243 (one call 8 … 21810), bill 112888, bill/counted 399 %
+births after a small closing: calls 10, counted 1106642 (one call 198 … 719662), bill 4425967, bill/counted 399 %
+event at a large generation: calls 20, counted 19236 (one call 64 … 6032), bill 76356, bill/counted 396 %
+closing of a large generation: calls 10, counted 50403 (one call 1074 … 10704), bill 201300, bill/counted 399 %
+births after a large closing: calls 10, counted 119054 (one call 3348 … 19990), bill 474092, bill/counted 398 %
+logs, events with a closing: calls 17, counted 129939 (one call 735 … 20816), bill 129959, bill/counted 100 %
+logs, quiet events (last summand): calls 7, counted 279 (one call 32 … 45), bill 0, bill/counted 0 %
+searches at events: calls 24, counted 26380451 (one call 75 … 13968363), bill 26380362, bill/counted 99 %
+  of these: start, small: calls 11, counted 18102 (one call 80 … 9203), bill 0, bill/counted 0 %
+  start, large: calls 11, counted 14202 (one call 261 … 3648), bill 0, bill/counted 0 %
+  move, small: calls 11, counted 26347539 (one call 599 … 13968361), bill 0, bill/counted 0 %
+  move, large: calls 10, counted 519 (one call 33 … 73), bill 0, bill/counted 0 %
+first family: calls 1, counted 4323 (one call 4323 … 4323), bill 4324, bill/counted 100 %
+next families: calls 12, counted 6977585 (one call 6 … 3048816), bill 6977040, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 338; events with parts > whole: 0
+work 37369426, accounts 69927888, ratio 187 %, base of the last summand 53, least K 0
+== HonestTryR12
+n 8, events 24, S 2, points 6: generations 21 (12 small), terms 64 (large high 37, large low 9), events with two closings 2, starts 18, moves 26, shifts 20
+birth of the group: calls 1, counted 502754 (one call 502754 … 502754), bill 1952756, bill/counted 388 %
+event at a small generation: calls 20, counted 5922471 (one call 77462 … 881694), bill 23689788, bill/counted 399 %
+closing of a small generation: calls 10, counted 4255 (one call 8 … 4183), bill 16964, bill/counted 398 %
+births after a small closing: calls 10, counted 220584 (one call 198 … 49438), bill 882216, bill/counted 399 %
+event at a large generation: calls 24, counted 31986 (one call 62 … 6798), bill 127004, bill/counted 397 %
+closing of a large generation: calls 8, counted 75169 (one call 1902 … 29791), bill 300332, bill/counted 399 %
+births after a large closing: calls 8, counted 168156 (one call 3387 … 46645), bill 670431, bill/counted 398 %
+logs, events with a closing: calls 16, counted 114152 (one call 1999 … 20897), bill 114170, bill/counted 100 %
+logs, quiet events (last summand): calls 8, counted 350 (one call 35 … 45), bill 0, bill/counted 0 %
+searches at events: calls 24, counted 22212502 (one call 78 … 5190579), bill 22212416, bill/counted 99 %
+  of these: start, small: calls 10, counted 5231 (one call 80 … 1199), bill 0, bill/counted 0 %
+  start, large: calls 8, counted 12920 (one call 297 … 3451), bill 0, bill/counted 0 %
+  move, small: calls 10, counted 4630688 (one call 124 … 4620221), bill 0, bill/counted 0 %
+  move, large: calls 16, counted 17563577 (one call 50 … 5189326), bill 0, bill/counted 0 %
+first family: calls 1, counted 5891 (one call 5891 … 5891), bill 5900, bill/counted 100 %
+next families: calls 12, counted 30435048 (one call 7 … 15330634), bill 30434331, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 341; events with parts > whole: 0
+work 29252720, accounts 49966077, ratio 170 %, base of the last summand 56, least K 0
+== HonestTryR13
+n 8, events 24, S 2, points 4: generations 20 (13 small), terms 41 (large high 10, large low 7), events with two closings 3, starts 19, moves 25, shifts 22
+birth of the group: calls 1, counted 728163 (one call 728163 … 728163), bill 2892280, bill/counted 397 %
+event at a small generation: calls 24, counted 8714623 (one call 105526 … 2158187), bill 34858356, bill/counted 399 %
+closing of a small generation: calls 11, counted 9744 (one call 8 … 9664), bill 38904, bill/counted 399 %
+births after a small closing: calls 11, counted 334949 (one call 18109 … 73494), bill 1339462, bill/counted 399 %
+event at a large generation: calls 18, counted 7653 (one call 17 … 2478), bill 30180, bill/counted 394 %
+closing of a large generation: calls 6, counted 7620 (one call 3 … 2191), bill 30352, bill/counted 398 %
+births after a large closing: calls 6, counted 25520 (one call 892 … 9589), bill 101270, bill/counted 396 %
+logs, events with a closing: calls 14, counted 66197 (one call 775 … 9300), bill 66214, bill/counted 100 %
+logs, quiet events (last summand): calls 10, counted 411 (one call 32 … 45), bill 0, bill/counted 0 %
+searches at events: calls 24, counted 31897910 (one call 160 … 28321315), bill 31897823, bill/counted 99 %
+  of these: start, small: calls 12, counted 7952 (one call 455 … 1570), bill 0, bill/counted 0 %
+  start, large: calls 7, counted 2613 (one call 212 … 827), bill 0, bill/counted 0 %
+  move, small: calls 13, counted 28333287 (one call 124 … 28321313), bill 0, bill/counted 0 %
+  move, large: calls 12, counted 3553971 (one call 33 … 2078765), bill 0, bill/counted 0 %
+first family: calls 1, counted 8889 (one call 8889 … 8889), bill 8890, bill/counted 100 %
+next families: calls 12, counted 1790338 (one call 7 … 877333), bill 1789641, bill/counted 99 %
+openings of artificial families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+glue of the events, in no account: 331; events with parts > whole: 0
+work 41793121, accounts 71254841, ratio 170 %, base of the last summand 54, least K 0
+== HonestTryR14
+n 8, events 24, S 2, points 6: generations 21 (12 small), terms 77 (large high 44, large low 9), events with two closings 4, starts 18, moves 23, shifts 0
+birth of the group: calls 1, counted 544316 (one call 544316 … 544316), bill 2119004, bill/counted 389 %
+event at a small generation: calls 21, counted 7755792 (one call 68576 … 1018389), bill 31023052, bill/counted 399 %
+closing of a small generation: calls 10, counted 9836 (one call 8 … 5698), bill 39272, bill/counted 399 %
+births after a small closing: calls 10, counted 697130 (one call 198 … 425262), bill 2788376, bill/counted 399 %
+event at a large generation: calls 24, counted 39408 (one call 122 … 7604), bill 156500, bill/counted 397 %
+closing of a large generation: calls 8, counted 98156 (one call 6026 … 24795), bill 392200, bill/counted 399 %
+births after a large closing: calls 8, counted 216469 (one call 9643 … 53379), bill 863239, bill/counted 398 %
+logs, events with a closing: calls 14, counted 151418 (one call 1999 … 22659), bill 151436, bill/counted 100 %
+logs, quiet events (last summand): calls 10, counted 430 (one call 35 … 45), bill 0, bill/counted 0 %
+searches at events: calls 24, counted 24722 (one call 1 … 5756), bill 24639, bill/counted 99 %
+  of these: start, small: calls 10, counted 11384 (one call 80 … 5751), bill 0, bill/counted 0 %
+  start, large: calls 8, counted 13232 (one call 307 … 3364), bill 0, bill/counted 0 %
+  move, small: calls 9, counted 9 (one call 1 … 1), bill 0, bill/counted 0 %
+  move, large: calls 14, counted 14 (one call 1 … 1), bill 0, bill/counted 0 %
+first family: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+next families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+openings of artificial families: calls 13, counted 13 (one call 1 … 1), bill 0, bill/counted 0 %
+glue of the events, in no account: 347; events with parts > whole: 0
+work 9538024, accounts 37557718, ratio 393 %, base of the last summand 56, least K 0
+== HonestTryR15
+n 8, events 24, S 2, points 3: generations 21 (12 small), terms 59 (large high 27, large low 9), events with two closings 2, starts 20, moves 23, shifts 0
+birth of the group: calls 1, counted 400301 (one call 400301 … 400301), bill 1588936, bill/counted 396 %
+event at a small generation: calls 22, counted 6393305 (one call 68758 … 893560), bill 25573100, bill/counted 399 %
+closing of a small generation: calls 10, counted 19494 (one call 8 … 10436), bill 77908, bill/counted 399 %
+births after a small closing: calls 10, counted 707778 (one call 198 … 441393), bill 2830682, bill/counted 399 %
+event at a large generation: calls 20, counted 27142 (one call 63 … 5891), bill 107904, bill/counted 397 %
+closing of a large generation: calls 8, counted 56184 (one call 4714 … 11198), bill 224456, bill/counted 399 %
+births after a large closing: calls 8, counted 137954 (one call 7299 … 25498), bill 549620, bill/counted 398 %
+logs, events with a closing: calls 16, counted 127555 (one call 735 … 16072), bill 127573, bill/counted 100 %
+logs, quiet events (last summand): calls 8, counted 324 (one call 32 … 45), bill 0, bill/counted 0 %
+searches at events: calls 24, counted 23239 (one call 1 … 7094), bill 23152, bill/counted 99 %
+  of these: start, small: calls 11, counted 12649 (one call 80 … 7091), bill 0, bill/counted 0 %
+  start, large: calls 9, counted 10480 (one call 276 … 2162), bill 0, bill/counted 0 %
+  move, small: calls 11, counted 11 (one call 1 … 1), bill 0, bill/counted 0 %
+  move, large: calls 12, counted 12 (one call 1 … 1), bill 0, bill/counted 0 %
+first family: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+next families: calls 0, counted 0 (one call 0 … 0), bill 0, bill/counted 0 %
+openings of artificial families: calls 13, counted 13 (one call 1 … 1), bill 0, bill/counted 0 %
+glue of the events, in no account: 335; events with parts > whole: 0
+work 7893611, accounts 31103331, ratio 394 %, base of the last summand 53, least K 0
+== STestRun-0
+bug 0: one by one { boxes := 13500,
+  passed := 11191,
+  nonzero := 466,
+  apart := 22,
+  partly := 326,
+  mixed := 17,
+  flagged := 2309,
+  spare := 558,
+  wrong := 0 }; lists { boxes := 24000,
+  passed := 23836,
+  nonzero := 1720,
+  apart := 102,
+  partly := 20,
+  mixed := 8,
+  flagged := 164,
+  spare := 28,
+  wrong := 0 }; wrong point lists 0; fixed example [(true, 0), (true, 0)]
+== STestRun-1
+bug 1: one by one { boxes := 13500,
+  passed := 11194,
+  nonzero := 469,
+  apart := 22,
+  partly := 326,
+  mixed := 17,
+  flagged := 2306,
+  spare := 555,
+  wrong := 0 }; lists { boxes := 24000,
+  passed := 23836,
+  nonzero := 1720,
+  apart := 102,
+  partly := 20,
+  mixed := 8,
+  flagged := 164,
+  spare := 28,
+  wrong := 0 }; wrong point lists 0; fixed example [(true, 45), (true, 0)]
+== STestRun-2
+bug 2: one by one { boxes := 13500,
+  passed := 11236,
+  nonzero := 466,
+  apart := 22,
+  partly := 326,
+  mixed := 17,
+  flagged := 2264,
+  spare := 513,
+  wrong := 0 }; lists { boxes := 24000,
+  passed := 23841,
+  nonzero := 1720,
+  apart := 102,
+  partly := 20,
+  mixed := 8,
+  flagged := 159,
+  spare := 23,
+  wrong := 0 }; wrong point lists 0; fixed example [(true, 0), (true, 45)]
+== STestRun-3
+bug 3: one by one { boxes := 13500,
+  passed := 12067,
+  nonzero := 472,
+  apart := 22,
+  partly := 468,
+  mixed := 17,
+  flagged := 1433,
+  spare := 0,
+  wrong := 318 }; lists { boxes := 24000,
+  passed := 23930,
+  nonzero := 1144,
+  apart := 102,
+  partly := 20,
+  mixed := 8,
+  flagged := 70,
+  spare := 0,
+  wrong := 644 }; wrong point lists 70; fixed example [(true, 45), (true, 45)]
+== STestRun-4
+bug 4: one by one { boxes := 13500,
+  passed := 11530,
+  nonzero := 466,
+  apart := 22,
+  partly := 404,
+  mixed := 17,
+  flagged := 1970,
+  spare := 309,
+  wrong := 90 }; lists { boxes := 24000,
+  passed := 23865,
+  nonzero := 1569,
+  apart := 102,
+  partly := 20,
+  mixed := 8,
+  flagged := 135,
+  spare := 16,
+  wrong := 168 }; wrong point lists 20; fixed example [(true, 0), (true, 0)]
+== STestRun-5
+bug 5: one by one { boxes := 13500,
+  passed := 11088,
+  nonzero := 284,
+  apart := 22,
+  partly := 330,
+  mixed := 13,
+  flagged := 2412,
+  spare := 665,
+  wrong := 79 }; lists { boxes := 24000,
+  passed := 23808,
+  nonzero := 1316,
+  apart := 102,
+  partly := 20,
+  mixed := 8,
+  flagged := 192,
+  spare := 56,
+  wrong := 376 }; wrong point lists 67; fixed example [(true, 15), (true, 15)]
+== STestRawRun-0
+bug 0: products 100; one by one { boxes := 22500,
+  passed := 9879,
+  nonzero := 7391,
+  apart := 1341,
+  partly := 0,
+  mixed := 0,
+  flagged := 12621,
+  spare := 2121,
+  wrong := 0 }; lists { boxes := 16000,
+  passed := 15439,
+  nonzero := 12348,
+  apart := 2291,
+  partly := 0,
+  mixed := 0,
+  flagged := 561,
+  spare := 121,
+  wrong := 0 }; raw factor { same := 10449, edge := 395, legs := 18, odd := 0, fails := 422, steps := 12186806, price := 99972432, bad := 0 }; fixed example [0, 0, 0, 0]
+== STestRawRun-1
+bug 1: products 100; one by one { boxes := 22500,
+  passed := 9983,
+  nonzero := 7468,
+  apart := 1359,
+  partly := 0,
+  mixed := 0,
+  flagged := 12517,
+  spare := 2121,
+  wrong := 104 }; lists { boxes := 16000,
+  passed := 15450,
+  nonzero := 12331,
+  apart := 2295,
+  partly := 0,
+  mixed := 0,
+  flagged := 550,
+  spare := 121,
+  wrong := 118 }; raw factor { same := 10527, edge := 395, legs := 18, odd := 0, fails := 344, steps := 12174966, price := 99972432, bad := 0 }; fixed example [0, 0, 0, 0]
+== STestRawRun-2
+bug 2: products 100; one by one { boxes := 22500,
+  passed := 10060,
+  nonzero := 7518,
+  apart := 1353,
+  partly := 0,
+  mixed := 0,
+  flagged := 12440,
+  spare := 2049,
+  wrong := 109 }; lists { boxes := 16000,
+  passed := 15460,
+  nonzero := 12353,
+  apart := 2291,
+  partly := 0,
+  mixed := 0,
+  flagged := 540,
+  spare := 111,
+  wrong := 107 }; raw factor { same := 10525, edge := 395, legs := 8, odd := 0, fails := 346, steps := 12177366, price := 99972432, bad := 0 }; fixed example [0, 0, 0, 0]
+== STestRawRun-3
+bug 3: products 100; one by one { boxes := 22500,
+  passed := 10240,
+  nonzero := 7671,
+  apart := 1371,
+  partly := 0,
+  mixed := 0,
+  flagged := 12260,
+  spare := 1989,
+  wrong := 229 }; lists { boxes := 16000,
+  passed := 15483,
+  nonzero := 12348,
+  apart := 2295,
+  partly := 0,
+  mixed := 0,
+  flagged := 517,
+  spare := 103,
+  wrong := 258 }; raw factor { same := 10625, edge := 395, legs := 0, odd := 0, fails := 246, steps := 12165526, price := 99972432, bad := 0 }; fixed example [45, 9, 45, 9]
+== STestRawRun-4
+bug 4: products 100; one by one { boxes := 22500,
+  passed := 9894,
+  nonzero := 7406,
+  apart := 1356,
+  partly := 0,
+  mixed := 0,
+  flagged := 12606,
+  spare := 2121,
+  wrong := 15 }; lists { boxes := 16000,
+  passed := 15441,
+  nonzero := 12350,
+  apart := 2293,
+  partly := 0,
+  mixed := 0,
+  flagged := 559,
+  spare := 121,
+  wrong := 15 }; raw factor { same := 10449, edge := 405, legs := 18, odd := 0, fails := 412, steps := 12186502, price := 99972432, bad := 0 }; fixed example [0, 0, 0, 0]
+== STestRawRun-5
+bug 5: products 100; one by one { boxes := 22500,
+  passed := 9980,
+  nonzero := 7432,
+  apart := 1372,
+  partly := 0,
+  mixed := 0,
+  flagged := 12520,
+  spare := 2121,
+  wrong := 101 }; lists { boxes := 16000,
+  passed := 15455,
+  nonzero := 12225,
+  apart := 2293,
+  partly := 0,
+  mixed := 0,
+  flagged := 545,
+  spare := 121,
+  wrong := 175 }; raw factor { same := 10449, edge := 395, legs := 18, odd := 0, fails := 335, steps := 12186284, price := 99972432, bad := 0 }; fixed example [0, 0, 0, 0]
+== STestRawRun-6
+bug 6: products 100; one by one { boxes := 22500,
+  passed := 9992,
+  nonzero := 7456,
+  apart := 1341,
+  partly := 0,
+  mixed := 0,
+  flagged := 12508,
+  spare := 2076,
+  wrong := 68 }; lists { boxes := 16000,
+  passed := 15450,
+  nonzero := 12326,
+  apart := 2291,
+  partly := 0,
+  mixed := 0,
+  flagged := 550,
+  spare := 116,
+  wrong := 60 }; raw factor { same := 8653, edge := 365, legs := 13, odd := 0, fails := 377, steps := 10005296, price := 94529904, bad := 0 }; fixed example [45, 6, 45, 6]
+== RTryLayer-0
+error 0 seed 1: (0, (40, (3, (2, 3))))
+error 0 seed 2: (0, (60, (3, (2, 6))))
+error 0 seed 3: (0, (30, (3, (2, 2))))
+error 0 seed 4: (0, (60, (3, (2, 0))))
+error 0 seed 5: (0, (135, (3, (2, 2))))
+error 0 seed 6: (0, (60, (3, (2, 5))))
+error 0 seed 7: (0, (160, (3, (2, 2))))
+error 0 seed 8: (0, (180, (3, (2, 4))))
+error 0 seed 9: (0, (75, (3, (2, 5))))
+error 0 seed 10: (0, (150, (3, (2, 2))))
+error 0 seed 11: (0, (225, (3, (2, 3))))
+error 0 seed 12: (0, (20, (3, (2, 2))))
+error 0 seed 13: (0, (0, (0, (0, 0))))
+error 0 seed 14: (0, (60, (3, (2, 4))))
+error 0 seed 15: (0, (30, (3, (2, 0))))
+error 0 seed 16: (0, (90, (3, (2, 6))))
+error 0 seed 17: (0, (90, (3, (2, 6))))
+error 0 seed 18: (0, (60, (3, (2, 4))))
+error 0 seed 19: (0, (120, (3, (2, 6))))
+error 0 seed 20: (0, (180, (3, (2, 2))))
+error 0 seed 21: (0, (75, (3, (2, 1))))
+error 0 seed 22: (0, (150, (3, (2, 10))))
+error 0 seed 23: (0, (150, (3, (2, 2))))
+error 0 seed 24: (0, (30, (3, (2, 7))))
+== RTryLayer-1
+error 1 seed 1: (0, (40, (3, (2, 3))))
+error 1 seed 2: (12, (60, (3, (2, 6))))
+error 1 seed 3: (6, (30, (3, (2, 2))))
+error 1 seed 4: (0, (60, (3, (2, 0))))
+error 1 seed 5: (0, (135, (3, (2, 2))))
+error 1 seed 6: (0, (60, (3, (2, 5))))
+error 1 seed 7: (0, (160, (3, (2, 2))))
+error 1 seed 8: (10, (180, (3, (2, 4))))
+error 1 seed 9: (20, (75, (3, (2, 5))))
+error 1 seed 10: (0, (150, (3, (2, 2))))
+error 1 seed 11: (0, (225, (3, (2, 3))))
+error 1 seed 12: (8, (20, (3, (2, 2))))
+error 1 seed 13: (0, (0, (0, (0, 0))))
+error 1 seed 14: (0, (60, (3, (2, 4))))
+error 1 seed 15: (0, (30, (3, (2, 0))))
+error 1 seed 16: (4, (90, (3, (2, 6))))
+error 1 seed 17: (24, (90, (3, (2, 6))))
+error 1 seed 18: (0, (60, (3, (2, 4))))
+error 1 seed 19: (16, (120, (3, (2, 6))))
+error 1 seed 20: (0, (180, (3, (2, 2))))
+error 1 seed 21: (0, (75, (3, (2, 1))))
+error 1 seed 22: (4, (150, (3, (2, 10))))
+error 1 seed 23: (0, (150, (3, (2, 2))))
+error 1 seed 24: (2, (30, (3, (2, 7))))
+== RTryLayer-2
+error 2 seed 1: (0, (40, (3, (2, 3))))
+error 2 seed 2: (6, (60, (3, (2, 6))))
+error 2 seed 3: (2, (30, (3, (2, 2))))
+error 2 seed 4: (0, (60, (3, (2, 0))))
+error 2 seed 5: (0, (135, (3, (2, 2))))
+error 2 seed 6: (0, (60, (3, (2, 5))))
+error 2 seed 7: (3, (160, (3, (2, 2))))
+error 2 seed 8: (10, (180, (3, (2, 4))))
+error 2 seed 9: (4, (75, (3, (2, 5))))
+error 2 seed 10: (0, (150, (3, (2, 2))))
+error 2 seed 11: (0, (225, (3, (2, 3))))
+error 2 seed 12: (4, (20, (3, (2, 2))))
+error 2 seed 13: (0, (0, (0, (0, 0))))
+error 2 seed 14: (9, (60, (3, (2, 4))))
+error 2 seed 15: (0, (30, (3, (2, 0))))
+error 2 seed 16: (2, (90, (3, (2, 6))))
+error 2 seed 17: (12, (90, (3, (2, 6))))
+error 2 seed 18: (0, (60, (3, (2, 4))))
+error 2 seed 19: (16, (120, (3, (2, 6))))
+error 2 seed 20: (0, (180, (3, (2, 2))))
+error 2 seed 21: (0, (75, (3, (2, 1))))
+error 2 seed 22: (5, (150, (3, (2, 10))))
+error 2 seed 23: (0, (150, (3, (2, 2))))
+error 2 seed 24: (6, (30, (3, (2, 7))))
+== RTryLayer-3
+error 3 seed 1: (0, (40, (3, (2, 3))))
+error 3 seed 2: (24, (60, (3, (2, 6))))
+error 3 seed 3: (6, (30, (3, (2, 2))))
+error 3 seed 4: (0, (60, (3, (2, 0))))
+error 3 seed 5: (0, (135, (3, (2, 2))))
+error 3 seed 6: (0, (60, (3, (2, 5))))
+error 3 seed 7: (8, (160, (3, (2, 2))))
+error 3 seed 8: (6, (180, (3, (2, 4))))
+error 3 seed 9: (20, (75, (3, (2, 5))))
+error 3 seed 10: (0, (150, (3, (2, 2))))
+error 3 seed 11: (0, (225, (3, (2, 3))))
+error 3 seed 12: (8, (20, (3, (2, 2))))
+error 3 seed 13: (0, (0, (0, (0, 0))))
+error 3 seed 14: (12, (60, (3, (2, 4))))
+error 3 seed 15: (0, (30, (3, (2, 0))))
+error 3 seed 16: (4, (90, (3, (2, 6))))
+error 3 seed 17: (36, (90, (3, (2, 6))))
+error 3 seed 18: (0, (60, (3, (2, 4))))
+error 3 seed 19: (32, (120, (3, (2, 6))))
+error 3 seed 20: (0, (180, (3, (2, 2))))
+error 3 seed 21: (0, (75, (3, (2, 1))))
+error 3 seed 22: (8, (150, (3, (2, 10))))
+error 3 seed 23: (0, (150, (3, (2, 2))))
+error 3 seed 24: (4, (30, (3, (2, 7))))
+== RTryLayer-4
+error 4 seed 1: (0, (40, (3, (2, 3))))
+error 4 seed 2: (15, (60, (3, (2, 6))))
+error 4 seed 3: (5, (30, (3, (2, 2))))
+error 4 seed 4: (20, (60, (3, (2, 0))))
+error 4 seed 5: (6, (135, (3, (2, 2))))
+error 4 seed 6: (10, (60, (3, (2, 5))))
+error 4 seed 7: (20, (160, (3, (2, 2))))
+error 4 seed 8: (27, (180, (3, (2, 4))))
+error 4 seed 9: (29, (75, (3, (2, 5))))
+error 4 seed 10: (28, (150, (3, (2, 2))))
+error 4 seed 11: (49, (225, (3, (2, 3))))
+error 4 seed 12: (5, (20, (3, (2, 2))))
+error 4 seed 13: (0, (0, (0, (0, 0))))
+error 4 seed 14: (15, (60, (3, (2, 4))))
+error 4 seed 15: (10, (30, (3, (2, 0))))
+error 4 seed 16: (14, (90, (3, (2, 6))))
+error 4 seed 17: (30, (90, (3, (2, 6))))
+error 4 seed 18: (21, (60, (3, (2, 4))))
+error 4 seed 19: (29, (120, (3, (2, 6))))
+error 4 seed 20: (31, (180, (3, (2, 2))))
+error 4 seed 21: (29, (75, (3, (2, 1))))
+error 4 seed 22: (45, (150, (3, (2, 10))))
+error 4 seed 23: (39, (150, (3, (2, 2))))
+error 4 seed 24: (0, (30, (3, (2, 7))))
+== RTryLayer-5
+error 5 seed 1: (0, (40, (3, (2, 3))))
+error 5 seed 2: (0, (60, (3, (2, 6))))
+error 5 seed 3: (0, (30, (3, (2, 2))))
+error 5 seed 4: (18, (60, (3, (2, 0))))
+error 5 seed 5: (3, (135, (3, (2, 2))))
+error 5 seed 6: (1, (60, (3, (2, 5))))
+error 5 seed 7: (6, (160, (3, (2, 2))))
+error 5 seed 8: (9, (180, (3, (2, 4))))
+error 5 seed 9: (9, (75, (3, (2, 5))))
+error 5 seed 10: (20, (150, (3, (2, 2))))
+error 5 seed 11: (12, (225, (3, (2, 3))))
+error 5 seed 12: (0, (20, (3, (2, 2))))
+error 5 seed 13: (0, (0, (0, (0, 0))))
+error 5 seed 14: (6, (60, (3, (2, 4))))
+error 5 seed 15: (0, (30, (3, (2, 0))))
+error 5 seed 16: (0, (90, (3, (2, 6))))
+error 5 seed 17: (9, (90, (3, (2, 6))))
+error 5 seed 18: (0, (60, (3, (2, 4))))
+error 5 seed 19: (16, (120, (3, (2, 6))))
+error 5 seed 20: (24, (180, (3, (2, 2))))
+error 5 seed 21: (12, (75, (3, (2, 1))))
+error 5 seed 22: (17, (150, (3, (2, 10))))
+error 5 seed 23: (20, (150, (3, (2, 2))))
+error 5 seed 24: (3, (30, (3, (2, 7))))
+== PCellRun
+[(0, 66), (0, 504), (0, 1558), (0, 30), (0, 252), (0, 56), (0, 33), (0, 28)]
+[(0, 52), (0, 448), (0, 1640), (0, 44), (0, 304), (0, 30), (0, 25), (0, 24)]
+[(4, 48), (36, 280), (12, 790), (0, 0), (24, 168), (8, 42), (0, 20), (0, 14)]
+== TRunAll
+lostT, changedT: { runs := 4000,
+  wrong := 0,
+  boxes := 7694,
+  flags := 1696,
+  needless := 770,
+  nonzero := 139,
+  full := 4167,
+  first := 5789,
+  last := 4187,
+  crossings := 5940,
+  triangles := 1446,
+  splits := 978,
+  cancel := 1253,
+  badList := 0 }
+{ runs := 1500,
+  wrong := 0,
+  boxes := 2871,
+  flags := 1031,
+  needless := 429,
+  nonzero := 79,
+  full := 4432,
+  first := 4395,
+  last := 3563,
+  crossings := 6057,
+  triangles := 927,
+  splits := 615,
+  cancel := 699,
+  badList := 0 }
+mutant 1: wrong answers in 43 runs, wrong lists in 0 runs of 1500
+mutant 2: wrong answers in 47 runs, wrong lists in 0 runs of 1500
+mutant 3: wrong answers in 25 runs, wrong lists in 0 runs of 1500
+mutant 4: wrong answers in 23 runs, wrong lists in 0 runs of 1500
+mutant 5: wrong answers in 21 runs, wrong lists in 648 runs of 1500
+mutant 6: wrong answers in 161 runs, wrong lists in 204 runs of 1500
+mutant 7: wrong answers in 33 runs, wrong lists in 404 runs of 1500
+mutant 8: wrong answers in 20 runs, wrong lists in 0 runs of 1500
+cellT, twoT: { runs := 4000,
+  boxes := 12019,
+  wrong := 0,
+  nonzero := 2366,
+  flags := 968,
+  needless := 375,
+  apart := 3400,
+  pairs := 12019,
+  wrongPairs := 0,
+  missing := 6016,
+  contacts := 90136 }
+mutant 11: wrong boxes 813 of 4559, wrong pairs 1142 of 4559
+mutant 12: wrong boxes 544 of 4559, wrong pairs 1135 of 4559
+mutant 13: wrong boxes 0 of 4559, wrong pairs 4261 of 4559
+mutant 14: wrong boxes 0 of 4559, wrong pairs 12 of 4559
+== answers-low
+seed 1, n 8, events 4, bad 0, layers 3: generations 5 (3 small), high cells 0, small high 0, low cells 2, adoptions 0, openings after the birth 1, families 0
+ask: small flat 200 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 100 (wrong 0), low cell through artificial names 60 (wrong 0)
+seed 2, n 8, events 4, bad 0, layers 3: generations 5 (3 small), high cells 0, small high 0, low cells 2, adoptions 0, openings after the birth 2, families 0
+ask: small flat 200 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 120 (wrong 0), low cell through artificial names 40 (wrong 0)
+  0 state _ ms, high cells 0, terms 3
+  0 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 25 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 20 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 3
+  1 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 50 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 20 (wrong 0), low cell through artificial names 20 (wrong 0)
+  2 state _ ms, high cells 0, terms 3
+  2 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 100 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 40 (wrong 0), low cell through artificial names 40 (wrong 0)
+  3 state _ ms, high cells 0, terms 3
+  3 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 150 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 80 (wrong 0), low cell through artificial names 40 (wrong 0)
+  4 state _ ms, high cells 0, terms 4
+  4 exterior _ ms, high cells 0, terms 4
+  so far, ask: small flat 200 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 100 (wrong 0), low cell through artificial names 60 (wrong 0)
+  0 state _ ms, high cells 0, terms 5
+  0 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 25 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 20 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 5
+  1 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 75 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 40 (wrong 0), low cell through artificial names 20 (wrong 0)
+  2 state _ ms, high cells 0, terms 5
+  2 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 125 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 80 (wrong 0), low cell through artificial names 20 (wrong 0)
+  3 state _ ms, high cells 0, terms 6
+  3 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 175 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 100 (wrong 0), low cell through artificial names 40 (wrong 0)
+  4 state _ ms, high cells 0, terms 6
+  4 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 200 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 120 (wrong 0), low cell through artificial names 40 (wrong 0)
+== answers-low-10
+seed 1, n 10, events 5, bad 0, layers 3: generations 6 (4 small), high cells 0, small high 0, low cells 2, adoptions 0, openings after the birth 2, families 0
+ask: small flat 324 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 180 (wrong 0), low cell through artificial names 90 (wrong 0)
+seed 2, n 10, events 5, bad 0, layers 3: generations 9 (4 small), high cells 4, small high 0, low cells 5, adoptions 10, openings after the birth 3, families 0
+ask: small flat 216 (wrong 0), small high 0 (wrong 0), high cell 34 (wrong 0), low cell at an opening 169 (wrong 0), low cell through artificial names 109 (wrong 0)
+  0 state _ ms, high cells 0, terms 5
+  0 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 36 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 30 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 5
+  1 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 108 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 60 (wrong 0), low cell through artificial names 30 (wrong 0)
+  2 state _ ms, high cells 0, terms 5
+  2 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 144 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 90 (wrong 0), low cell through artificial names 30 (wrong 0)
+  3 state _ ms, high cells 0, terms 6
+  3 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 216 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 120 (wrong 0), low cell through artificial names 60 (wrong 0)
+  4 state _ ms, high cells 0, terms 6
+  4 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 252 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 150 (wrong 0), low cell through artificial names 60 (wrong 0)
+  5 state _ ms, high cells 0, terms 8
+  5 exterior _ ms, high cells 0, terms 8
+  so far, ask: small flat 324 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 180 (wrong 0), low cell through artificial names 90 (wrong 0)
+  0 state _ ms, high cells 3, terms 8
+  0 exterior _ ms, high cells 3, terms 8
+  so far, ask: small flat 27 (wrong 0), small high 0 (wrong 0), high cell 7 (wrong 0), low cell at an opening 32 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 3, terms 8
+  1 exterior _ ms, high cells 3, terms 8
+  so far, ask: small flat 54 (wrong 0), small high 0 (wrong 0), high cell 14 (wrong 0), low cell at an opening 32 (wrong 0), low cell through artificial names 32 (wrong 0)
+  2 state _ ms, high cells 3, terms 8
+  2 exterior _ ms, high cells 3, terms 8
+  so far, ask: small flat 81 (wrong 0), small high 0 (wrong 0), high cell 17 (wrong 0), low cell at an opening 68 (wrong 0), low cell through artificial names 32 (wrong 0)
+  3 state _ ms, high cells 4, terms 11
+  3 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 135 (wrong 0), small high 0 (wrong 0), high cell 27 (wrong 0), low cell at an opening 130 (wrong 0), low cell through artificial names 38 (wrong 0)
+  4 state _ ms, high cells 4, terms 12
+  4 exterior _ ms, high cells 4, terms 12
+  so far, ask: small flat 189 (wrong 0), small high 0 (wrong 0), high cell 34 (wrong 0), low cell at an opening 139 (wrong 0), low cell through artificial names 100 (wrong 0)
+  5 state _ ms, high cells 4, terms 13
+  5 exterior _ ms, high cells 4, terms 13
+  so far, ask: small flat 216 (wrong 0), small high 0 (wrong 0), high cell 34 (wrong 0), low cell at an opening 169 (wrong 0), low cell through artificial names 109 (wrong 0)
+== answers-low-bad3
+seed 1, n 10, events 5, bad 3, layers 3: generations 6 (4 small), high cells 0, small high 0, low cells 2, adoptions 0, openings after the birth 2, families 0
+ask: small flat 324 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 180 (wrong 15), low cell through artificial names 90 (wrong 5)
+  FIRST WRONG: seed 1, now 2, date 2, x 0, j 6: answer 2, true 1, term 0 (0, (5, (6, 10))), first points [(1, 7), (4, 10), (5, 1), (6, 6), (7, 5), (8, 8), (9, 4), (10, 3)], events [((9, 4), false), ((5, 1), false)]
+  0 state _ ms, high cells 0, terms 5
+  0 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 36 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 30 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 5
+  1 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 108 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 60 (wrong 0), low cell through artificial names 30 (wrong 0)
+  2 state _ ms, high cells 0, terms 5
+  2 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 144 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 90 (wrong 5), low cell through artificial names 30 (wrong 0)
+  FIRST WRONG: seed 1, now 2, date 2, x 0, j 6: answer 2, true 1, term 0 (0, (5, (6, 10))), first points [(1, 7), (4, 10), (5, 1), (6, 6), (7, 5), (8, 8), (9, 4), (10, 3)], events [((9, 4), false), ((5, 1), false)]
+  3 state _ ms, high cells 0, terms 6
+  3 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 216 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 120 (wrong 10), low cell through artificial names 60 (wrong 5)
+  FIRST WRONG: seed 1, now 2, date 2, x 0, j 6: answer 2, true 1, term 0 (0, (5, (6, 10))), first points [(1, 7), (4, 10), (5, 1), (6, 6), (7, 5), (8, 8), (9, 4), (10, 3)], events [((9, 4), false), ((5, 1), false)]
+  4 state _ ms, high cells 0, terms 6
+  4 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 252 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 150 (wrong 10), low cell through artificial names 60 (wrong 5)
+  FIRST WRONG: seed 1, now 2, date 2, x 0, j 6: answer 2, true 1, term 0 (0, (5, (6, 10))), first points [(1, 7), (4, 10), (5, 1), (6, 6), (7, 5), (8, 8), (9, 4), (10, 3)], events [((9, 4), false), ((5, 1), false)]
+  5 state _ ms, high cells 0, terms 8
+  5 exterior _ ms, high cells 0, terms 8
+  so far, ask: small flat 324 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 180 (wrong 15), low cell through artificial names 90 (wrong 5)
+  FIRST WRONG: seed 1, now 2, date 2, x 0, j 6: answer 2, true 1, term 0 (0, (5, (6, 10))), first points [(1, 7), (4, 10), (5, 1), (6, 6), (7, 5), (8, 8), (9, 4), (10, 3)], events [((9, 4), false), ((5, 1), false)]
+== answers-high
+seed 1, n 8, events 4, bad 0, layers 8: generations 5 (3 small), high cells 1, small high 0, low cells 2, adoptions 2, openings after the birth 0, families 0
+ask: small flat 175 (wrong 0), small high 0 (wrong 0), high cell 48 (wrong 0), low cell at an opening 44 (wrong 0), low cell through artificial names 48 (wrong 0)
+  0 state _ ms, high cells 1, terms 6
+  0 exterior _ ms, high cells 1, terms 6
+  so far, ask: small flat 25 (wrong 0), small high 0 (wrong 0), high cell 8 (wrong 0), low cell at an opening 12 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 1, terms 6
+  1 exterior _ ms, high cells 1, terms 6
+  so far, ask: small flat 50 (wrong 0), small high 0 (wrong 0), high cell 16 (wrong 0), low cell at an opening 12 (wrong 0), low cell through artificial names 12 (wrong 0)
+  2 state _ ms, high cells 1, terms 6
+  2 exterior _ ms, high cells 1, terms 6
+  so far, ask: small flat 100 (wrong 0), small high 0 (wrong 0), high cell 32 (wrong 0), low cell at an opening 24 (wrong 0), low cell through artificial names 24 (wrong 0)
+  3 state _ ms, high cells 1, terms 7
+  3 exterior _ ms, high cells 1, terms 7
+  so far, ask: small flat 150 (wrong 0), small high 0 (wrong 0), high cell 48 (wrong 0), low cell at an opening 24 (wrong 0), low cell through artificial names 48 (wrong 0)
+  4 state _ ms, high cells 1, terms 7
+  4 exterior _ ms, high cells 1, terms 7
+  so far, ask: small flat 175 (wrong 0), small high 0 (wrong 0), high cell 48 (wrong 0), low cell at an opening 44 (wrong 0), low cell through artificial names 48 (wrong 0)
+== answers-high-10
+seed 1, n 10, events 5, bad 0, layers 10: generations 8 (4 small), high cells 5, small high 0, low cells 4, adoptions 3, openings after the birth 1, families 0
+ask: small flat 270 (wrong 0), small high 0 (wrong 0), high cell 158 (wrong 0), low cell at an opening 119 (wrong 0), low cell through artificial names 113 (wrong 0)
+  0 state _ ms, high cells 4, terms 11
+  0 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 27 (wrong 0), small high 0 (wrong 0), high cell 17 (wrong 0), low cell at an opening 22 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 4, terms 11
+  1 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 81 (wrong 0), small high 0 (wrong 0), high cell 51 (wrong 0), low cell at an opening 44 (wrong 0), low cell through artificial names 22 (wrong 0)
+  2 state _ ms, high cells 4, terms 11
+  2 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 108 (wrong 0), small high 0 (wrong 0), high cell 68 (wrong 0), low cell at an opening 44 (wrong 0), low cell through artificial names 44 (wrong 0)
+  3 state _ ms, high cells 4, terms 11
+  3 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 162 (wrong 0), small high 0 (wrong 0), high cell 102 (wrong 0), low cell at an opening 66 (wrong 0), low cell through artificial names 66 (wrong 0)
+  4 state _ ms, high cells 4, terms 11
+  4 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 216 (wrong 0), small high 0 (wrong 0), high cell 135 (wrong 0), low cell at an opening 89 (wrong 0), low cell through artificial names 88 (wrong 0)
+  5 state _ ms, high cells 5, terms 13
+  5 exterior _ ms, high cells 5, terms 13
+  so far, ask: small flat 270 (wrong 0), small high 0 (wrong 0), high cell 158 (wrong 0), low cell at an opening 119 (wrong 0), low cell through artificial names 113 (wrong 0)
+== answers-high-bad1
+seed 1, n 10, events 5, bad 1, layers 10: generations 8 (4 small), high cells 5, small high 0, low cells 4, adoptions 3, openings after the birth 1, families 0
+ask: small flat 270 (wrong 0), small high 0 (wrong 0), high cell 158 (wrong 30), low cell at an opening 119 (wrong 0), low cell through artificial names 113 (wrong 0)
+  FIRST WRONG: seed 1, now 3, date 3, x 0, j 6: answer 5, true 4, term 0 (0, (1, (6, 10))), first points [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10)], events [((6, 6), false), ((7, 7), false), ((1, 1), false)]
+  0 state _ ms, high cells 4, terms 11
+  0 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 27 (wrong 0), small high 0 (wrong 0), high cell 17 (wrong 0), low cell at an opening 22 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 4, terms 11
+  1 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 81 (wrong 0), small high 0 (wrong 0), high cell 51 (wrong 0), low cell at an opening 44 (wrong 0), low cell through artificial names 22 (wrong 0)
+  2 state _ ms, high cells 4, terms 11
+  2 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 108 (wrong 0), small high 0 (wrong 0), high cell 68 (wrong 0), low cell at an opening 44 (wrong 0), low cell through artificial names 44 (wrong 0)
+  3 state _ ms, high cells 4, terms 11
+  3 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 162 (wrong 0), small high 0 (wrong 0), high cell 102 (wrong 10), low cell at an opening 66 (wrong 0), low cell through artificial names 66 (wrong 0)
+  FIRST WRONG: seed 1, now 3, date 3, x 0, j 6: answer 5, true 4, term 0 (0, (1, (6, 10))), first points [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10)], events [((6, 6), false), ((7, 7), false), ((1, 1), false)]
+  4 state _ ms, high cells 4, terms 11
+  4 exterior _ ms, high cells 4, terms 11
+  so far, ask: small flat 216 (wrong 0), small high 0 (wrong 0), high cell 135 (wrong 20), low cell at an opening 89 (wrong 0), low cell through artificial names 88 (wrong 0)
+  FIRST WRONG: seed 1, now 3, date 3, x 0, j 6: answer 5, true 4, term 0 (0, (1, (6, 10))), first points [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10)], events [((6, 6), false), ((7, 7), false), ((1, 1), false)]
+  5 state _ ms, high cells 5, terms 13
+  5 exterior _ ms, high cells 5, terms 13
+  so far, ask: small flat 270 (wrong 0), small high 0 (wrong 0), high cell 158 (wrong 30), low cell at an opening 119 (wrong 0), low cell through artificial names 113 (wrong 0)
+  FIRST WRONG: seed 1, now 3, date 3, x 0, j 6: answer 5, true 4, term 0 (0, (1, (6, 10))), first points [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10)], events [((6, 6), false), ((7, 7), false), ((1, 1), false)]
+== answers-names
+seed 1, n 8, events 4, bad 0, layers 3: generations 3 (3 small), high cells 0, small high 0, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 360 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, true: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+seed 2, n 8, events 4, bad 0, layers 3: generations 3 (3 small), high cells 0, small high 0, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 405 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, true: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+seed 3, n 8, events 4, bad 0, layers 2: generations 3 (3 small), high cells 0, small high 0, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 315 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, true: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+seed 4, n 8, events 4, bad 0, layers 3: generations 3 (3 small), high cells 0, small high 3, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 295 (wrong 0), small high 20 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 111 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, true: small flat 103 (wrong 0), small high 16 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+seed 5, n 8, events 4, bad 0, layers 4: generations 3 (3 small), high cells 0, small high 3, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 291 (wrong 0), small high 24 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 92 (wrong 0), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, true: small flat 92 (wrong 0), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  0 state _ ms, high cells 0, terms 3
+  0 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 45 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 3
+  1 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 135 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 3
+  2 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 225 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  3 state _ ms, high cells 0, terms 6
+  3 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 270 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  4 state _ ms, high cells 0, terms 6
+  4 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 360 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  0 state _ ms, high cells 0, terms 5
+  0 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 45 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 5
+  1 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 135 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 5
+  2 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 225 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  3 state _ ms, high cells 0, terms 10
+  3 exterior _ ms, high cells 0, terms 10
+  so far, ask: small flat 315 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  4 state _ ms, high cells 0, terms 10
+  4 exterior _ ms, high cells 0, terms 10
+  so far, ask: small flat 405 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  0 state _ ms, high cells 0, terms 3
+  0 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 45 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 3
+  1 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 90 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 3
+  2 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 180 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 51 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 51 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  3 state _ ms, high cells 0, terms 6
+  3 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 270 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  4 state _ ms, high cells 0, terms 6
+  4 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 315 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  0 state _ ms, high cells 0, terms 6
+  0 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 40 (wrong 0), small high 5 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 13 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 13 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 6
+  1 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 80 (wrong 0), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 30 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 26 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 6
+  2 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 165 (wrong 0), small high 15 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 64 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 56 (wrong 0), small high 12 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  3 state _ ms, high cells 0, terms 9
+  3 exterior _ ms, high cells 0, terms 9
+  so far, ask: small flat 210 (wrong 0), small high 15 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 94 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 86 (wrong 0), small high 16 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  4 state _ ms, high cells 0, terms 9
+  4 exterior _ ms, high cells 0, terms 9
+  so far, ask: small flat 295 (wrong 0), small high 20 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 111 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 103 (wrong 0), small high 16 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  0 state _ ms, high cells 0, terms 7
+  0 exterior _ ms, high cells 0, terms 7
+  so far, ask: small flat 41 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 15 (wrong 0), small high 2 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 15 (wrong 0), small high 2 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 7
+  1 exterior _ ms, high cells 0, terms 7
+  so far, ask: small flat 82 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 30 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 30 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 7
+  2 exterior _ ms, high cells 0, terms 7
+  so far, ask: small flat 123 (wrong 0), small high 12 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 45 (wrong 0), small high 6 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 45 (wrong 0), small high 6 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  3 state _ ms, high cells 0, terms 11
+  3 exterior _ ms, high cells 0, terms 11
+  so far, ask: small flat 205 (wrong 0), small high 20 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 60 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 60 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  4 state _ ms, high cells 0, terms 11
+  4 exterior _ ms, high cells 0, terms 11
+  so far, ask: small flat 291 (wrong 0), small high 24 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 92 (wrong 0), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 92 (wrong 0), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+== answers-names-bad5
+seed 1, n 8, events 4, bad 5, layers 3: generations 3 (3 small), high cells 0, small high 0, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 360 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 136 (wrong 8), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 1, now 4, period 4, date 4, name 0, exit 5: answer 2 at 5, true 2, first points [(1, 3), (2, 6), (3, 5), (4, 1), (6, 7), (8, 2)], events [((8, 2), false), ((2, 6), false), ((3, 5), false), ((4, 1), false)]
+names, true: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+seed 2, n 8, events 4, bad 5, layers 3: generations 3 (3 small), high cells 0, small high 0, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 405 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 136 (wrong 1), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 2, now 4, period 4, date 4, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 4), (2, 8), (3, 5), (4, 2), (5, 3), (6, 7), (7, 6), (8, 1)], events [((8, 1), false), ((4, 2), false), ((6, 7), false), ((5, 3), false)]
+names, true: small flat 136 (wrong 1), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 2, now 4, period 4, date 4, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 4), (2, 8), (3, 5), (4, 2), (5, 3), (6, 7), (7, 6), (8, 1)], events [((8, 1), false), ((4, 2), false), ((6, 7), false), ((5, 3), false)]
+seed 3, n 8, events 4, bad 5, layers 2: generations 3 (3 small), high cells 0, small high 0, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 315 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 102 (wrong 4), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 3, now 2, period 2, date 2, name 1, exit 8: answer 1 at 1, true 2, first points [(1, 8), (2, 4), (4, 1), (5, 5), (6, 3), (7, 2)], events [((5, 5), false), ((6, 3), false)]
+names, true: small flat 102 (wrong 6), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 3, now 2, period 2, date 2, name 1, exit 8: answer 1 at 1, true 2, first points [(1, 8), (2, 4), (4, 1), (5, 5), (6, 3), (7, 2)], events [((5, 5), false), ((6, 3), false)]
+seed 4, n 8, events 4, bad 5, layers 3: generations 3 (3 small), high cells 0, small high 3, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 295 (wrong 0), small high 20 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 111 (wrong 42), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 4, now 2, period 2, date 2, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 6), (2, 3), (3, 1), (4, 2), (6, 8), (8, 4)], events [((3, 1), false), ((1, 6), false)]
+names, true: small flat 103 (wrong 6), small high 16 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 4, now 2, period 2, date 2, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 6), (2, 3), (3, 1), (4, 2), (6, 8), (8, 4)], events [((3, 1), false), ((1, 6), false)]
+seed 5, n 8, events 4, bad 5, layers 4: generations 3 (3 small), high cells 0, small high 3, low cells 0, adoptions 0, openings after the birth 0, families 3
+ask: small flat 291 (wrong 0), small high 24 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+names, frozen: small flat 92 (wrong 14), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 5, now 4, period 4, date 4, name 0, exit 2: answer 0 at 2, true 0, first points [(1, 4), (2, 6), (3, 7), (5, 5), (6, 2), (7, 3), (8, 8)], events [((5, 5), false), ((6, 2), false), ((3, 7), false), ((8, 8), false)]
+names, true: small flat 92 (wrong 10), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 5, now 4, period 4, date 4, name 0, exit 4: answer 1 at 2, true 2, first points [(1, 4), (2, 6), (3, 7), (5, 5), (6, 2), (7, 3), (8, 8)], events [((5, 5), false), ((6, 2), false), ((3, 7), false), ((8, 8), false)]
+  0 state _ ms, high cells 0, terms 3
+  0 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 45 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 3
+  1 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 135 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 3
+  2 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 225 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  3 state _ ms, high cells 0, terms 6
+  3 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 270 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  4 state _ ms, high cells 0, terms 6
+  4 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 360 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 136 (wrong 8), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 1, now 4, period 4, date 4, name 0, exit 5: answer 2 at 5, true 2, first points [(1, 3), (2, 6), (3, 5), (4, 1), (6, 7), (8, 2)], events [((8, 2), false), ((2, 6), false), ((3, 5), false), ((4, 1), false)]
+  so far, true: small flat 136 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  0 state _ ms, high cells 0, terms 5
+  0 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 45 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 5
+  1 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 135 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 5
+  2 exterior _ ms, high cells 0, terms 5
+  so far, ask: small flat 225 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 68 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  3 state _ ms, high cells 0, terms 10
+  3 exterior _ ms, high cells 0, terms 10
+  so far, ask: small flat 315 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 102 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  4 state _ ms, high cells 0, terms 10
+  4 exterior _ ms, high cells 0, terms 10
+  so far, ask: small flat 405 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 136 (wrong 1), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 2, now 4, period 4, date 4, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 4), (2, 8), (3, 5), (4, 2), (5, 3), (6, 7), (7, 6), (8, 1)], events [((8, 1), false), ((4, 2), false), ((6, 7), false), ((5, 3), false)]
+  so far, true: small flat 136 (wrong 1), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 2, now 4, period 4, date 4, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 4), (2, 8), (3, 5), (4, 2), (5, 3), (6, 7), (7, 6), (8, 1)], events [((8, 1), false), ((4, 2), false), ((6, 7), false), ((5, 3), false)]
+  0 state _ ms, high cells 0, terms 3
+  0 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 45 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 17 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 3
+  1 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 90 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 34 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 3
+  2 exterior _ ms, high cells 0, terms 3
+  so far, ask: small flat 180 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 51 (wrong 1), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 3, now 2, period 2, date 2, name 1, exit 8: answer 1 at 1, true 2, first points [(1, 8), (2, 4), (4, 1), (5, 5), (6, 3), (7, 2)], events [((5, 5), false), ((6, 3), false)]
+  so far, true: small flat 51 (wrong 1), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 3, now 2, period 2, date 2, name 1, exit 8: answer 1 at 1, true 2, first points [(1, 8), (2, 4), (4, 1), (5, 5), (6, 3), (7, 2)], events [((5, 5), false), ((6, 3), false)]
+  3 state _ ms, high cells 0, terms 6
+  3 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 270 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 68 (wrong 2), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 3, now 2, period 2, date 2, name 1, exit 8: answer 1 at 1, true 2, first points [(1, 8), (2, 4), (4, 1), (5, 5), (6, 3), (7, 2)], events [((5, 5), false), ((6, 3), false)]
+  so far, true: small flat 68 (wrong 3), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 3, now 2, period 2, date 2, name 1, exit 8: answer 1 at 1, true 2, first points [(1, 8), (2, 4), (4, 1), (5, 5), (6, 3), (7, 2)], events [((5, 5), false), ((6, 3), false)]
+  4 state _ ms, high cells 0, terms 6
+  4 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 315 (wrong 0), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 102 (wrong 4), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 3, now 2, period 2, date 2, name 1, exit 8: answer 1 at 1, true 2, first points [(1, 8), (2, 4), (4, 1), (5, 5), (6, 3), (7, 2)], events [((5, 5), false), ((6, 3), false)]
+  so far, true: small flat 102 (wrong 6), small high 0 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 3, now 2, period 2, date 2, name 1, exit 8: answer 1 at 1, true 2, first points [(1, 8), (2, 4), (4, 1), (5, 5), (6, 3), (7, 2)], events [((5, 5), false), ((6, 3), false)]
+  0 state _ ms, high cells 0, terms 6
+  0 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 40 (wrong 0), small high 5 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 13 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 13 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 6
+  1 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 80 (wrong 0), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 30 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 26 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 6
+  2 exterior _ ms, high cells 0, terms 6
+  so far, ask: small flat 165 (wrong 0), small high 15 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 64 (wrong 14), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 4, now 2, period 2, date 2, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 6), (2, 3), (3, 1), (4, 2), (6, 8), (8, 4)], events [((3, 1), false), ((1, 6), false)]
+  so far, true: small flat 56 (wrong 2), small high 12 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 4, now 2, period 2, date 2, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 6), (2, 3), (3, 1), (4, 2), (6, 8), (8, 4)], events [((3, 1), false), ((1, 6), false)]
+  3 state _ ms, high cells 0, terms 9
+  3 exterior _ ms, high cells 0, terms 9
+  so far, ask: small flat 210 (wrong 0), small high 15 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 94 (wrong 28), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 4, now 2, period 2, date 2, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 6), (2, 3), (3, 1), (4, 2), (6, 8), (8, 4)], events [((3, 1), false), ((1, 6), false)]
+  so far, true: small flat 86 (wrong 4), small high 16 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 4, now 2, period 2, date 2, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 6), (2, 3), (3, 1), (4, 2), (6, 8), (8, 4)], events [((3, 1), false), ((1, 6), false)]
+  4 state _ ms, high cells 0, terms 9
+  4 exterior _ ms, high cells 0, terms 9
+  so far, ask: small flat 295 (wrong 0), small high 20 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 111 (wrong 42), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 4, now 2, period 2, date 2, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 6), (2, 3), (3, 1), (4, 2), (6, 8), (8, 4)], events [((3, 1), false), ((1, 6), false)]
+  so far, true: small flat 103 (wrong 6), small high 16 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 4, now 2, period 2, date 2, name 0, exit 1: answer 0 at 0, true 1, first points [(1, 6), (2, 3), (3, 1), (4, 2), (6, 8), (8, 4)], events [((3, 1), false), ((1, 6), false)]
+  0 state _ ms, high cells 0, terms 7
+  0 exterior _ ms, high cells 0, terms 7
+  so far, ask: small flat 41 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 15 (wrong 0), small high 2 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 15 (wrong 0), small high 2 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  1 state _ ms, high cells 0, terms 7
+  1 exterior _ ms, high cells 0, terms 7
+  so far, ask: small flat 82 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 30 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 30 (wrong 0), small high 4 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  2 state _ ms, high cells 0, terms 7
+  2 exterior _ ms, high cells 0, terms 7
+  so far, ask: small flat 123 (wrong 0), small high 12 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 45 (wrong 0), small high 6 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 45 (wrong 0), small high 6 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  3 state _ ms, high cells 0, terms 11
+  3 exterior _ ms, high cells 0, terms 11
+  so far, ask: small flat 205 (wrong 0), small high 20 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 60 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, true: small flat 60 (wrong 0), small high 8 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  4 state _ ms, high cells 0, terms 11
+  4 exterior _ ms, high cells 0, terms 11
+  so far, ask: small flat 291 (wrong 0), small high 24 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  so far, frozen: small flat 92 (wrong 14), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: frozen: seed 5, now 4, period 4, date 4, name 0, exit 2: answer 0 at 2, true 0, first points [(1, 4), (2, 6), (3, 7), (5, 5), (6, 2), (7, 3), (8, 8)], events [((5, 5), false), ((6, 2), false), ((3, 7), false), ((8, 8), false)]
+  so far, true: small flat 92 (wrong 10), small high 10 (wrong 0), high cell 0 (wrong 0), low cell at an opening 0 (wrong 0), low cell through artificial names 0 (wrong 0)
+  FIRST WRONG: points: seed 5, now 4, period 4, date 4, name 0, exit 4: answer 1 at 2, true 2, first points [(1, 4), (2, 6), (3, 7), (5, 5), (6, 2), (7, 3), (8, 8)], events [((5, 5), false), ((6, 2), false), ((3, 7), false), ((8, 8), false)]

@@ -1,0 +1,567 @@
+== AlongTest
+[400, 0, 0, 175, 2, 59, 155445, 112662, 1110, 1030]
+[400, 0, 0, 193, 6, 36, 152065, 118209, 1114, 1055]
+== BottomTest
+[0, 1740, 962, 314, 409, 6]
+[71, 683, 385, 119, 162, 5]
+== ClaimsTest
+(0, 1833, 621, 341)
+(0, 3090, 1016, 339)
+(0, 6561, 2173, 337)
+== ClockTest
+[[0, 0, 1417, 2, 16, 85, 185], [0, 0, 1573, 2, 21, 79, 173], [0, 0, 1475, 2, 18, 83, 181], [0, 0, 1781, 0, 16, 94, 203],
+  [0, 0, 1949, 5, 21, 85, 185], [0, 0, 1852, 2, 18, 90, 196]]
+[[15, 0, 391, 120, 20, 0, 15], [15, 0, 372, 120, 20, 0, 15], [15, 0, 393, 120, 20, 0, 15]]
+[[0, 310, 7168, 0, 16, 750, 1515], [0, 381, 8809, 0, 21, 750, 1515], [0, 314, 7688, 0, 18, 750, 1515]]
+[[0, 0, 2408, 482, 16, 190, 395], [0, 0, 2460, 569, 21, 152, 319], [0, 0, 2409, 534, 18, 183, 381]]
+[[0, 0, 2504, 1608, 16, 209, 433], [0, 0, 2559, 1941, 21, 169, 353], [0, 0, 2496, 1764, 19, 195, 405]]
+[[16, 5, 5, 8, 10, 840], [16, 5, 5, 8, 10, 840], [16, 5, 5, 8, 10, 840]]
+[[14, 5, 5, 4, 0, 1064], [15, 6, 6, 4, 4, 1064], [15, 6, 6, 4, 0, 1064]]
+== CrossTest
+(0, [2, 216, 24, 78, 33, 96])
+== FixedTestRun0
+[0, 310, 60, 280, 45, 16, 15]
+== FixedTestRun1
+[0, 302, 60, 227, 47, 18, 13]
+== FixedTestRun2
+[0, 293, 60, 2388, 45, 16, 13]
+== FixedTestRun3
+[14, 209, 40, 235, 33, 10, 7]
+== GroupHighRunA
+(0, [30, 0, 150, 4, 0, 0, 0, 0, 73, 1, 0, 0, 1, 2, 15, 10, 108])
+== GroupHighRunB
+(0, [4, 0, 8, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 1, 3])
+== GroupHighRunC
+(0, [58, 0, 290, 14, 14, 14, 28, 1, 144, 3, 0, 0, 1, 9, 15, 18, 94])
+== GroupTestRun0
+(0, [242, 1357, 716, 2945, 366, 58, 142])
+== GroupTestRun1
+(0, [261, 1253, 1218, 4731, 749, 296, 473])
+== GroupTestRun2
+(0, [244, 1320, 1214, 4951, 773, 190, 177])
+== GroupTestRun3
+(48, [87, 371, 314, 1215, 144, 22, 14])
+(35, [60, 271, 20, 0, 0, 0, 0])
+== LeafTest
+[0, 63, 6, 3, 5, 144, 0]
+== LeafTestRunA
+[0, 18, 0, 0, 10, 157, 3]
+[0, 18, 0, 0, 10, 218, 3]
+[0, 15, 0, 0, 8, 139, 0]
+== LeafTestRunB
+[0, 40, 0, 0, 8, 186, 3]
+[0, 40, 0, 0, 12, 108, 5]
+== LeafTestRunC
+[0, 9, 0, 0, 3, 163, 0]
+[0, 21, 0, 0, 11, 200, 2]
+== LeafTestRunD
+[0, 105, 10, 5, 8, 82, 11]
+[0, 126, 12, 7, 13, 190, 12]
+[0, 329, 35, 22, 18, 340, 22]
+== LeafTestRunE
+[0, 235, 25, 15, 13, 489, 25]
+== LeafTestRunF
+[3, 152, 16, 6, 4, 102, 14]
+[1, 15, 0, 0, 6, 139, 0]
+== LegRectsTest
+(0, 0, 25, 2079, 871, 5774886, 10398)
+== LegRun
+(0, 4711, 2563, 874, 776, 851, 6)
+(0, 2890, 1576, 532, 3601, 535, 6)
+(168, 181, 100, 33, 44, 33, 6)
+(99, 181, 100, 33, 44, 33, 6)
+(44, 105, 57, 20, 76, 17, 5)
+(8, 105, 57, 20, 76, 17, 5)
+(461, 2890, 1576, 532, 3601, 535, 6)
+== LowRun
+{ wrong := 0,
+  checks := 702,
+  susp := 88,
+  quiet := 81,
+  empty := 0,
+  onCut := 9,
+  eqCut := 0,
+  bare := 0,
+  top := 26,
+  still := 20 }
+{ wrong := 0,
+  checks := 655,
+  susp := 92,
+  quiet := 74,
+  empty := 0,
+  onCut := 8,
+  eqCut := 0,
+  bare := 0,
+  top := 29,
+  still := 19 }
+{ wrong := 0,
+  checks := 749,
+  susp := 97,
+  quiet := 79,
+  empty := 0,
+  onCut := 10,
+  eqCut := 0,
+  bare := 0,
+  top := 23,
+  still := 32 }
+{ wrong := 0,
+  checks := 699,
+  susp := 102,
+  quiet := 34,
+  empty := 18,
+  onCut := 18,
+  eqCut := 0,
+  bare := 18,
+  top := 24,
+  still := 23 }
+== LowRunCuts
+'RangeLIS.Short.LowT.cuts_rise' depends on axioms: [propext, Quot.sound]
+{ wrong := 0,
+  checks := 360,
+  susp := 0,
+  quiet := 0,
+  empty := 60,
+  onCut := 0,
+  eqCut := 60,
+  bare := 60,
+  top := 0,
+  still := 0 }
+== OldRowTest
+(2288, 0, 153, 39, 805724, 57860)
+(2284, 0, 160, 43, 814906, 58255)
+== QueryTestRun0
+{ runs := 24,
+  wrong := 0,
+  asks := 4920,
+  same := 1320,
+  one := 492,
+  whole := 240,
+  cut := 4300,
+  ord := 2386,
+  small := 706,
+  large := 1828,
+  hit := 2377,
+  hist := 1182,
+  fresh := 2310,
+  rebuilt := 92,
+  born := 22,
+  empty := 35 }
+== QueryTestRun1
+{ runs := 24,
+  wrong := 0,
+  asks := 4920,
+  same := 1320,
+  one := 492,
+  whole := 240,
+  cut := 4300,
+  ord := 2491,
+  small := 723,
+  large := 1706,
+  hit := 2334,
+  hist := 1164,
+  fresh := 3162,
+  rebuilt := 96,
+  born := 29,
+  empty := 34 }
+== QueryTestRun2
+{ runs := 24,
+  wrong := 0,
+  asks := 4920,
+  same := 1320,
+  one := 492,
+  whole := 240,
+  cut := 4300,
+  ord := 2697,
+  small := 495,
+  large := 1728,
+  hit := 2140,
+  hist := 339,
+  fresh := 2400,
+  rebuilt := 105,
+  born := 16,
+  empty := 40 }
+== QueryTestRun3
+47
+6
+50
+== SweepTestRun1
+[0, 0, 0, 0, 0, 2626, 162, 3, 6, 30, 2]
+== SweepTestRun2
+[0, 0, 0, 0, 0, 1948, 356, 3, 3, 30, 2]
+== SweepTestRun3
+[0, 0, 0, 0, 0, 1800, 24, 1, 3, 30, 2]
+== SweepTestRun4
+[0, 0, 0, 0, 0, 3716, 438, 52, 48, 600, 45]
+[0, 0, 0, 0, 0, 1216, 78, 11, 3, 120, 10]
+[20, 0, 287, 0, 0, 672, 70, 4, 5, 60, 4]
+== UnitTest
+([0, 19, 141, 1147, 42, 0, 14], [])
+([0, 18, 138, 1029, 46, 0, 10], [])
+== Cheat
+'RangeLIS.Short.Cheat.cheat_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Short.Cheat.cheat_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ClockMutantRun
+
+== OldRowMutant
+'RangeLIS.Short.OldRow.family_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Short.OldRow.mutant_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+[(8, true, 991, 866, 26), (16, true, 2437, 2866, 50), (32, true, 5687, 10050, 98), (64, true, 12901, 36930, 194),
+  (128, true, 28783, 140290, 386), (256, true, 63509, 544514, 770), (512, true, 138967, 2141186, 1538)]
+== BottomCostMutants
+each: [6, 4, 210062, 6, 21, 212], [6, 4, 1182097, 6, 46, 309]
+table: [1, 1, 67359, 1, 86, 104], [1, 1, 1556653, 1, 153, 147]
+pile: [60, 4, 5438, 60, 11, 112], [120, 44, 30322, 120, 11, 159]
+resave: [6, 1, 50146, 6, 18, 5014700], [6, 1, 133143, 6, 41, 13314400]
+== LeafCostMutants
+rebuild: 1 commands, 1 refused, worst excess 140409, at most 118 % of the bound; terms that hear an event 1, that do not 2; rectangles at saves 0, high terms among them 0
+  1 commands, 1 refused, worst excess 14084613, at most 471 % of the bound; terms that hear an event 4, that do not 1; rectangles at saves 0, high terms among them 0
+again: 1 commands, 1 refused, worst excess 135301, at most 117 % of the bound; terms that hear an event 1, that do not 2; rectangles at saves 0, high terms among them 0
+  1 commands, 1 refused, worst excess 6866398, at most 281 % of the bound; terms that hear an event 4, that do not 1; rectangles at saves 0, high terms among them 0
+== LeafCostMutantsB
+pairs: 1 commands, 1 refused, worst excess 16361, at most 100 % of the bound; terms that hear an event 2, that do not 1; rectangles at saves 0, high terms among them 0
+  1 commands, 1 refused, worst excess 41960, at most 100 % of the bound; terms that hear an event 4, that do not 1; rectangles at saves 0, high terms among them 0
+table: 4 commands, 1 refused, worst excess 16662, at most 563 % of the bound; terms that hear an event 4, that do not 2; rectangles at saves 4, high terms among them 0
+  4 commands, 1 refused, worst excess 36311, at most 300 % of the bound; terms that hear an event 8, that do not 2; rectangles at saves 20, high terms among them 2
+== UnitCostMutants
+resave: refused 67 of 384, 194 of 768 commands; worst excess 10, 97
+never: refused 80 of 144, 174 of 272 commands; worst excess 20, 32
+rebuild: refused 128 of 144, 255 of 272 commands; worst excess 3098, 7077
+gather: refused 127 of 144, 253 of 272 commands; worst excess 279, 559
+walk: refused 127 of 144, 253 of 272 commands; worst excess 3, 18
+== LegCostTest
+right: 40 commands, 0 refused, worst excess 0, at most 100 % of the bound, 40 exactly at it; 4 groups, 52 new terms, 13 groups without an event at a save
+right: 60 commands, 0 refused, worst excess 0, at most 100 % of the bound, 60 exactly at it; 8 groups, 78 new terms, 48 groups without an event at a save
+right: 84 commands, 0 refused, worst excess 0, at most 100 % of the bound, 84 exactly at it; 16 groups, 118 new terms, 142 groups without an event at a save
+== LegCostMutants
+everyone: 20 commands, 12 refused, worst excess 25, at most 204 % of the bound, 8 exactly at it; 4 groups, 25 new terms, 6 groups without an event at a save
+  20 commands, 12 refused, worst excess 241, at most 454 % of the bound, 8 exactly at it; 16 groups, 6 new terms, 52 groups without an event at a save
+rise: 20 commands, 12 refused, worst excess 45, at most 287 % of the bound, 8 exactly at it; 4 groups, 25 new terms, 6 groups without an event at a save
+  20 commands, 12 refused, worst excess 353, at most 619 % of the bound, 8 exactly at it; 16 groups, 6 new terms, 52 groups without an event at a save
+cold: 20 commands, 4 refused, worst excess 150, at most 361 % of the bound, 16 exactly at it; 4 groups, 25 new terms, 6 groups without an event at a save
+  20 commands, 4 refused, worst excess 370, at most 772 % of the bound, 16 exactly at it; 16 groups, 6 new terms, 52 groups without an event at a save
+anew: 20 commands, 4 refused, worst excess 369, at most 1125 % of the bound, 16 exactly at it; 4 groups, 25 new terms, 6 groups without an event at a save
+  20 commands, 4 refused, worst excess 2538, at most 4714 % of the bound, 16 exactly at it; 16 groups, 6 new terms, 52 groups without an event at a save
+== LowCostTest
+right: 40 commands, 0 refused, worst excess 0, at most 100 % of the bound, 40 exactly at it; 4 groups, 7 new terms, 13 groups without an event at a save
+right: 36 commands, 0 refused, worst excess 0, at most 100 % of the bound, 36 exactly at it; 8 groups, 5 new terms, 28 groups without an event at a save
+each: 20 commands, 4 refused, worst excess 556, at most 101 % of the bound, 16 exactly at it; 4 groups, 2 new terms, 6 groups without an event at a save
+  20 commands, 4 refused, worst excess 16360, at most 102 % of the bound, 16 exactly at it; 8 groups, 1 new terms, 22 groups without an event at a save
+always: 20 commands, 12 refused, worst excess 181, at most 854 % of the bound, 8 exactly at it; 4 groups, 2 new terms, 6 groups without an event at a save
+  20 commands, 12 refused, worst excess 2337, at most 5411 % of the bound, 8 exactly at it; 8 groups, 1 new terms, 22 groups without an event at a save
+everyone: 20 commands, 12 refused, worst excess 25, at most 204 % of the bound, 8 exactly at it; 4 groups, 2 new terms, 6 groups without an event at a save
+  20 commands, 12 refused, worst excess 113, at most 356 % of the bound, 8 exactly at it; 8 groups, 1 new terms, 22 groups without an event at a save
+divider: 20 commands, 4 refused, worst excess 57, at most 5700 % of the bound, 16 exactly at it; 4 groups, 2 new terms, 6 groups without an event at a save
+  20 commands, 4 refused, worst excess 214, at most 21400 % of the bound, 16 exactly at it; 8 groups, 1 new terms, 22 groups without an event at a save
+== CrossCostTest
+right: 30 commands, 0 refused, worst excess 0, at most 100 % of the bound, 30 exactly at it; 21 layers and low cells; 33 times a cell had no event, 22 times the low one had
+right: 36 commands, 0 refused, worst excess 0, at most 100 % of the bound, 36 exactly at it; 181 layers and low cells; 731 times a cell had no event, 7 times the low one had
+right: 36 commands, 0 refused, worst excess 0, at most 100 % of the bound, 36 exactly at it; 81 layers and low cells; 132 times a cell had no event, 28 times the low one had
+children: 15 commands, 9 refused, worst excess 139, at most 155 % of the bound, 6 exactly at it; 21 layers and low cells; 15 times a cell had no event, 11 times the low one had
+  15 commands, 9 refused, worst excess 4919, at most 452 % of the bound, 6 exactly at it; 181 layers and low cells; 227 times a cell had no event, 3 times the low one had
+divide: 15 commands, 3 refused, worst excess 9006, at most 9016 % of the bound, 12 exactly at it; 21 layers and low cells; 15 times a cell had no event, 11 times the low one had
+  15 commands, 3 refused, worst excess 200743, at most 25318 % of the bound, 12 exactly at it; 181 layers and low cells; 227 times a cell had no event, 3 times the low one had
+== QueryCostTest
+right: 30 commands, 90 questions, 0 refused; worst excess: event 0, save 0, question 0; at most 100 %, 94 % of the bound; 2 saves with all selectors anew, 1 new terms; layers asked: 148 large, 22 small; up to 4 periods
+right: 36 commands, 108 questions, 0 refused; worst excess: event 0, save 0, question 0; at most 100 %, 95 % of the bound; 3 saves with all selectors anew, 7 new terms; layers asked: 181 large, 27 small; up to 4 periods
+right: 28 commands, 84 questions, 0 refused; worst excess: event 0, save 0, question 0; at most 100 %, 95 % of the bound; 2 saves with all selectors anew, 1 new terms; layers asked: 131 large, 13 small; up to 3 periods
+== QueryCostMutants
+eager: 18 commands, 54 questions, 6 refused; worst excess: event 3147, save 0, question 0; at most 100 %, 94 % of the bound; 2 saves with all selectors anew, 0 new terms; layers asked: 92 large, 0 small; up to 3 periods
+  18 commands, 54 questions, 6 refused; worst excess: event 11447, save 0, question 0; at most 100 %, 95 % of the bound; 1 saves with all selectors anew, 4 new terms; layers asked: 91 large, 1 small; up to 4 periods
+layers: 18 commands, 54 questions, 18 refused; worst excess: event 0, save 0, question 4041; at most 100 %, 28964 % of the bound; 2 saves with all selectors anew, 0 new terms; layers asked: 92 large, 0 small; up to 3 periods
+  18 commands, 54 questions, 31 refused; worst excess: event 0, save 0, question 9790; at most 100 %, 44205 % of the bound; 1 saves with all selectors anew, 6 new terms; layers asked: 89 large, 15 small; up to 4 periods
+views: 72 commands, 216 questions, 41 refused; worst excess: event 0, save 0, question 62; at most 100 %, 492 % of the bound; 8 saves with all selectors anew, 2 new terms; layers asked: 350 large, 0 small; up to 3 periods
+  180 commands, 540 questions, 104 refused; worst excess: event 0, save 0, question 132; at most 100 %, 1021 % of the bound; 20 saves with all selectors anew, 8 new terms; layers asked: 872 large, 0 small; up to 3 periods
+== CalcCostMutants
+right: cost 188, bound 406, jumps 2
+right: cost 1191, bound 1746, jumps 2
+right: cost 3887, bound 5636, jumps 7
+right: cost 11009, bound 26890, jumps 26
+right: cost 21654, bound 58401, jumps 47
+right: cost 19498, bound 38138, jumps 24
+alone: cost 29636, bound 26890; cost 71652, bound 58401
+wide: cost 29117, bound 26890; cost 80322, bound 58401
+== SweepCostMutants
+right: heights 12, groups 1: cost 22295, bound 22295; drops 6, raises 7, drops times items 144
+right: heights 12, groups 2: cost 24637, bound 24637; drops 12, raises 21, drops times items 30
+right: heights 24, groups 2: cost 60066, bound 60066; drops 12, raises 27, drops times items 432
+right: heights 24, groups 3: cost 85473, bound 85473; drops 18, raises 29, drops times items 510
+units: cost 74468, bound 37234; cost 141366, bound 47122
+raises: cost 43615, bound 37234; cost 72377, bound 60066
+ends: cost 119216, bound 37234; cost 295199, bound 60066
+== advance-hard-0
+mu 0 seed 6 bad 0 last 0 profs 216 asks 420 edges 362 changed 1 firstMoved 0 lastMoved 0 endGone 3 ties 9 sameSlot 6 atCut 1 stay 15 replaced 3 manyEvents 0 touch 0 steps 1896167261
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+== advance-hard-1
+mu 1 seed 6 bad 10 last 0 profs 216 asks 420 edges 362 changed 1 firstMoved 0 lastMoved 0 endGone 3 ties 9 sameSlot 6 atCut 1 stay 15 replaced 3 manyEvents 0 touch 0 steps 89482775
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+  ask i 6 z 3 box (0, (5, (0, 5))) got (1, (2, 3)) want (1, (2, 2)) F [-3136, -1568, 0, 0, 0, 0] M [3, 2, 1, 0, -1568, -3136]
+  ask i 6 z 4 box (0, (5, (0, 5))) got (1, (2, 3)) want (1, (2, 2)) F [-3136, -1568, 0, 0, 0, 0] M [3, 2, 1, 0, 0, -1568]
+group 2 term 17 ord
+  shifted ask i 7 z 0 by (3, 4) got (-4703, (0, 0)) want (-4703, (3, 3))
+  shifted ask i 7 z 1 by (3, 4) got (-3135, (0, 0)) want (-3135, (3, 3))
+  shifted ask i 7 z 2 by (3, 4) got (-1567, (0, 0)) want (-1567, (3, 3))
+  shifted ask i 7 z 3 by (3, 4) got (1, (0, 0)) want (1, (3, 3))
+  ask i 7 z 4 box (0, (5, (0, 5))) got (1, (0, 0)) want (0, (3, 4)) F [-4704, -3136, -1568, 0, 0, 0] M [3, 2, 1, 0, 0, -1568]
+  shifted ask i 7 z 4 by (3, 4) got (1, (0, 0)) want (1, (3, 4))
+  ask i 7 z 5 box (0, (5, (0, 5))) got (1, (4, 4)) want (1, (3, 4)) F [-4704, -3136, -1568, 0, 0, 0] M [3, 2, 1, 1, 1, 0]
+  shifted ask i 7 z 5 by (3, 4) got (1, (3, 4)) want (2, (3, 4))
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+== advance-hard-3
+mu 3 seed 6 bad 14 last 0 profs 216 asks 420 edges 362 changed 1 firstMoved 0 lastMoved 0 endGone 3 ties 9 sameSlot 6 atCut 1 stay 15 replaced 3 manyEvents 0 touch 0 steps 1896166615
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 3 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(6, 4), (5, 5), (3, 7)]
+edge 2 3 0
+edge 2 3 0
+edge 2 3 0
+edge 2 3 0
+edge 2 3 0
+edge 2 3 0
+edge 2 3 0
+edge 2 3 0
+edge 2 3 0
+edge 2 3 0
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+edge 2 10 0
+edge 2 10 0
+edge 2 10 1
+edge 2 10 1
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 3 layer 0 pivots [(7, 2), (5, 5), (3, 7)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 10 layer 0 pivots [(4, 1)]
+group 2 term 10 layer 1 pivots [(4, 1)]
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 17 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 24 ord
+group 2 term 31 ord
+group 2 term 31 ord
+group 2 term 31 ord
+== advance-cost-right
+right: high terms true, heights 6, names 2: cost 600569227, bound 600569227; turns for marks 6, for jumps 10 (4 jumps), terms passed 28
+== advance-cost-marks
+marks: cost 244603521, bound 210739309; cost 457021777, bound 331063363
+== advance-cost-sites
+sites: cost 210740011, bound 210739309; cost 331065274, bound 331063363
+== whole-2
+R random seed 1: points 7 events 24 wrong 0 of 120, _ ms
+T 0 120
+RUN random 1
+== whole-4
+R random seed 1: points 7 events 24 wrong 0 of 120, _ ms
+T 0 120
+RUN random 1
+== UniCheat
+'RangeLIS.Short.Cheat.cheat_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Short.Cheat.cheat_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Short.Cheat.cheat_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeLIS.Short.CheatU.cheat_curve_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+== miss-real-1
+crossings born 62; answers 3208; wrong 1; high 1257; high rectangles 251; layer x pair 7542; layer misses 1063; all layers miss 1;   … life longer than Lambda/M 1; wrong: MISS 1; old verdict miss 1
+== miss-real-2
+crossings born 2; answers 84; wrong 13; high 23; high rectangles 1; layer x pair 92; layer misses 60; all layers miss 13;   … life longer than Lambda/M 13; wrong: MISS 13; old verdict miss 13
+== miss-dense
+crossings born 62; answers 3208; high 1257; high rectangles 251; layer x pair 7542; J dense 392
+== miss-bad10
+crossings born 41; answers 1608; wrong 380; high 663; high rectangles 187; LAYERS NOT AS DRAWN 187; layer x pair 3978; layer misses 3557; all layers miss 380;   … life longer than Lambda/M 2; wrong: FAULT (layers) 380; old verdict miss 380
+== miss-bad11
+crossings born 43; answers 1600; wrong 100; high 647; high rectangles 176; LAYERS NOT AS DRAWN 176; layer x pair 3882; layer misses 600; all layers miss 100;   … life longer than Lambda/M 3; wrong: FAULT (layers) 100; old verdict miss 100
+== miss-bad12
+crossings born 3; answers 1600; wrong 144; high 36; high rectangles 15; layer x pair 144; layer misses 2; wrong: FAULT (suspended) 144; old verdict miss 144
