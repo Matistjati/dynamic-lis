@@ -2,8 +2,8 @@
 
 Lean 4 proofs for two papers by Joshua Andersson (2026):
 
-* **Paper 1**: *Exact Longest Increasing Subsequence under Point Assignments in Õ(n^(1/3)) Time, and a Lower Bound* <!-- TODO(author): link -->
-* **Paper 2**: *Exact Range Longest Increasing Subsequence Queries under Point Assignments: Conditionally Optimal Exponents* <!-- TODO(author): link -->
+* **Paper 1**: *Exact Longest Increasing Subsequence under Point Assignments in Õ(n^(1/3)) Time, and a Lower Bound* (https://hexagonmath.org/2612.12846)
+* **Paper 2**: *Exact Range Longest Increasing Subsequence Queries under Point Assignments: Conditionally Optimal Exponents* (https://hexagonmath.org/2612.12870)
 
 The dynamic **longest increasing subsequence** (LIS) problem: an array of `n` integers changes by assignments `A[x] := y`, and wanted is the exact length of a longest strictly increasing subsequence, of the whole array after every assignment (paper 1) or of any
 subarray `A[l..r]` (*ranges*; a deterministic structure in paper 1, faster randomised ones in paper 2). In Lean this length is defined by brute force over all subsequences.
